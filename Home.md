@@ -1,1 +1,1 @@
-Welcome to the xSQLServer wiki!
+Welcome to the SqlServerDsc wiki!
