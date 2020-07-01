@@ -4,17 +4,17 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **DatabaseName** | Required | StringArray[] | The name of the database(s) to add to the availability group. This accepts wildcards. ||
-| **ServerName** | Key | String | Hostname of the SQL Server where the primary replica of the availability group lives. If the availability group is not currently on this server, the resource will attempt to connect to the server where the primary replica lives. ||
-| **InstanceName** | Key | String | Name of the SQL instance where the primary replica of the availability group lives. If the availability group is not currently on this instance, the resource will attempt to connect to the instance where the primary replica lives. ||
-| **AvailabilityGroupName** | Key | String | The name of the availability group in which to manage the database membership(s). ||
-| **BackupPath** | Required | String | The path used to seed the availability group replicas. This should be a path that is accessible by all of the replicas. ||
-| **Ensure** | Write | String | Specifies the membership of the database(s) in the availability group. The option 'Present' means that the defined database(s) are added to the availability group. All other databases that may be a member of the availability group are ignored. The option 'Absent' means that the defined database(s) are removed from the availability group. All other databases that may be a member of the availability group are ignored. The default is 'Present'. |Present, Absent|
-| **Force** | Write | Boolean | When used with 'Ensure = 'Present'' it ensures the specified database(s) are the only databases that are a member of the specified Availability Group. This parameter is ignored when 'Ensure' is 'Absent'. ||
-| **MatchDatabaseOwner** | Write | Boolean | If set to $true, this ensures the database owner of the database on the primary replica is the owner of the database on all secondary replicas. This requires the database owner is available as a login on all replicas and that the PsDscRunAsCredential has impersonate any login, control server, impersonate login, or control login permissions. If set to $false, the owner of the database will be the PsDscRunAsCredential. The default is $false. ||
-| **ReplaceExisting** | Write | Boolean | If set to $true, this adds the restore option WITH REPLACE. If set to $false, existing databases and files will block the restore and throw error. The default is $false. ||
-| **ProcessOnlyOnActiveNode** | Write | Boolean | Specifies that the resource will only determine if a change is needed if the target node is the active host of the SQL Server Instance. ||
-| **IsActiveNode** | Read | Boolean | Returns if the current node is actively hosting the SQL Server instance. ||
+| **DatabaseName** | Required | StringArray[] | The name of the database(s) to add to the availability group. This accepts wildcards. | |
+| **ServerName** | Key | String | Hostname of the SQL Server where the primary replica of the availability group lives. If the availability group is not currently on this server, the resource will attempt to connect to the server where the primary replica lives. | |
+| **InstanceName** | Key | String | Name of the SQL instance where the primary replica of the availability group lives. If the availability group is not currently on this instance, the resource will attempt to connect to the instance where the primary replica lives. | |
+| **AvailabilityGroupName** | Key | String | The name of the availability group in which to manage the database membership(s). | |
+| **BackupPath** | Required | String | The path used to seed the availability group replicas. This should be a path that is accessible by all of the replicas. | |
+| **Ensure** | Write | String | Specifies the membership of the database(s) in the availability group. The option 'Present' means that the defined database(s) are added to the availability group. All other databases that may be a member of the availability group are ignored. The option 'Absent' means that the defined database(s) are removed from the availability group. All other databases that may be a member of the availability group are ignored. The default is 'Present'. | Present, Absent |
+| **Force** | Write | Boolean | When used with 'Ensure = 'Present'' it ensures the specified database(s) are the only databases that are a member of the specified Availability Group. This parameter is ignored when 'Ensure' is 'Absent'. | |
+| **MatchDatabaseOwner** | Write | Boolean | If set to $true, this ensures the database owner of the database on the primary replica is the owner of the database on all secondary replicas. This requires the database owner is available as a login on all replicas and that the PsDscRunAsCredential has impersonate any login, control server, impersonate login, or control login permissions. If set to $false, the owner of the database will be the PsDscRunAsCredential. The default is $false. | |
+| **ReplaceExisting** | Write | Boolean | If set to $true, this adds the restore option WITH REPLACE. If set to $false, existing databases and files will block the restore and throw error. The default is $false. | |
+| **ProcessOnlyOnActiveNode** | Write | Boolean | Specifies that the resource will only determine if a change is needed if the target node is the active host of the SQL Server Instance. | |
+| **IsActiveNode** | Read | Boolean | Returns if the current node is actively hosting the SQL Server instance. | |
 
 ## Description
 

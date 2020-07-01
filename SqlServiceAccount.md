@@ -4,14 +4,14 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **InstanceName** | Key | String | The name of the SQL Server instance to be configured. ||
-| **ServiceType** | Key | String | The service type to be managed for the instance that is specified in InstanceName. |DatabaseEngine, SQLServerAgent, Search, IntegrationServices, AnalysisServices, ReportingServices, SQLServerBrowser, NotificationServices|
-| **ServiceAccount** | Required | PSCredential | The service account that should be used when running the service. ||
-| **ServerName** | Write | String | The host name of the SQL Server to be configured. Default value is $env:COMPUTERNAME. ||
-| **RestartService** | Write | Boolean | Determines whether the service is automatically restarted when a change to the configuration was needed. ||
-| **Force** | Write | Boolean | Forces the service account to be updated. Useful for password changes. This will cause Set-TargetResource to be run on each consecutive run. ||
-| **ServiceAccountName** | Read | String | Returns the service account username for the service. ||
-| **VersionNumber** | Write | String | The version number for the service type to be managed for the instance that is specified in InstanceName. Mandatory when ServiceType is set to 'IntegrationServices'. ||
+| **InstanceName** | Key | String | The name of the SQL Server instance to be configured. | |
+| **ServiceType** | Key | String | The service type to be managed for the instance that is specified in InstanceName. | DatabaseEngine, SQLServerAgent, Search, IntegrationServices, AnalysisServices, ReportingServices, SQLServerBrowser, NotificationServices |
+| **ServiceAccount** | Required | PSCredential | The service account that should be used when running the service. | |
+| **ServerName** | Write | String | The host name of the SQL Server to be configured. Default value is $env:COMPUTERNAME. | |
+| **RestartService** | Write | Boolean | Determines whether the service is automatically restarted when a change to the configuration was needed. | |
+| **Force** | Write | Boolean | Forces the service account to be updated. Useful for password changes. This will cause Set-TargetResource to be run on each consecutive run. | |
+| **ServiceAccountName** | Read | String | Returns the service account username for the service. | |
+| **VersionNumber** | Write | String | The version number for the service type to be managed for the instance that is specified in InstanceName. Mandatory when ServiceType is set to 'IntegrationServices'. | |
 
 ## Description
 

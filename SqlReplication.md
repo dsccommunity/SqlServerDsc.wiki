@@ -4,15 +4,15 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **InstanceName** | Key | String | SQL Server instance name where replication distribution will be configured ||
-| **Ensure** | Write | String | 'Present' will configure replication, 'Absent' will disable replication. Default value is 'Present'. |Present, Absent|
-| **DistributorMode** | Required | String | 'Local' - Instance will be configured as it's own distributor. 'Remote' - Instance will be configure with remote distributor (remote distributor needs to be already configured for distribution). |Local, Remote|
-| **AdminLinkCredentials** | Required | PSCredential | AdminLink password to be used when setting up publisher distributor relationship. ||
-| **DistributionDBName** | Write | String | Distribution database name. If DistributionMode='Local' this will be created, if 'Remote' needs to match distribution database on remote distributor. Default value is 'distributor'. ||
-| **RemoteDistributor** | Write | String | SQL Server network name that will be used as distributor for local instance. Required if DistributionMode='Remote'. ||
-| **WorkingDirectory** | Required | String | Publisher working directory. ||
-| **UseTrustedConnection** | Write | Boolean | Publisher security mode. Default value is $true. ||
-| **UninstallWithForce** | Write | Boolean | Force flag for uninstall procedure. Default values is $true. ||
+| **InstanceName** | Key | String | SQL Server instance name where replication distribution will be configured | |
+| **Ensure** | Write | String | 'Present' will configure replication, 'Absent' will disable replication. Default value is 'Present'. | Present, Absent |
+| **DistributorMode** | Required | String | 'Local' - Instance will be configured as it's own distributor. 'Remote' - Instance will be configure with remote distributor (remote distributor needs to be already configured for distribution). | Local, Remote |
+| **AdminLinkCredentials** | Required | PSCredential | AdminLink password to be used when setting up publisher distributor relationship. | |
+| **DistributionDBName** | Write | String | Distribution database name. If DistributionMode='Local' this will be created, if 'Remote' needs to match distribution database on remote distributor. Default value is 'distributor'. | |
+| **RemoteDistributor** | Write | String | SQL Server network name that will be used as distributor for local instance. Required if DistributionMode='Remote'. | |
+| **WorkingDirectory** | Required | String | Publisher working directory. | |
+| **UseTrustedConnection** | Write | Boolean | Publisher security mode. Default value is $true. | |
+| **UninstallWithForce** | Write | Boolean | Force flag for uninstall procedure. Default values is $true. | |
 
 ## Description
 

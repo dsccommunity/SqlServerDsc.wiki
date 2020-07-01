@@ -4,13 +4,13 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **ServerRoleName** | Key | String | The name of of SQL role to add or remove. ||
-| **InstanceName** | Key | String | The name of the SQL instance to be configured. ||
-| **ServerName** | Write | String | The host name of the SQL Server to be configured. Default value is $env:COMPUTERNAME. ||
-| **Ensure** | Write | String | An enumerated value that describes if the server role is added (Present) or dropped (Absent). Default value is 'Present'. |Present, Absent|
-| **Members** | Write | StringArray[] | The members the server role should have. This parameter will replace all the current server role members with the specified members. ||
-| **MembersToInclude** | Write | StringArray[] | The members the server role should include. This parameter will only add members to a server role. Can not be used at the same time as parameter Members. ||
-| **MembersToExclude** | Write | StringArray[] | The members the server role should exclude. This parameter will only remove members from a server role. Can only be used when parameter Ensure is set to 'Present'. Can not be used at the same time as parameter Members. ||
+| **ServerRoleName** | Key | String | The name of of SQL role to add or remove. | |
+| **InstanceName** | Key | String | The name of the SQL instance to be configured. | |
+| **ServerName** | Write | String | The host name of the SQL Server to be configured. Default value is $env:COMPUTERNAME. | |
+| **Ensure** | Write | String | An enumerated value that describes if the server role is added (Present) or dropped (Absent). Default value is 'Present'. | Present, Absent |
+| **Members** | Write | StringArray[] | The members the server role should have. This parameter will replace all the current server role members with the specified members. | |
+| **MembersToInclude** | Write | StringArray[] | The members the server role should include. This parameter will only add members to a server role. Can not be used at the same time as parameter Members. | |
+| **MembersToExclude** | Write | StringArray[] | The members the server role should exclude. This parameter will only remove members from a server role. Can only be used when parameter Ensure is set to 'Present'. Can not be used at the same time as parameter Members. | |
 
 ## Description
 

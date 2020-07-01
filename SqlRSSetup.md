@@ -4,23 +4,23 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **InstanceName** | Key | String | Name of the Microsoft SQL Server Reporting Service instance to installed. This can only be set to 'SSRS'. { 'SSRS' } |SSRS|
-| **IAcceptLicenseTerms** | Required | String | Accept licens terms. This must be set to 'Yes'. { 'Yes' } |Yes|
-| **SourcePath** | Required | String | The path to the installation media file to be used for installation, e.g an UNC path to a shared resource. Environment variables can be used in the path. ||
-| **Action** | Write | String | The action to be performed. Default value is 'Install' which performs either install or upgrade. |Install, Uninstall|
-| **SourceCredential** | Write | PSCredential | Credentials used to access the path set in the parameter 'SourcePath'. ||
-| **SuppressRestart** | Write | Boolean | Suppresses any attempts to restart. ||
-| **ProductKey** | Write | String | Sets the custom license key, e.g. '12345-12345-12345-12345-12345'. ||
-| **ForceRestart** | Write | Boolean | Forces a restart after installation is finished. If set to $true then it will override the parameter SuppressRestart. ||
-| **EditionUpgrade** | Write | Boolean | Upgrades the edition of the installed product. Requires that either the ProductKey or the Edition parameter is also assigned. By default no edition upgrade is performed. ||
-| **VersionUpgrade** | Write | Boolean | Upgrades installed product version if the major product version of the source executable is higher than the currently installed major version. Requires that either the ProductKey or the Edition parameter is also assigned. Default is $false. ||
-| **Edition** | Write | String | Sets the custom free edition. |Development, Evaluation, ExpressAdvanced|
-| **LogPath** | Write | String | Specifies the setup log file location, e.g. 'log.txt'. By default log files are created under %TEMP%. ||
-| **InstallFolder** | Write | String | Sets the install folder, e.g. 'C:\Program Files\SSRS'. Default value is 'C:\Program Files\Microsoft SQL Server Reporting Services'. ||
-| **SetupProcessTimeout** | Write | UInt32 | The timeout, in seconds, to wait for the setup process to finish. Default value is 7200 seconds (2 hours). If the setup process does not finish before this time an error will be thrown. ||
-| **ErrorDumpDirectory** | Read | String | Returns the path to error dump log files. ||
-| **CurrentVersion** | Read | String | Returns the current version of the installed Microsoft SQL Server Reporting Service instance. ||
-| **ServiceName** | Read | String | Returns the current name of the Microsoft SQL Server Reporting Service instance Windows service. ||
+| **InstanceName** | Key | String | Name of the Microsoft SQL Server Reporting Service instance to installed. This can only be set to 'SSRS'. | SSRS |
+| **IAcceptLicenseTerms** | Required | String | Accept licens terms. This must be set to 'Yes'. | Yes |
+| **SourcePath** | Required | String | The path to the installation media file to be used for installation, e.g an UNC path to a shared resource. Environment variables can be used in the path. | |
+| **Action** | Write | String | The action to be performed. Default value is 'Install' which performs either install or upgrade. | Install, Uninstall |
+| **SourceCredential** | Write | PSCredential | Credentials used to access the path set in the parameter 'SourcePath'. | |
+| **SuppressRestart** | Write | Boolean | Suppresses any attempts to restart. | |
+| **ProductKey** | Write | String | Sets the custom license key, e.g. '12345-12345-12345-12345-12345'. This parameter is mutually exclusive with the parameter Edition. | |
+| **ForceRestart** | Write | Boolean | Forces a restart after installation is finished. If set to $true then it will override the parameter SuppressRestart. | |
+| **EditionUpgrade** | Write | Boolean | Upgrades the edition of the installed product. Requires that either the ProductKey or the Edition parameter is also assigned. By default no edition upgrade is performed. | |
+| **VersionUpgrade** | Write | Boolean | Upgrades installed product version if the major product version of the source executable is higher than the currently installed major version. Requires that either the ProductKey or the Edition parameter is also assigned. Default is $false. | |
+| **Edition** | Write | String | Sets the custom free edition. This parameter is mutually exclusive with the parameter ProductKey. | Development, Evaluation, ExpressAdvanced |
+| **LogPath** | Write | String | Specifies the setup log file location, e.g. 'log.txt'. By default log files are created under %TEMP%. | |
+| **InstallFolder** | Write | String | Sets the install folder, e.g. 'C:\Program Files\SSRS'. Default value is 'C:\Program Files\Microsoft SQL Server Reporting Services'. | |
+| **SetupProcessTimeout** | Write | UInt32 | The timeout, in seconds, to wait for the setup process to finish. Default value is 7200 seconds (2 hours). If the setup process does not finish before this time an error will be thrown. | |
+| **ErrorDumpDirectory** | Read | String | Returns the path to error dump log files. | |
+| **CurrentVersion** | Read | String | Returns the current version of the installed Microsoft SQL Server Reporting Service instance. | |
+| **ServiceName** | Read | String | Returns the current name of the Microsoft SQL Server Reporting Service instance Windows service. | |
 
 ## Description
 

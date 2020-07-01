@@ -4,10 +4,10 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **DatabaseName** | Key | String | The name of database to be configured. ||
-| **Name** | Required | String | The name of the login that will become a owner of the desired sql database. ||
-| **ServerName** | Write | String | The host name of the SQL Server to be configured. ||
-| **InstanceName** | Key | String | The name of the SQL instance to be configured. ||
+| **DatabaseName** | Key | String | The name of database to be configured. | |
+| **Name** | Required | String | The name of the login that will become a owner of the desired sql database. | |
+| **ServerName** | Write | String | The host name of the SQL Server to be configured. | |
+| **InstanceName** | Key | String | The name of the SQL instance to be configured. | |
 
 # DEPRECATION NOTICE
 

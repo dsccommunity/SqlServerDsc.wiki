@@ -4,11 +4,11 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | String | The name of the SQL Agent Operator. ||
-| **Ensure** | Write | String | Specifies if the SQL Agent Operator should be present or absent. Default is Present. |Present, Absent|
-| **ServerName** | Write | String | The host name of the SQL Server to be configured. Default is $env:COMPUTERNAME. ||
-| **InstanceName** | Key | String | The name of the SQL instance to be configured. ||
-| **EmailAddress** | Write | String | The email address to be used for the SQL Agent Operator. ||
+| **Name** | Key | String | The name of the SQL Agent Operator. | |
+| **Ensure** | Write | String | Specifies if the SQL Agent Operator should be present or absent. Default value is 'Present'. | Present, Absent |
+| **ServerName** | Write | String | The host name of the SQL Server to be configured. Default value is $env:COMPUTERNAME. | |
+| **InstanceName** | Key | String | The name of the SQL instance to be configured. | |
+| **EmailAddress** | Write | String | The email address to be used for the SQL Agent Operator. | |
 
 ## Description
 

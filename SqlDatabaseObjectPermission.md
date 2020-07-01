@@ -4,17 +4,24 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **InstanceName** | Key | String | Specifies the name of the SQL instance to be configured. ||
-| **DatabaseName** | Key | String | Specifies the name of the database where the object resides. ||
-| **SchemaName** | Key | String | Specifies the name of the schema for the database object. ||
-| **ObjectName** | Key | String | Specifies the name of the database object to set permission for. Can be an empty value when setting permission for a schema. ||
-| **ObjectType** | Key | String | Specifies the type of the database object specified in parameter ObjectName. |Schema, Table, View, StoredProcedure|
-| **Name** | Key | String | Specifies the name of the database user, user-defined database role, or database application role that will have the permission. ||
-| **Permission** | Required | InstanceArray[] | Specifies the permissions as an array of embedded instances of the DSC_DatabaseObjectPermission CIM class. ||
-| **ServerName** | Write | String | Specifies the host name of the SQL Server to be configured. Default value is $env:COMPUTERNAME. ||
-| **State** | Key | String | Specifies the state of the permission. Valid values are 'Grant', 'Deny' and 'GrantWithGrant'. |Grant, Deny, GrantWithGrant|
-| **Permission** | Required | StringArray[] | Specifies the set of permissions for the database object for the principal assigned to 'Name'. ||
-| **Ensure** | Write | String | Specifies the desired state of the permission. When set to 'Present', the permissions will be added. When set to 'Absent', the permissions will be removed. Default value is 'Present'. |Present, Absent|
+| **InstanceName** | Key | String | Specifies the name of the SQL instance to be configured. | |
+| **DatabaseName** | Key | String | Specifies the name of the database where the object resides. | |
+| **SchemaName** | Key | String | Specifies the name of the schema for the database object. | |
+| **ObjectName** | Key | String | Specifies the name of the database object to set permission for. Can be an empty value when setting permission for a schema. | |
+| **ObjectType** | Key | String | Specifies the type of the database object specified in parameter ObjectName. | Schema, Table, View, StoredProcedure |
+| **Name** | Key | String | Specifies the name of the database user, user-defined database role, or database application role that will have the permission. | |
+| **Permission** | Required | DSC_DatabaseObjectPermission[] | Specifies the permissions as an array of embedded instances of the DSC_DatabaseObjectPermission CIM class. | |
+| **ServerName** | Write | String | Specifies the host name of the SQL Server to be configured. Default value is $env:COMPUTERNAME. | |
+
+### DSC_DatabaseObjectPermission
+
+#### Parameters
+
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **State** | Key | String | Specifies the state of the permission. Valid values are 'Grant', 'Deny' and 'GrantWithGrant'. | Grant, Deny, GrantWithGrant |
+| **Permission** | Required | StringArray[] | Specifies the set of permissions for the database object for the principal assigned to 'Name'. | |
+| **Ensure** | Write | String | Specifies the desired state of the permission. When set to 'Present', the permissions will be added. When set to 'Absent', the permissions will be removed. Default value is 'Present'. | Present, Absent |
 
 ## Description
 

@@ -4,12 +4,12 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | String | The name of the SQL Agent Alert. ||
-| **Ensure** | Write | String | Specifies if the SQL Agent Alert should be present or absent. Default is Present. |Present, Absent|
-| **ServerName** | Write | String | The host name of the SQL Server to be configured. Default is $env:COMPUTERNAME. ||
-| **InstanceName** | Key | String | The name of the SQL instance to be configured. ||
-| **Severity** | Write | String | The severity of the SQL Agent Alert. ||
-| **MessageId** | Write | String | The message id of the SQL Agent Alert. ||
+| **Name** | Key | String | The name of the SQL Agent Alert. | |
+| **Ensure** | Write | String | Specifies if the SQL Agent Alert should be present or absent. Default value is 'Present'. | Present, Absent |
+| **ServerName** | Write | String | The host name of the SQL Server to be configured. Default value is $env:COMPUTERNAME. | |
+| **InstanceName** | Key | String | The name of the SQL instance to be configured. | |
+| **Severity** | Write | String | The severity of the SQL Agent Alert. | |
+| **MessageId** | Write | String | The message id of the SQL Agent Alert. | |
 
 ## Description
 

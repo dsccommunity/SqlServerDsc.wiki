@@ -4,15 +4,15 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **InstanceName** | Key | String | Specifies the name of the SQL Server Database Engine instance. For the default instance specify 'MSSQLSERVER'. ||
-| **GetQuery** | Key | String | Full Query that will perform Get action. Any values returned by the T-SQL queries will also be returned by the cmdlet Get-DscConfiguration through the 'GetResult' property. ||
-| **TestQuery** | Key | String | Full Query that will perform Test action. Any script that does not throw an error or returns null is evaluated to true. The cmdlet Invoke-Sqlcmd treats T-SQL Print statements as verbose text, and will not cause the test to return false. ||
-| **SetQuery** | Key | String | Full Query that will perform Set action. ||
-| **ServerName** | Write | String | Specifies the host name of the SQL Server to be configured. Default value is $env:COMPUTERNAME. ||
-| **Credential** | Write | PSCredential | The credentials to authenticate with, using SQL Authentication. To authenticate using Windows Authentication, assign the credentials to the built-in parameter 'PsDscRunAsCredential'. If neither of the parameters 'Credential' and 'PsDscRunAsCredential' are assigned then the SYSTEM account will be used to authenticate using Windows Authentication. ||
-| **Variable** | Write | StringArray[] | Specifies, as a string array, a scripting variable for use in the sql script, and sets a value for the variable. Use a Windows PowerShell array to specify multiple variables and their values. For more information how to use this, please go to the help documentation for [Invoke-Sqlcmd](https://technet.microsoft.com/en-us/library/mt683370.aspx) ||
-| **QueryTimeout** | Write | UInt32 | Specifies, as an integer, the number of seconds after which the T-SQL script execution will time out. In some SQL Server versions there is a bug in Invoke-Sqlcmd where the normal default value 0 (no timeout) is not respected and the default value is incorrectly set to 30 seconds. ||
-| **GetResult** | Read | StringArray[] | Returns the result from the T-SQL script provided in the parameter 'GetQuery' when cmdlet Get-DscConfiguration is run. ||
+| **InstanceName** | Key | String | Specifies the name of the SQL Server Database Engine instance. For the default instance specify 'MSSQLSERVER'. | |
+| **GetQuery** | Key | String | Full Query that will perform Get action. Any values returned by the T-SQL queries will also be returned by the cmdlet Get-DscConfiguration through the 'GetResult' property. | |
+| **TestQuery** | Key | String | Full Query that will perform Test action. Any script that does not throw an error or returns null is evaluated to true. The cmdlet Invoke-Sqlcmd treats T-SQL Print statements as verbose text, and will not cause the test to return false. | |
+| **SetQuery** | Key | String | Full Query that will perform Set action. | |
+| **ServerName** | Write | String | Specifies the host name of the SQL Server to be configured. Default value is $env:COMPUTERNAME. | |
+| **Credential** | Write | PSCredential | The credentials to authenticate with, using SQL Authentication. To authenticate using Windows Authentication, assign the credentials to the built-in parameter 'PsDscRunAsCredential'. If neither of the parameters 'Credential' and 'PsDscRunAsCredential' are assigned then the SYSTEM account will be used to authenticate using Windows Authentication. | |
+| **Variable** | Write | StringArray[] | Specifies, as a string array, a scripting variable for use in the sql script, and sets a value for the variable. Use a Windows PowerShell array to specify multiple variables and their values. For more information how to use this, please go to the help documentation for [Invoke-Sqlcmd](https://technet.microsoft.com/en-us/library/mt683370.aspx) | |
+| **QueryTimeout** | Write | UInt32 | Specifies, as an integer, the number of seconds after which the T-SQL script execution will time out. In some SQL Server versions there is a bug in Invoke-Sqlcmd where the normal default value 0 (no timeout) is not respected and the default value is incorrectly set to 30 seconds. | |
+| **GetResult** | Read | StringArray[] | Returns the result from the T-SQL script provided in the parameter 'GetQuery' when cmdlet Get-DscConfiguration is run. | |
 
 ## Description
 

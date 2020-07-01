@@ -4,10 +4,10 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | String | Name of the cluster role/group to look for (normally the same as the Availability Group name). ||
-| **RetryIntervalSec** | Write | UInt64 | The interval, in seconds, to check for the presence of the cluster role/group. Default value is 20 seconds. When the cluster role/group has been found the resource will wait for this amount of time once more before returning. ||
-| **RetryCount** | Write | UInt32 | Maximum number of retries until the resource will timeout and throw an error. Default values is 30 times. ||
-| **GroupExist** | Read | Boolean | Returns $true if the cluster role/group exist, otherwise it returns $false. Used by Get-TargetResource. ||
+| **Name** | Key | String | Name of the cluster role/group to look for (normally the same as the Availability Group name). | |
+| **RetryIntervalSec** | Write | UInt64 | The interval, in seconds, to check for the presence of the cluster role/group. Default value is 20 seconds. When the cluster role/group has been found the resource will wait for this amount of time once more before returning. | |
+| **RetryCount** | Write | UInt32 | Maximum number of retries until the resource will timeout and throw an error. Default values is 30 times. | |
+| **GroupExist** | Read | Boolean | Returns $true if the cluster role/group exist, otherwise it returns $false. Used by Get-TargetResource. | |
 
 ## Description
 

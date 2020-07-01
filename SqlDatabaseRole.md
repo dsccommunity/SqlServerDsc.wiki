@@ -4,15 +4,15 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **InstanceName** | Key | String | The name of the SQL instance to be configured. ||
-| **DatabaseName** | Key | String | The name of the database in which the role should be configured. ||
-| **Name** | Key | String | The name of the database role to be added or removed. ||
-| **ServerName** | Write | String | The host name of the SQL Server to be configured. Default value is $env:COMPUTERNAME. ||
-| **Members** | Write | StringArray[] | The members the database role should have. This parameter will replace all the current database role members with the specified members. Can only be used when parameter Ensure is set to 'Present'. ||
-| **MembersToInclude** | Write | StringArray[] | The members the database role should include. This parameter will only add members to a database role. Can only be used when parameter Ensure is set to 'Present'. Can not be used at the same time as parameter Members. ||
-| **MembersToExclude** | Write | StringArray[] | The members the database role should exclude. This parameter will only remove members from a database role. Can only be used when parameter Ensure is set to 'Present'. Can not be used at the same time as parameter Members. ||
-| **MembersInDesiredState** | Read | Boolean | Returns whether the database role members are in the desired state. ||
-| **Ensure** | Write | String | If 'Present' (the default value) then the role will be added to the database and the role membership will be set. If 'Absent' then the role will be removed from the database. |Present, Absent|
+| **InstanceName** | Key | String | The name of the SQL instance to be configured. | |
+| **DatabaseName** | Key | String | The name of the database in which the role should be configured. | |
+| **Name** | Key | String | The name of the database role to be added or removed. | |
+| **ServerName** | Write | String | The host name of the SQL Server to be configured. Default value is $env:COMPUTERNAME. | |
+| **Members** | Write | StringArray[] | The members the database role should have. This parameter will replace all the current database role members with the specified members. Can only be used when parameter Ensure is set to 'Present'. | |
+| **MembersToInclude** | Write | StringArray[] | The members the database role should include. This parameter will only add members to a database role. Can only be used when parameter Ensure is set to 'Present'. Can not be used at the same time as parameter Members. | |
+| **MembersToExclude** | Write | StringArray[] | The members the database role should exclude. This parameter will only remove members from a database role. Can only be used when parameter Ensure is set to 'Present'. Can not be used at the same time as parameter Members. | |
+| **MembersInDesiredState** | Read | Boolean | Returns whether the database role members are in the desired state. | |
+| **Ensure** | Write | String | If 'Present' (the default value) then the role will be added to the database and the role membership will be set. If 'Absent' then the role will be removed from the database. | Present, Absent |
 
 ## Description
 

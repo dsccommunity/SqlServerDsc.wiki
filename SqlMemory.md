@@ -4,14 +4,14 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **InstanceName** | Key | String | The name of the SQL instance to be configured. ||
-| **ServerName** | Write | String | The host name of the SQL Server to be configured. Default value is $env:COMPUTERNAME. ||
-| **Ensure** | Write | String | When set to 'Present' then min and max memory will be set to either the value in parameter MinMemory and MaxMemory or dynamically configured when parameter DynamicAlloc is set to $true. When set to 'Absent' min and max memory will be set to default values. Default value is Present. |Present, Absent|
-| **DynamicAlloc** | Write | Boolean | If set to $true then max memory will be dynamically configured. When this is set parameter is set to $true, the parameter MaxMemory must be set to $null or not be configured. Default value is $false. ||
-| **MinMemory** | Write | SInt32 | Minimum amount of memory, in MB, in the buffer pool used by the instance of SQL Server. ||
-| **MaxMemory** | Write | SInt32 | Maximum amount of memory, in MB, in the buffer pool used by the instance of SQL Server. ||
-| **ProcessOnlyOnActiveNode** | Write | Boolean | Specifies that the resource will only determine if a change is needed if the target node is the active host of the SQL Server instance. ||
-| **IsActiveNode** | Read | Boolean | Returns if the current node is actively hosting the SQL Server instance. ||
+| **InstanceName** | Key | String | The name of the SQL instance to be configured. | |
+| **ServerName** | Write | String | The host name of the SQL Server to be configured. Default value is $env:COMPUTERNAME. | |
+| **Ensure** | Write | String | When set to 'Present' then min and max memory will be set to either the value in parameter MinMemory and MaxMemory or dynamically configured when parameter DynamicAlloc is set to $true. When set to 'Absent' min and max memory will be set to default values. Default value is 'Present'. | Present, Absent |
+| **DynamicAlloc** | Write | Boolean | If set to $true then max memory will be dynamically configured. When this is set parameter is set to $true, the parameter MaxMemory must be set to $null or not be configured. Default value is $false. | |
+| **MinMemory** | Write | SInt32 | Minimum amount of memory, in MB, in the buffer pool used by the instance of SQL Server. | |
+| **MaxMemory** | Write | SInt32 | Maximum amount of memory, in MB, in the buffer pool used by the instance of SQL Server. | |
+| **ProcessOnlyOnActiveNode** | Write | Boolean | Specifies that the resource will only determine if a change is needed if the target node is the active host of the SQL Server instance. | |
+| **IsActiveNode** | Read | Boolean | Returns if the current node is actively hosting the SQL Server instance. | |
 
 ## Description
 

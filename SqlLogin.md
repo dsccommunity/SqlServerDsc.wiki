@@ -4,17 +4,17 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | String | The name of the login. ||
-| **InstanceName** | Key | String | Name of the SQL instance to be configured. ||
-| **Ensure** | Write | String | The specified login should be Present or Absent. Default is Present. |Present, Absent|
-| **LoginType** | Write | String | The type of login to be created. If LoginType is 'WindowsUser' or 'WindowsGroup' then provide the name in the format DOMAIN\name. Default is WindowsUser. Unsupported login types are Certificate, AsymmetricKey, ExternalUser, and ExternalGroup. |WindowsUser, WindowsGroup, SqlLogin, Certificate, AsymmetricKey, ExternalUser, ExternalGroup|
-| **ServerName** | Write | String | The hostname of the SQL Server to be configured. Default value is $env:COMPUTERNAME. ||
-| **LoginCredential** | Write | PSCredential | If LoginType is 'SqlLogin' then a PSCredential is needed for the password to the login. ||
-| **LoginMustChangePassword** | Write | Boolean | Specifies if the login is required to have its password change on the next login. Only applies to SQL Logins. Default is $true. ||
-| **LoginPasswordExpirationEnabled** | Write | Boolean | Specifies if the login password is required to expire in accordance to the operating system security policy. Only applies to SQL Logins. Default is $true. ||
-| **LoginPasswordPolicyEnforced** | Write | Boolean | Specifies if the login password is required to conform to the password policy specified in the system security policy. Only applies to SQL Logins. Default is $true. ||
-| **Disabled** | Write | Boolean | Specifies if the login is disabled. Default is $false. ||
-| **DefaultDatabase** | Write | String | Default database name. ||
+| **Name** | Key | String | The name of the login. | |
+| **InstanceName** | Key | String | Name of the SQL instance to be configured. | |
+| **Ensure** | Write | String | The specified login should be Present or Absent. Default is Present. | Present, Absent |
+| **LoginType** | Write | String | The type of login to be created. If LoginType is 'WindowsUser' or 'WindowsGroup' then provide the name in the format DOMAIN\name. Default is WindowsUser. The login types Certificate, AsymmetricKey, ExternalUser, and ExternalGroup are not yet implemented and will currently throw an exception if used. | WindowsUser, WindowsGroup, SqlLogin, Certificate, AsymmetricKey, ExternalUser, ExternalGroup |
+| **ServerName** | Write | String | The hostname of the SQL Server to be configured. Default value is $env:COMPUTERNAME. | |
+| **LoginCredential** | Write | PSCredential | If LoginType is 'SqlLogin' then a PSCredential is needed for the password to the login. | |
+| **LoginMustChangePassword** | Write | Boolean | Specifies if the login is required to have its password change on the next login. Only applies to SQL Logins. Default is $true. | |
+| **LoginPasswordExpirationEnabled** | Write | Boolean | Specifies if the login password is required to expire in accordance to the operating system security policy. Only applies to SQL Logins. Default is $true. | |
+| **LoginPasswordPolicyEnforced** | Write | Boolean | Specifies if the login password is required to conform to the password policy specified in the system security policy. Only applies to SQL Logins. Default is $true. | |
+| **Disabled** | Write | Boolean | Specifies if the login is disabled. Default is $false. | |
+| **DefaultDatabase** | Write | String | Default database name. | |
 
 ## Description
 

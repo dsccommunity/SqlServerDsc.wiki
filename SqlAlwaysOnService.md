@@ -4,11 +4,11 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **InstanceName** | Key | String | The name of the SQL instance to be configured. ||
-| **Ensure** | Required | String | An enumerated value that describes if the SQL Server should have Always On high availability and disaster recovery (HADR) property enabled ('Present') or disabled ('Absent'). |Present, Absent|
-| **ServerName** | Write | String | The hostname of the SQL Server to be configured. Default value is $env:COMPUTERNAME. ||
-| **RestartTimeout** | Write | UInt32 | The length of time, in seconds, to wait for the service to restart. Default value is 120 seconds. ||
-| **IsHadrEnabled** | Read | Boolean | Returns the status of AlwaysOn high availability and disaster recovery (HADR). ||
+| **InstanceName** | Key | String | The name of the SQL instance to be configured. | |
+| **Ensure** | Required | String | An enumerated value that describes if the SQL Server should have Always On high availability and disaster recovery (HADR) property enabled ('Present') or disabled ('Absent'). | Present, Absent |
+| **ServerName** | Write | String | The hostname of the SQL Server to be configured. Default value is $env:COMPUTERNAME. | |
+| **RestartTimeout** | Write | UInt32 | The length of time, in seconds, to wait for the service to restart. Default value is 120 seconds. | |
+| **IsHadrEnabled** | Read | Boolean | Returns the status of AlwaysOn high availability and disaster recovery (HADR). | |
 
 ## Description
 
