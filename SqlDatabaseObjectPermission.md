@@ -19,8 +19,8 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **State** | Key | String | Specifies the state of the permission. Valid values are 'Grant', 'Deny' and 'GrantWithGrant'. | Grant, Deny, GrantWithGrant |
-| **Permission** | Required | StringArray[] | Specifies the set of permissions for the database object for the principal assigned to 'Name'. | |
+| **State** | Key | String | Specifies the state of the permission. | Grant, Deny, GrantWithGrant |
+| **Permission** | Required | StringArray[] | Specifies the set of permissions for the database object for the principal assigned to 'Name'. Valid permission names can be found in the article [ObjectPermissionSet Class properties](https://docs.microsoft.com/en-us/dotnet/api/microsoft.sqlserver.management.smo.objectpermissionset#properties). | |
 | **Ensure** | Write | String | Specifies the desired state of the permission. When set to 'Present', the permissions will be added. When set to 'Absent', the permissions will be removed. Default value is 'Present'. | Present, Absent |
 
 ## Description
@@ -41,17 +41,6 @@ property names of the [ObjectPermissionSet](https://docs.microsoft.com/en-us/dot
 * Target machine must be running SQL Server 2012 or later.
 * Target machine must have access to the SQLPS PowerShell module or the
   SqlServer PowerShell module.
-
-## Embedded instance DSC_DatabaseObjectPermission
-
-* **`[String]` State** _(Key)_: Specifies the state of the permission.
-  Valid values are 'Grant', 'Deny' and 'GrantWithGrant'.
-* **`[String[]]` Permission** _(Required)_: Specifies the set of permissions
-  for the database object for the principal assigned to 'Name'. Valid
-  permission names can be found in the article [ObjectPermissionSet Class properties](https://docs.microsoft.com/en-us/dotnet/api/microsoft.sqlserver.management.smo.objectpermissionset#properties).
-* **`[String]` Ensure** _(Key)_: Specifies the desired state of the permission.
-  When set to 'Present', the permissions will be added. When set to 'Absent',
-  the permissions will be removed. Default value is 'Present'.
 
 ## Known issues
 
