@@ -5,11 +5,11 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **InstanceName** | Key | String | Specifies the name of the SQL Server instance to manage the IP address group for. | |
-| **IpAddressGroup** | Key | String | Specifies the name of the IP address group in the TCP/IP protocol, e.g. `'IP1'`, 'IP2' etc., or 'IPAll'. | |
+| **IpAddressGroup** | Key | String | Specifies the name of the IP address group in the TCP/IP protocol, e.g. 'IP1', 'IP2' etc., or 'IPAll'. | |
 | **ServerName** | Write | String | Specifies the host name of the SQL Server to be configured. If the SQL Server belongs to a cluster or availability group specify the host name for the listener or cluster group. Default value is $env:COMPUTERNAME. | |
 | **Enabled** | Write | Boolean | Specified if the IP address group should be enabled or disabled. Only used if the IP address group is not set to 'IPAll'. If not specified, the existing value will not be changed. | |
 | **IpAddress** | Write | String | Specifies the IP address for the IP adress group. Only used if the IP address group is not set to 'IPAll'. If not specified, the existing value will not be changed. | |
-| **UseTcpDynamicPort** | Write | Boolean | Specifies whether the SQL Server instance should use a dynamic port. If not specified, the existing value will not be changed. This parameter is not allowed to be used at the same time as the parameter _TcpPort_. | |
+| **UseTcpDynamicPort** | Write | Boolean | Specifies whether the SQL Server instance should use a dynamic port. If not specified, the existing value will not be changed. This parameter is not allowed to be used at the same time as the parameter TcpPort. | |
 | **TcpPort** | Write | String | Specifies the TCP port(s) that SQL Server should be listening on. If the IP address should listen on more than one port, list all ports as a string value with the port numbers separated with a comma, e.g. '1433,1500,1501'. This parameter is limited to 2047 characters. If not specified, the existing value will not be changed. This parameter is not allowed to be used at the same time as the parameter UseTcpDynamicPort. | |
 | **SuppressRestart** | Write | Boolean | If set to $true then the any attempt by the resource to restart the service is suppressed. The default value is $false. | |
 | **RestartTimeout** | Write | UInt16 | Timeout value for restarting the SQL Server services. The default value is 120 seconds. | |
