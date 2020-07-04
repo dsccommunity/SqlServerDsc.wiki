@@ -11,6 +11,7 @@
 | **ServerName** | Write | String | Specifies the host name of the SQL Server to be configured. Default value is $env:COMPUTERNAME. | |
 | **Credential** | Write | PSCredential | The credentials to authenticate with, using SQL Authentication. To authenticate using Windows Authentication assign the credentials to the built-in parameter 'PsDscRunAsCredential'. If neither of the parameters 'Credential' and 'PsDscRunAsCredential' are assigned, then the SYSTEM account will be used to authenticate using Windows Authentication. | |
 | **Variable** | Write | StringArray[] | Specifies, as a string array, a scripting variable for use in the sql script, and sets a value for the variable. Use an array to specify multiple variables and their values. For more information how to use this, please go to the help documentation for [Invoke-Sqlcmd](https://technet.microsoft.com/en-us/library/mt683370.aspx) | |
+| **DisableVariables** | Write | Boolean | Specifies, as a boolean, whether or not PowerShell will ignore sqlcmd scripting variables that share a format such as $(variable_name).  For more information how to use this, please go to the help documentation for [Invoke-Sqlcmd](https://technet.microsoft.com/en-us/library/mt683370.aspx) | |
 | **QueryTimeout** | Write | UInt32 | Specifies, as an integer, the number of seconds after which the T-SQL script execution will time out.  In some SQL Server versions there is a bug in Invoke-Sqlcmd where the normal default value 0 (no timeout) is not respected and the default value is incorrectly set to 30 seconds. | |
 | **GetResult** | Read | StringArray[] | Returns the result from the T-SQL script provided in the parameter 'GetFilePath' when cmdlet Get-DscConfiguration is run. | |
 
@@ -304,6 +305,39 @@ Configuration Example
             QueryTimeout         = 30
 
             PsDscRunAsCredential = $SqlAdministratorCredential
+        }
+    }
+}
+```
+
+### Example 4
+
+This example shows how to run SQL script with disabled variables.
+
+```powershell
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [System.Management.Automation.PSCredential]
+        $SqlCredential
+    )
+
+    Import-DscResource -ModuleName 'SqlServerDsc'
+
+    Node localhost
+    {
+        SqlScript 'RunWithDisabledVariables'
+        {
+            ServerName       = 'localhost'
+            InstanceName     = 'SQL2016'
+            Credential       = $SqlCredential
+
+            SetFilePath      = 'C:\DSCTemp\SQLScripts\Set-RunSQLScript.sql'
+            TestFilePath     = 'C:\DSCTemp\SQLScripts\Test-RunSQLScript.sql'
+            GetFilePath      = 'C:\DSCTemp\SQLScripts\Get-RunSQLScript.sql'
+            DisableVariables = $true
         }
     }
 }
