@@ -1,6 +1,6 @@
 # Welcome to the SqlServerDsc wiki
 
-<sup>*SqlServerDsc v14.1.0*</sup>
+<sup>*SqlServerDsc v14.1.1-preview0001*</sup>
 
 Here you will find all the information you need to make use of the SqlServerDsc
 DSC resources in the latest release. This includes details of the resources
@@ -17,11 +17,11 @@ The documentation, examples, unit test, and integration tests have been removed
 for these deprecated resources. These resources will be removed
 in a future release.
 
-- SqlDatabaseOwner _(replaced by a property in [**SqlDatabase**](#sqldatabase))_.
-- SqlDatabaseRecoveryModel _(replaced by a property in [**SqlDatabase**](#sqldatabase))_.
-- SqlServerEndpointState _(replaced by a property in [**SqlEndpoint**](#sqlendpoint))_.
-- SqlServerNetwork _(replaced by [**SqlProtocol**](#sqlprotocol) and_
-  _[**SqlProtocolTcpIp**](#sqlprotocoltcpip))_.
+- SqlDatabaseOwner _(replaced by a property in [**SqlDatabase**](sqldatabase))_.
+- SqlDatabaseRecoveryModel _(replaced by a property in [**SqlDatabase**](sqldatabase))_.
+- SqlServerEndpointState _(replaced by a property in [**SqlEndpoint**](sqlendpoint))_.
+- SqlServerNetwork _(replaced by [**SqlProtocol**](sqlprotocol) and_
+  _[**SqlProtocolTcpIp**](sqlprotocoltcpip))_.
 
 ## Getting started
 

@@ -4,7 +4,7 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **InstanceName** | Key | String | SQL Server instance name where replication distribution will be configured | |
+| **InstanceName** | Key | String | SQL Server instance name where replication distribution will be configured. | |
 | **Ensure** | Write | String | 'Present' will configure replication, 'Absent' will disable replication. Default value is 'Present'. | Present, Absent |
 | **DistributorMode** | Required | String | 'Local' - Instance will be configured as it's own distributor. 'Remote' - Instance will be configure with remote distributor (remote distributor needs to be already configured for distribution). | Local, Remote |
 | **AdminLinkCredentials** | Required | PSCredential | AdminLink password to be used when setting up publisher distributor relationship. | |
