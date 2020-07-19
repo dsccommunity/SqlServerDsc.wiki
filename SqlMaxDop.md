@@ -4,13 +4,13 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Ensure** | Write | String | When set to 'Present' then max degree of parallelism will be set to either the value in parameter MaxDop or dynamically configured when parameter DynamicAlloc is set to $true. When set to 'Absent' max degree of parallelism will be set to 0 which means no limit in number of processors used in parallel plan execution. | Present, Absent |
-| **DynamicAlloc** | Write | Boolean | If set to $true then max degree of parallelism will be dynamically configured. When this is set parameter is set to $true, the parameter MaxDop must be set to $null or not be configured. | |
+| **Ensure** | Write | String | When set to `'Present'` then max degree of parallelism will be set to either the value in parameter **MaxDop** or dynamically configured when parameter **DynamicAlloc** is set to `$true`. When set to `'Absent'` max degree of parallelism will be set to `0` which means no limit in number of processors used in parallel plan execution. | Present, Absent |
+| **DynamicAlloc** | Write | Boolean | If set to `$true` then max degree of parallelism will be dynamically configured. When this is set parameter is set to `$true`, the parameter **MaxDop** must be set to `$null` or not be configured. | |
 | **MaxDop** | Write | SInt32 | A numeric value to limit the number of processors used in parallel plan execution. | |
-| **ServerName** | Write | String | The host name of the SQL Server to be configured. Default value is $env:COMPUTERNAME. | |
+| **ServerName** | Write | String | The host name of the _SQL Server_ to be configured. Default value is `$env:COMPUTERNAME`. | |
 | **InstanceName** | Key | String | The name of the SQL instance to be configured. | |
-| **ProcessOnlyOnActiveNode** | Write | Boolean | Specifies that the resource will only determine if a change is needed if the target node is the active host of the SQL Server instance. | |
-| **IsActiveNode** | Read | Boolean | Determines if the current node is actively hosting the SQL Server instance. | |
+| **ProcessOnlyOnActiveNode** | Write | Boolean | Specifies that the resource will only determine if a change is needed if the target node is the active host of the _SQL Server_ instance. | |
+| **IsActiveNode** | Read | Boolean | Determines if the current node is actively hosting the _SQL Server_ instance. | |
 
 ## Description
 
@@ -19,6 +19,11 @@ configuration option. The max degree of parallelism option is used to limit
 the number of processors to use in parallel plan execution. Read more about
 max degree of parallelism in this article
 [Configure the max degree of parallelism Server Configuration Option](https://msdn.microsoft.com/en-us/library/ms189094.aspx)
+
+>**NOTE** This configuration option can also be configured using the DSC
+>resource _SqlConfiguration_ but will not allow the dynamic configuration
+>as this resource provides. Make sure this value is not configured by both
+>the resources _SqLMaxDop_ and _SqlConfiguration_!
 
 ## Formula for dynamically allocating max degree of parallelism
 

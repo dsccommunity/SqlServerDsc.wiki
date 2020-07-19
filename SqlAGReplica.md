@@ -4,25 +4,25 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | String | The name of the availability group replica. For named instances this must be in the following format 'ServerName\InstanceName'. | |
+| **Name** | Key | String | The name of the availability group replica. For named instances this must be in the following format `'ServerName\InstanceName'`. | |
 | **AvailabilityGroupName** | Key | String | The name of the availability group. | |
-| **ServerName** | Required | String | Hostname of the SQL Server to be configured. | |
-| **InstanceName** | Key | String | Name of the SQL instance to be configured. | |
-| **PrimaryReplicaServerName** | Write | String | Hostname of the SQL Server where the primary replica is expected to be active. If the primary replica is not found here, the resource will attempt to find the host that holds the primary replica and connect to it. | |
-| **PrimaryReplicaInstanceName** | Write | String | Name of the SQL instance where the primary replica lives. | |
-| **Ensure** | Write | String | Specifies if the availability group replica should be present or absent. Default value is 'Present'. | Present, Absent |
-| **AvailabilityMode** | Write | String | Specifies the replica availability mode. When creating a replica the default is 'AsynchronousCommit'. | AsynchronousCommit, SynchronousCommit |
-| **BackupPriority** | Write | UInt32 | Specifies the desired priority of the replicas in performing backups. The acceptable values for this parameter are: integers from 0 through 100. Of the set of replicas which are online and available, the replica that has the highest priority performs the backup. When creating a replica the default is 50. | |
+| **ServerName** | Required | String | Hostname of the _SQL Server_ to be configured. | |
+| **InstanceName** | Key | String | Name of the _SQL Server_ instance to be configured. | |
+| **PrimaryReplicaServerName** | Write | String | Hostname of the _SQL Server_ where the primary replica is expected to be active. If the primary replica is not found here, the resource will attempt to find the host that holds the primary replica and connect to it. | |
+| **PrimaryReplicaInstanceName** | Write | String | Name of the _SQL Server Database Engine_ instance where the primary replica lives. | |
+| **Ensure** | Write | String | Specifies if the availability group replica should be present or absent. Default value is `'Present'`. | Present, Absent |
+| **AvailabilityMode** | Write | String | Specifies the replica availability mode. When creating a replica the default is `'AsynchronousCommit'`. | AsynchronousCommit, SynchronousCommit |
+| **BackupPriority** | Write | UInt32 | Specifies the desired priority of the replicas in performing backups. The acceptable values for this parameter are: integers from `0` through `100`. Of the set of replicas which are online and available, the replica that has the highest priority performs the backup. When creating a replica the default is `50`. | |
 | **ConnectionModeInPrimaryRole** | Write | String | Specifies how the availability replica handles connections when in the primary role. | AllowAllConnections, AllowReadWriteConnections |
 | **ConnectionModeInSecondaryRole** | Write | String | Specifies how the availability replica handles connections when in the secondary role. | AllowNoConnections, AllowReadIntentConnectionsOnly, AllowAllConnections |
-| **EndpointHostName** | Write | String | Specifies the hostname or IP address of the availability group replica endpoint. When creating a group the default is the instance network name which is set in the code because the value can only be determined when connected to the SQL Instance. | |
-| **FailoverMode** | Write | String | Specifies the failover mode. When creating a replica the default value is 'Manual'. | Automatic, Manual |
-| **ReadOnlyRoutingConnectionUrl** | Write | String | Specifies the fully-qualified domain name (FQDN) and port to use when routing to the replica for read only connections. | |
+| **EndpointHostName** | Write | String | Specifies the hostname or IP address of the availability group replica endpoint. When creating a group the default is the instance network name which is set in the code because the value can only be determined when connected to the _SQL Server_ instance. | |
+| **FailoverMode** | Write | String | Specifies the failover mode. When creating a replica the default value is `'Manual'`. | Automatic, Manual |
+| **ReadOnlyRoutingConnectionUrl** | Write | String | Specifies the fully qualified domain name (FQDN) and port to use when routing to the replica for read only connections. | |
 | **ReadOnlyRoutingList** | Write | StringArray[] | Specifies an ordered list of replica server names that represent the probe sequence for connection director to use when redirecting read-only connections through this availability replica. This parameter applies if the availability replica is the current primary replica of the availability group. | |
-| **ProcessOnlyOnActiveNode** | Write | Boolean | Specifies that the resource will only determine if a change is needed if the target node is the active host of the SQL Server instance. | |
+| **ProcessOnlyOnActiveNode** | Write | Boolean | Specifies that the resource will only determine if a change is needed if the target node is the active host of the _SQL Server_ instance. | |
 | **EndpointPort** | Read | UInt16 | Returns the network port the endpoint is listening on. | |
-| **EndpointUrl** | Read | String | Returns the endpoint URL of the Availability Group Replica. | |
-| **IsActiveNode** | Read | Boolean | Returns if the current node is actively hosting the SQL Server instance. | |
+| **EndpointUrl** | Read | String | Returns the URL of the availability group replica endpoint. | |
+| **IsActiveNode** | Read | Boolean | Returns if the current node is actively hosting the _SQL Server Database Engine_ instance. | |
 
 ## Description
 

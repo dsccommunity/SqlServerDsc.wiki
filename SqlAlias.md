@@ -4,13 +4,13 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | String | The name of Alias (e.g. svr01\inst01). | |
-| **Protocol** | Write | String | Protocol to use when connecting. Valid values are 'TCP' or 'NP' (Named Pipes). Default value is 'TCP'. | TCP, NP |
-| **ServerName** | Write | String | The SQL Server you are aliasing (the NetBIOS name or FQDN). | |
-| **TcpPort** | Write | UInt16 | The TCP port the SQL Server instance is listening on. Only used when protocol is set to 'TCP'. Default value is port 1433. | |
-| **UseDynamicTcpPort** | Write | Boolean | The UseDynamicTcpPort specify that the Net-Library will determine the port dynamically. The port specified in Port number will not be used. Default value is $false. | |
-| **Ensure** | Write | String | Determines whether the alias should be added or removed. Default value is 'Present'. | Present, Absent |
-| **PipeName** | Read | String | Returns the Named Pipes path if Protocol is set to 'NP'. | |
+| **Name** | Key | String | The name of Alias (e.g. `'svr01\inst01'`). | |
+| **Protocol** | Write | String | Protocol to use when connecting. Valid values are `'TCP'` (_TCP/IP_) or `'NP'` (_Named Pipes_). Default value is `'TCP'`. | TCP, NP |
+| **ServerName** | Write | String | The _SQL Server_ you are aliasing. This should be set to the NetBIOS name or fully qualified domain name (FQDN). | |
+| **TcpPort** | Write | UInt16 | The TCP port the _SQL Server_ instance is listening on. Only used when **Protocol** is set to `'TCP'`. Default value is port `1433`. | |
+| **UseDynamicTcpPort** | Write | Boolean | Specifies that the Net-Library will determine the port dynamically. The port number specified in **Port** will be ignored. Default value is `$false`. | |
+| **Ensure** | Write | String | Determines whether the alias should be added (`'Present'`) or removed (`'Absent'`). Default value is `'Present'`. | Present, Absent |
+| **PipeName** | Read | String | Returns the _Named Pipes_ path if **Protocol** is set to `'NP'`. | |
 
 ## Description
 

@@ -4,16 +4,16 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **InstanceName** | Key | String | Name of the SQL Server Reporting Services instance to be configured. | |
-| **DatabaseServerName** | Required | String | Name of the SQL Server to host the Reporting Service database. | |
-| **DatabaseInstanceName** | Required | String | Name of the SQL Server instance to host the Reporting Service database. | |
-| **ReportServerVirtualDirectory** | Write | String | Report Server Web Service virtual directory. Optional. | |
-| **ReportsVirtualDirectory** | Write | String | Report Manager/Report Web App virtual directory name. Optional. | |
-| **ReportServerReservedUrl** | Write | StringArray[] | Report Server URL reservations. Optional. If not specified, 'http://+:80' URL reservation will be used. | |
-| **ReportsReservedUrl** | Write | StringArray[] | Report Manager/Report Web App URL reservations. Optional. If not specified, 'http://+:80' URL reservation will be used. | |
-| **UseSsl** | Write | Boolean | If connections to the Reporting Services must use SSL. If this parameter is not assigned a value, the default is that Reporting Services does not use SSL. | |
-| **SuppressRestart** | Write | Boolean | Reporting Services need to be restarted after initialization or settings change. If this parameter is set to $true, Reporting Services will not be restarted, even after initialization. | |
-| **IsInitialized** | Read | Boolean | Returns if the Reporting Services instance initialized or not. | |
+| **InstanceName** | Key | String | Name of the _SQL Server Reporting Services_ instance to be configured. | |
+| **DatabaseServerName** | Required | String | Name of the _SQL Server_ to host the _Reporting Services_ database. | |
+| **DatabaseInstanceName** | Required | String | Name of the _SQL Server_ instance to host the _Reporting Services_ database. | |
+| **ReportServerVirtualDirectory** | Write | String | _Report Server Web Service_ virtual directory. Optional. | |
+| **ReportsVirtualDirectory** | Write | String | _Report Manager_ or _Report Web App_ virtual directory name. Optional. | |
+| **ReportServerReservedUrl** | Write | StringArray[] | _Report Server_ URL reservations. Optional. If not specified, `'http://+:80'` URL reservation will be used. | |
+| **ReportsReservedUrl** | Write | StringArray[] | _Report Manager_ or _Report Web App_ URL reservations. Optional. If not specified, `'http://+:80'` URL reservation will be used. | |
+| **UseSsl** | Write | Boolean | If connections to the _Reporting Services_ must use SSL. If this parameter is not assigned a value, the default is that _Reporting Services_ does not use SSL. | |
+| **SuppressRestart** | Write | Boolean | _Reporting Services_ need to be restarted after initialization or settings change. If this parameter is set to `$true`, _Reporting Services_ will not be restarted, even after initialization. | |
+| **IsInitialized** | Read | Boolean | Returns if the _Reporting Services_ instance initialized or not. | |
 
 ## Description
 

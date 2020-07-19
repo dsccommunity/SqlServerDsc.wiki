@@ -5,12 +5,12 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **EndpointName** | Key | String | The name of the endpoint. | |
-| **InstanceName** | Key | String | The name of the SQL instance to be configured. | |
-| **EndpointType** | Required | String | Specifies the type of endpoint. Currently the only type that is supported is the Database Mirror type. | DatabaseMirroring |
-| **Ensure** | Write | String | If the endpoint should be present or absent. Default values is 'Present'. | Present, Absent |
-| **Port** | Write | UInt16 | The network port the endpoint is listening on. Default value is 5022, but default value is only used during endpoint creation, it is not enforce. | |
-| **ServerName** | Write | String | The host name of the SQL Server to be configured. Default value is $env:COMPUTERNAME. | |
-| **IpAddress** | Write | String | The network IP address the endpoint is listening on. Default value is '0.0.0.0' which means listen on any valid IP address. The default value is only used during endpoint creation, it is not enforce. | |
+| **InstanceName** | Key | String | The name of the _SQL Server_ instance to be configured. | |
+| **EndpointType** | Required | String | Specifies the type of endpoint. Currently the only type that is supported is the _Database Mirroring_ type. | DatabaseMirroring |
+| **Ensure** | Write | String | If the endpoint should be present or absent. Default values is `'Present'`. | Present, Absent |
+| **Port** | Write | UInt16 | The network port the endpoint is listening on. Default value is `5022`, but default value is only used during endpoint creation, it is not enforce. | |
+| **ServerName** | Write | String | The host name of the SQL Server to be configured. Default value is `$env:COMPUTERNAME`. | |
+| **IpAddress** | Write | String | The network IP address the endpoint is listening on. Default value is `'0.0.0.0'` which means listen on any valid IP address. The default value is only used during endpoint creation, it is not enforce. | |
 | **Owner** | Write | String | The owner of the endpoint. Default is the login used for the creation. | |
 | **State** | Write | String | Specifies the state of the endpoint. When an endpoint is created and the state is not specified then the endpoint will be started after it is created. The state will not be enforced unless the parameter is specified. | Started, Stopped, Disabled |
 

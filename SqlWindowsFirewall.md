@@ -4,16 +4,16 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Ensure** | Write | String | Ensures that SQL firewall rules are 'Present' or 'Absent' on the machine. | Present, Absent |
+| **Ensure** | Write | String | Ensures that _SQL Server_ services firewall rules are `'Present'` or `'Absent'` on the machine. | Present, Absent |
 | **SourcePath** | Write | String | UNC path to the root of the source files for installation. | |
-| **Features** | Key | String | SQL features to enable firewall rules for. | |
-| **InstanceName** | Key | String | SQL instance to enable firewall rules for. | |
-| **DatabaseEngineFirewall** | Read | Boolean | Returns if the firewall rule for the Database Engine is enabled. | |
-| **BrowserFirewall** | Read | Boolean | Returns if the firewall rule for the Browser is enabled. | |
-| **ReportingServicesFirewall** | Read | Boolean | Returns if the firewall rule for Reporting Services is enabled. | |
-| **AnalysisServicesFirewall** | Read | Boolean | Returns if the firewall rule for Analysis Services is enabled. | |
-| **IntegrationServicesFirewall** | Read | Boolean | Returns if the firewall rule for the Integration Services is enabled. | |
-| **SourceCredential** | Write | PSCredential | Credentials used to access the path set in the parameter 'SourcePath'. This parameter is optional either if built-in parameter 'PsDscRunAsCredential' is used, or if the source path can be access using the SYSTEM account. | |
+| **Features** | Key | String | _SQL Server_ features to enable firewall rules for. | |
+| **InstanceName** | Key | String | _SQL Server_ instance to enable firewall rules for. | |
+| **DatabaseEngineFirewall** | Read | Boolean | Returns wether the firewall rule(s) for the _SQL Server Database Engine_ is enabled. | |
+| **BrowserFirewall** | Read | Boolean | Returns wether the firewall rule(s) for the _SQL Server Browser_ is enabled. | |
+| **ReportingServicesFirewall** | Read | Boolean | Returns wether the firewall rule(s) for _SQL Server Reporting Services_ is enabled. | |
+| **AnalysisServicesFirewall** | Read | Boolean | Returns wether the firewall rule(s) for _SQL Server Analysis Services_ is enabled. | |
+| **IntegrationServicesFirewall** | Read | Boolean | Returns wether the firewall rule(s) for the _SQL Server Integration Services_ is enabled. | |
+| **SourceCredential** | Write | PSCredential | Credentials used to access the path set in the parameter **SourcePath**. This parameter is optional either if built-in parameter **PsDscRunAsCredential** is used, or if the source path can be access using the SYSTEM account. | |
 
 ## Description
 

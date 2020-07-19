@@ -4,9 +4,9 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **InstanceName** | Key | String | The name of the SQL instance to be configured. | |
-| **ServerName** | Write | String | The host name of the SQL Server to be configured. Default value is $env:COMPUTERNAME. | |
-| **Ensure** | Write | String | If the permission should be present or absent. Default value is 'Present'. | Present, Absent |
+| **InstanceName** | Key | String | The name of the _SQL Server_ instance to be configured. | |
+| **ServerName** | Write | String | The host name of the _SQL Server_ to be configured. Default value is `$env:COMPUTERNAME`. | |
+| **Ensure** | Write | String | If the permission should be present or absent. Default value is `'Present'`. | Present, Absent |
 | **Principal** | Key | String | The login to which permission will be set. | |
 | **Permission** | Write | StringArray[] | The permission to set for the login. | ConnectSql, AlterAnyAvailabilityGroup, ViewServerState, AlterAnyEndPoint |
 
