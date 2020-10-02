@@ -6,18 +6,20 @@
 | --- | --- | --- | --- | --- |
 | **EndpointName** | Key | String | The name of the endpoint. | |
 | **InstanceName** | Key | String | The name of the _SQL Server_ instance to be configured. | |
-| **EndpointType** | Required | String | Specifies the type of endpoint. Currently the only type that is supported is the _Database Mirroring_ type. | DatabaseMirroring |
+| **EndpointType** | Required | String | Specifies the type of endpoint. Currently the only types that are supported are the _Database Mirroring_ and the _Service Broker_ type. | DatabaseMirroring, ServiceBroker |
 | **Ensure** | Write | String | If the endpoint should be present or absent. Default values is `'Present'`. | Present, Absent |
 | **Port** | Write | UInt16 | The network port the endpoint is listening on. Default value is `5022`, but default value is only used during endpoint creation, it is not enforce. | |
 | **ServerName** | Write | String | The host name of the SQL Server to be configured. Default value is `$env:COMPUTERNAME`. | |
 | **IpAddress** | Write | String | The network IP address the endpoint is listening on. Default value is `'0.0.0.0'` which means listen on any valid IP address. The default value is only used during endpoint creation, it is not enforce. | |
 | **Owner** | Write | String | The owner of the endpoint. Default is the login used for the creation. | |
+| **IsMessageForwardingEnabled** | Write | Boolean | Specifies whether messages received by this endpoint that are for services located elsewhere will be forwarded. | |
+| **MessageForwardingSize** | Write | UInt32 | Specifies the maximum amount of storage in megabytes to allocate for the endpoint to use when storing messages that are to be forwarded. | |
 | **State** | Write | String | Specifies the state of the endpoint. When an endpoint is created and the state is not specified then the endpoint will be started after it is created. The state will not be enforced unless the parameter is specified. | Started, Stopped, Disabled |
 
 ## Description
 
 The `SqlEndpoint` DSC resource is used to create an endpoint. Currently
-it only supports creating a database mirror endpoint. A database mirror
+it only supports creating a database mirror and a service broker endpoint. A database mirror
 endpoint can be used by AlwaysOn.
 
 >Note: The endpoint will be started after creation, but will not be enforced
@@ -122,6 +124,49 @@ Configuration Example
 ```
 
 ### Example 3
+
+This example will add a Service Broker endpoint, to a instance, complete with MessageForwarding
+
+
+```powershell
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [System.Management.Automation.PSCredential]
+        $SqlAdministratorCredential
+    )
+
+    Import-DscResource -ModuleName 'SqlServerDsc'
+
+    node localhost
+    {
+        SqlEndpoint 'ServiceBroker'
+        {
+            Ensure                     = 'Present'
+
+            EndpointName               = 'SSBR'
+            EndpointType               = 'ServiceBroker'
+            Port                       = 5023
+            IpAddress                  = '192.168.0.20'
+            Owner                      = 'sa'
+            State                      = 'Started'
+
+            ServerName                 = 'server1.company.local'
+            InstanceName               = 'INST1'
+
+            IsMessageForwardingEnabled = $true
+            MessageForwardingSize      = 2
+
+            PsDscRunAsCredential       = $SqlAdministratorCredential
+
+        }
+    }
+}
+```
+
+### Example 4
 
 This example will remove an Database Mirror endpoint from two instances.
 
