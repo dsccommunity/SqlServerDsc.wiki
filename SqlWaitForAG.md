@@ -4,6 +4,8 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
+| **InstanceName** | Key | String | The name of the _SQL Server_ instance to be configured. | |
+| **ServerName** | Write | String | The host name of the _SQL Server_ to be configured. Default value is `$env:COMPUTERNAME`. | |
 | **Name** | Key | String | Name of the cluster role/group to look for (normally the same as the _Availability Group_ name). | |
 | **RetryIntervalSec** | Write | UInt64 | The interval, in seconds, to check for the presence of the cluster role/group. Default value is `20` seconds. When the cluster role/group has been found the resource will wait for this amount of time once more before returning. | |
 | **RetryCount** | Write | UInt32 | Maximum number of retries until the resource will timeout and throw an error. Default values is `30` times. | |
@@ -12,8 +14,9 @@
 ## Description
 
 The `SqlWaitForAG` DSC resource will wait for a cluster role/group to be
-created. This is used to wait for an Availability Group to create the
-cluster role/group in the cluster.
+created. When the cluster group is found it will wait for the availability group to become available. 
+When the availability group has been found the resource will wait the amount of time specified 
+in the parameter RetryIntervalSec before returning.
 
 ## Requirements
 
@@ -27,15 +30,6 @@ cluster role/group in the cluster.
   to run the cmdlet Get-ClusterGroup.
 
 ## Known issues
-
-* This resource evaluates if the Windows Failover Cluster role/group
-  has been created. But the Windows Failover Cluster role/group is created
-  before the Availability Group is in a ready state. When the Windows Failover
-  Cluster role/group is found the resource will wait one more time
-  according to the value of `RetryIntervalSec` before returning. There is
-  currently no check to validate that the Availability Group was successfully
-  created and is in a ready state. A workaround is instead use [`WaitForAny`](https://docs.microsoft.com/en-us/powershell/scripting/dsc/reference/resources/windows/waitforanyresource?view=powershell-7)
-  resource. This is being tracked in [issue #1569](https://github.com/dsccommunity/SqlServerDsc/issues/1569).
 
 All issues are not listed here, see [here for all open issues](https://github.com/dsccommunity/SqlServerDsc/issues?q=is%3Aissue+is%3Aopen+in%3Atitle+SqlWaitForAG).
 
@@ -64,6 +58,7 @@ Configuration Example
             Name                 = 'AGTest1'
             RetryIntervalSec     = 20
             RetryCount           = 30
+            InstanceName         = 'MSSQLSERVER'
 
             PsDscRunAsCredential = $SqlAdministratorCredential
         }
@@ -94,6 +89,7 @@ Configuration Example
             Name                 = 'AGTest1'
             RetryIntervalSec     = 20
             RetryCount           = 30
+            InstanceName         = 'MSSQLSERVER'
 
             PsDscRunAsCredential = $SqlAdministratorCredential
         }
@@ -103,6 +99,7 @@ Configuration Example
             Name                 = 'AGTest2'
             RetryIntervalSec     = 20
             RetryCount           = 30
+            InstanceName         = 'MSSQLSERVER'
 
             PsDscRunAsCredential = $SqlAdministratorCredential
         }
