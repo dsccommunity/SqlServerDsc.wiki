@@ -40,5 +40,6 @@
 - [SqlServerNetwork](SqlServerNetwork)
 - [SqlServiceAccount](SqlServiceAccount)
 - [SqlSetup](SqlSetup)
+- [SqlTraceFlag](SqlTraceFlag)
 - [SqlWaitForAG](SqlWaitForAG)
 - [SqlWindowsFirewall](SqlWindowsFirewall)
