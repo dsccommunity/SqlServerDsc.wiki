@@ -7,7 +7,7 @@
 | **Name** | Key | String | Specifies the name of the database user to be added or removed. | |
 | **InstanceName** | Key | String | Specifies the _SQL Server_ instance in which the database exist. | |
 | **DatabaseName** | Key | String | Specifies the name of the database in which to configure the database user. | |
-| **ServerName** | Write | String | Specifies the host name of the _SQL Server_ on which the instance exist. Default value is `$env:COMPUTERNAME`. | |
+| **ServerName** | Write | String | Specifies the host name of the _SQL Server_ on which the instance exist. Default value is the current computer name. | |
 | **LoginName** | Write | String | Specifies the name of the login to associate with the database user. This must be specified if parameter **UserType** is set to `'Login'`. | |
 | **AsymmetricKeyName** | Write | String | Specifies the name of the asymmetric key to associate with the database user. This must be specified if parameter **UserType** is set to `'AsymmetricKey'`. | |
 | **CertificateName** | Write | String | Specifies the name of the certificate to associate with the database user. This must be specified if parameter **UserType** is set to `'Certificate'`. | |

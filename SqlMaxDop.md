@@ -7,7 +7,7 @@
 | **Ensure** | Write | String | When set to `'Present'` then max degree of parallelism will be set to either the value in parameter **MaxDop** or dynamically configured when parameter **DynamicAlloc** is set to `$true`. When set to `'Absent'` max degree of parallelism will be set to `0` which means no limit in number of processors used in parallel plan execution. | Present, Absent |
 | **DynamicAlloc** | Write | Boolean | If set to `$true` then max degree of parallelism will be dynamically configured. When this is set parameter is set to `$true`, the parameter **MaxDop** must be set to `$null` or not be configured. | |
 | **MaxDop** | Write | SInt32 | A numeric value to limit the number of processors used in parallel plan execution. | |
-| **ServerName** | Write | String | The host name of the _SQL Server_ to be configured. Default value is `$env:COMPUTERNAME`. | |
+| **ServerName** | Write | String | The host name of the _SQL Server_ to be configured. Default value is the current computer name. | |
 | **InstanceName** | Key | String | The name of the SQL instance to be configured. | |
 | **ProcessOnlyOnActiveNode** | Write | Boolean | Specifies that the resource will only determine if a change is needed if the target node is the active host of the _SQL Server_ instance. | |
 | **IsActiveNode** | Read | Boolean | Determines if the current node is actively hosting the _SQL Server_ instance. | |

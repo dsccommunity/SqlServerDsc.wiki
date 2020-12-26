@@ -8,7 +8,7 @@
 | **InstanceName** | Key | String | Name of the _SQL Server_ instance to be configured. | |
 | **Ensure** | Write | String | The specified login should be `'Present'` or `'Absent'`. Default is `'Present'`. | Present, Absent |
 | **LoginType** | Write | String | The type of login to be created. If LoginType is `'WindowsUser'` or `'WindowsGroup'` then provide the name in the format `DOMAIN\name`. Default is `'WindowsUser'`. The login types `'Certificate'`, `'AsymmetricKey'`, `'ExternalUser'`, and `'ExternalGroup'` are not yet implemented and will currently throw an exception if used. | WindowsUser, WindowsGroup, SqlLogin, Certificate, AsymmetricKey, ExternalUser, ExternalGroup |
-| **ServerName** | Write | String | The hostname of the _SQL Server_ to be configured. Default value is `$env:COMPUTERNAME`. | |
+| **ServerName** | Write | String | The hostname of the _SQL Server_ to be configured. Default value is the current computer name. | |
 | **LoginCredential** | Write | PSCredential | Specifies the password as a `[PSCredential]` object. Only applies to _SQL Logins_. | |
 | **LoginMustChangePassword** | Write | Boolean | Specifies if the login is required to have its password change on the next login. Only applies to _SQL Logins_. Default value is `$true`. | |
 | **LoginPasswordExpirationEnabled** | Write | Boolean | Specifies if the login password is required to expire in accordance to the operating system security policy. Only applies to _SQL Logins_. Default value is `$true`. | |

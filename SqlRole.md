@@ -6,7 +6,7 @@
 | --- | --- | --- | --- | --- |
 | **ServerRoleName** | Key | String | The name of of _SQL Server Database Engine_ role to add or remove. | |
 | **InstanceName** | Key | String | The name of the _SQL Server_ instance to be configured. | |
-| **ServerName** | Write | String | The host name of the _SQL Server_ to be configured. Default value is `$env:COMPUTERNAME`. | |
+| **ServerName** | Write | String | The host name of the _SQL Server_ to be configured. Default value is the current computer name. | |
 | **Ensure** | Write | String | An enumerated value that describes if the server role is added (`'Present'`) or dropped (`'Absent'`). Default value is `'Present'`. | Present, Absent |
 | **Members** | Write | StringArray[] | The members the server role should have. This parameter will replace all the current server role members with the specified members. | |
 | **MembersToInclude** | Write | StringArray[] | The members the server role should include. This parameter will only add members to a server role. Can not be used at the same time as parameter **Members**. | |

@@ -10,7 +10,7 @@
 | **InstanceName** | Key | String | The name of the _SQL Server_ instance to be configured. Default value is `'MSSQLSERVER'`. | |
 | **Permissions** | Required | StringArray[] | The permissions to be granted or denied for the user in the database. | |
 | **Ensure** | Write | String | If the permission should be granted (`'Present'`) or revoked (`'Absent'`). | Present, Absent |
-| **ServerName** | Write | String | The host name of the _SQL Server_ to be configured. Default value is `$env:COMPUTERNAME`. | |
+| **ServerName** | Write | String | The host name of the _SQL Server_ to be configured. Default value is the current computer name. | |
 
 ## Description
 

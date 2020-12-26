@@ -9,7 +9,7 @@
 | **EndpointType** | Required | String | Specifies the type of endpoint. Currently the only types that are supported are the _Database Mirroring_ and the _Service Broker_ type. | DatabaseMirroring, ServiceBroker |
 | **Ensure** | Write | String | If the endpoint should be present or absent. Default values is `'Present'`. | Present, Absent |
 | **Port** | Write | UInt16 | The network port the endpoint is listening on. Default value is `5022`, but default value is only used during endpoint creation, it is not enforce. | |
-| **ServerName** | Write | String | The host name of the SQL Server to be configured. Default value is `$env:COMPUTERNAME`. | |
+| **ServerName** | Write | String | The host name of the SQL Server to be configured. Default value is the current computer name. | |
 | **IpAddress** | Write | String | The network IP address the endpoint is listening on. Default value is `'0.0.0.0'` which means listen on any valid IP address. The default value is only used during endpoint creation, it is not enforce. | |
 | **Owner** | Write | String | The owner of the endpoint. Default is the login used for the creation. | |
 | **IsMessageForwardingEnabled** | Write | Boolean | Specifies whether messages received by this endpoint that are for services located elsewhere will be forwarded. | |

@@ -7,7 +7,7 @@
 | **InstanceName** | Key | String | The name of the _SQL Server_ instance to be configured. | |
 | **Principal** | Key | String | The login to which permission will be set. | |
 | **Name** | Required | String | The name of the endpoint. | |
-| **ServerName** | Write | String | The host name of the _SQL Server_ to be configured. Default value is `$env:COMPUTERNAME`. | |
+| **ServerName** | Write | String | The host name of the _SQL Server_ to be configured. Default value is the current computer name. | |
 | **Ensure** | Write | String | If the permission should be present or absent. Default value is `'Present'`. | Present, Absent |
 | **Permission** | Write | String | The permission to set for the login. Valid value for permission is only `'CONNECT'`. | CONNECT |
 

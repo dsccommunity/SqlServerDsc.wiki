@@ -11,7 +11,7 @@
 | **ObjectType** | Key | String | Specifies the type of the database object specified in parameter **ObjectName**. | Schema, Table, View, StoredProcedure |
 | **Name** | Key | String | Specifies the name of the database user, user-defined database role, or database application role that will have the permission. | |
 | **Permission** | Required | DSC_DatabaseObjectPermission[] | Specifies the permissions for the database object and the principal. The permissions is an array of embedded instances of the `DSC_DatabaseObjectPermission` CIM class. | |
-| **ServerName** | Write | String | Specifies the host name of the _SQL Server_ to be configured. Default value is `$env:COMPUTERNAME`. | |
+| **ServerName** | Write | String | Specifies the host name of the _SQL Server_ to be configured. Default value is the current computer name. | |
 | **Force** | Write | Boolean | Specifies that permissions that has parameter **Ensure** set to `'Present'` (the default value for permissions) should always be enforced even if that encompasses cascading revocations. An example if the desired state is `'Grant'` but the current state is `'GrantWithGrant'`. If parameter **Force** is set to `$true` the _With Grant_ permission is revoked, if set to `$false` an exception is thrown since the desired state could not be set. Default is to throw an exception. | |
 
 ### DSC_DatabaseObjectPermission

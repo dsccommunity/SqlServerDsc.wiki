@@ -6,7 +6,7 @@
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | The name of the _SQL Server Agent_ operator. | |
 | **Ensure** | Write | String | Specifies if the _SQL Server Agent_ operator should be present or absent. Default value is `'Present'`. | Present, Absent |
-| **ServerName** | Write | String | The host name of the _SQL Server_ to be configured. Default value is `$env:COMPUTERNAME`. | |
+| **ServerName** | Write | String | The host name of the _SQL Server_ to be configured. Default value is the current computer name. | |
 | **InstanceName** | Key | String | The name of the SQL Server instance to be configured. | |
 | **EmailAddress** | Write | String | The email address to be used for the _SQL Server Agent_ operator. | |
 

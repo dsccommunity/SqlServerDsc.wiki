@@ -5,7 +5,7 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **InstanceName** | Key | String | The name of the _SQL Server_ instance to be configured. | |
-| **ServerName** | Write | String | The host name of the _SQL Server_ to be configured. Default value is `$env:COMPUTERNAME`. | |
+| **ServerName** | Write | String | The host name of the _SQL Server_ to be configured. Default value is the current computer name. | |
 | **Name** | Key | String | Name of the cluster role/group to look for (normally the same as the _Availability Group_ name). | |
 | **RetryIntervalSec** | Write | UInt64 | The interval, in seconds, to check for the presence of the cluster role/group. Default value is `20` seconds. When the cluster role/group has been found the resource will wait for this amount of time once more before returning. | |
 | **RetryCount** | Write | UInt32 | Maximum number of retries until the resource will timeout and throw an error. Default values is `30` times. | |

@@ -6,7 +6,7 @@
 | --- | --- | --- | --- | --- |
 | **Name** | Required | String | The name of the _SQL Server Agent_ failsafe operator. | |
 | **Ensure** | Write | String | Specifies if the _SQL Server Agent_ failsafe operator should be present or absent. Default value is `'Present'`. | Present, Absent |
-| **ServerName** | Write | String | The host name of the _SQL Server_ to be configured. Default value is `$env:COMPUTERNAME`. | |
+| **ServerName** | Write | String | The host name of the _SQL Server_ to be configured. Default value is the current computer name. | |
 | **InstanceName** | Key | String | The name of the _SQL Server_ instance to be configured. | |
 | **NotificationMethod** | Write | String | The method of notification for the failsafe operator. The default value is `'None'`. | None, NotifyEmail, Pager, NetSend, NotifyAll |
 
