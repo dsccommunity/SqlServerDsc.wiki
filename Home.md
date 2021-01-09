@@ -1,6 +1,6 @@
 # Welcome to the SqlServerDsc wiki
 
-<sup>*SqlServerDsc v15.0.1-preview0009*</sup>
+<sup>*SqlServerDsc v15.0.1-preview0010*</sup>
 
 Here you will find all the information you need to make use of the SqlServerDsc
 DSC resources in the latest release. This includes details of the resources
@@ -58,4 +58,4 @@ _SQLPS_ that is installed with SQL Server.
 
 ## Change log
 
-A full list of changes in each version can be found in the [change log](https://github.com/dsccommunity/SqlServerDsc/blob/master/CHANGELOG.md).
+A full list of changes in each version can be found in the [change log](https://github.com/dsccommunity/SqlServerDsc/blob/main/CHANGELOG.md).
