@@ -10,7 +10,7 @@
 | **LoginType** | Write | String | The type of login to be created. If LoginType is `'WindowsUser'` or `'WindowsGroup'` then provide the name in the format `DOMAIN\name`. Default is `'WindowsUser'`. The login types `'Certificate'`, `'AsymmetricKey'`, `'ExternalUser'`, and `'ExternalGroup'` are not yet implemented and will currently throw an exception if used. | WindowsUser, WindowsGroup, SqlLogin, Certificate, AsymmetricKey, ExternalUser, ExternalGroup |
 | **ServerName** | Write | String | The hostname of the _SQL Server_ to be configured. Default value is the current computer name. | |
 | **LoginCredential** | Write | PSCredential | Specifies the password as a `[PSCredential]` object. Only applies to _SQL Logins_. | |
-| **LoginMustChangePassword** | Write | Boolean | Specifies if the login is required to have its password change on the next login. Only applies to _SQL Logins_. Default value is `$true`. | |
+| **LoginMustChangePassword** | Write | Boolean | Specifies if the login is required to have its password change on the next login. Only applies to _SQL Logins_. Default value is `$true`. This cannot be updated on a pre-existing _SQL Login_ and any attempt to do this will throw an exception. | |
 | **LoginPasswordExpirationEnabled** | Write | Boolean | Specifies if the login password is required to expire in accordance to the operating system security policy. Only applies to _SQL Logins_. Default value is `$true`. | |
 | **LoginPasswordPolicyEnforced** | Write | Boolean | Specifies if the login password is required to conform to the password policy specified in the system security policy. Only applies to _SQL Logins_. Default value is `$true`. | |
 | **Disabled** | Write | Boolean | Specifies if the login is disabled. Default value is `$false`. | |
@@ -25,9 +25,17 @@ for a SQL Server instance.
 
 * Target machine must be running Windows Server 2012 or later.
 * Target machine must be running SQL Server Database Engine 2012 or later.
-* When the `LoginType` `'SqlLogin'` is used, then the login authentication
+* When the `LoginType` of `'SqlLogin'` is used, then the login authentication
   mode must have been set to `Mixed` or `Normal`. If set to `Integrated`
   and error will be thrown.
+* The `LoginMustChangePassword` property/parameter is only valid on a `SqlLogin`
+  where the `LoginType` property/parameter is set to `'SqlLogin'`.
+* The `LoginMustChangePassword` property/parameter can **not** be used to change
+  this setting on a pre-existing `SqlLogin` - This property/parameter can only
+  be used when creating a new `SqlLogin` and where subsequent updates will
+  not be applied or, alternatively, when the desired state will not change (for example,
+  where `LoginMustChangePassword` is initially set to `$false` and will always
+  be set to `$false`).
 
 ## Known issues
 
