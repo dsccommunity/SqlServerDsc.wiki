@@ -110,6 +110,9 @@ replica and an Always On secondary replica, and where each replica has
 a different SQL service account.
 
 ```powershell
+[Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseDeclaredVarsMoreThanAssignments', '', Justification='The variable $ConfigurationData is used by the HQRM test')]
+param ()
+
 $ConfigurationData = @{
     AllNodes = @(
         @{
@@ -151,7 +154,7 @@ Configuration Example
 
     Import-DscResource -ModuleName 'SqlServerDsc'
 
-    node $AllNodes.Where{$_.Role -eq 'PrimaryReplica' }.NodeName
+    node $AllNodes.Where{ $_.Role -eq 'PrimaryReplica' }.NodeName
     {
         SqlEndpointPermission 'SQLConfigureEndpointPermissionPrimary'
         {
@@ -213,6 +216,9 @@ This example will remove connect permission to both an Always On primary replica
 Always On secondary replica, and where each replica has a different SQL service account.
 
 ```powershell
+[Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseDeclaredVarsMoreThanAssignments', '', Justification='The variable $ConfigurationData is used by the HQRM test')]
+param ()
+
 $ConfigurationData = @{
     AllNodes = @(
         @{
@@ -254,7 +260,7 @@ Configuration Example
 
     Import-DscResource -ModuleName 'SqlServerDsc'
 
-    node $AllNodes.Where{$_.Role -eq 'PrimaryReplica' }.NodeName
+    node $AllNodes.Where{ $_.Role -eq 'PrimaryReplica' }.NodeName
     {
         SqlEndpointPermission 'RemoveSQLConfigureEndpointPermissionPrimary'
         {
