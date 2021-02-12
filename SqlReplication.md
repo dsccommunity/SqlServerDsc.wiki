@@ -5,8 +5,8 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **InstanceName** | Key | String | Specifies the _SQL Server_ instance name where replication distribution will be configured. | |
-| **Ensure** | Write | String | `'Present'` will configure replication, `'Absent'` will disable (remove) replication. Default value is `'Present'`. | Present, Absent |
-| **DistributorMode** | Required | String | `'Local'` - Instance will be configured as it's own distributor. `'Remote'` - Instance will be configure with remote distributor (remote distributor needs to be already configured for distribution). | Local, Remote |
+| **Ensure** | Write | String | `'Present'` will configure replication, `'Absent'` will disable (remove) replication. Default value is `'Present'`. | `Present`, `Absent` |
+| **DistributorMode** | Required | String | `'Local'` - Instance will be configured as it's own distributor. `'Remote'` - Instance will be configure with remote distributor (remote distributor needs to be already configured for distribution). | `Local`, `Remote` |
 | **AdminLinkCredentials** | Required | PSCredential | AdminLink password to be used when setting up publisher distributor relationship. | |
 | **DistributionDBName** | Write | String | Distribution database name. If the parameter **DistributionMode**  is set to `'Local'` this will be created, if `'Remote'` needs to match distribution database on remote distributor. Default value is `'distributor'`. | |
 | **RemoteDistributor** | Write | String | Specifies the _SQL Server_ network name that will be used as distributor for local instance. Required if parameter **DistributionMode**  is set to `'Remote'`. | |

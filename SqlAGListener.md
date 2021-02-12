@@ -7,7 +7,7 @@
 | **InstanceName** | Key | String | The _SQL Server_ instance name of the primary replica. | |
 | **ServerName** | Required | String | The host name or fully qualified domain name (FQDN) of the primary replica. | |
 | **Name** | Required | String | The name of the availability group listener, max 15 characters. This name will be used as the _Virtual Computer Object_ (VCO). | |
-| **Ensure** | Write | String | If the availability group listener should be present or absent. Default value is `'Present'`. | Present, Absent |
+| **Ensure** | Write | String | If the availability group listener should be present or absent. Default value is `'Present'`. | `Present`, `Absent` |
 | **AvailabilityGroup** | Key | String | The name of the availability group to which the availability group listener is or will be connected. | |
 | **IpAddress** | Write | StringArray[] | The IP address used for the availability group listener, in the format `'192.168.10.45/255.255.252.0'`. If using DHCP, set to the first IP-address of the DHCP subnet, in the format `'192.168.8.1/255.255.252.0'`. Must be valid in the cluster-allowed IP range. | |
 | **Port** | Write | UInt16 | The port used for the availability group listener. | |

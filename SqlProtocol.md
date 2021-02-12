@@ -5,7 +5,7 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **InstanceName** | Key | String | Specifies the name of the _SQL Server_ instance to enable the protocol for. | |
-| **ProtocolName** | Key | String | Specifies the name of network protocol to be configured. | SharedMemory, NamedPipes, TcpIp |
+| **ProtocolName** | Key | String | Specifies the name of network protocol to be configured. | `SharedMemory`, `NamedPipes`, `TcpIp` |
 | **ServerName** | Write | String | Specifies the host name of the _SQL Server_ to be configured. If the SQL Server belongs to a cluster or availability group specify the host name for the listener or cluster group. Default value is the current computer name. | |
 | **Enabled** | Write | Boolean | Specifies if the protocol should be enabled or disabled. | |
 | **ListenOnAllIpAddresses** | Write | Boolean | Specifies to listen on all IP addresses. Only used for the _TCP/IP_ protocol, ignored for all other protocols. | |

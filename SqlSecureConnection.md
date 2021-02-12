@@ -9,7 +9,7 @@
 | **ForceEncryption** | Write | Boolean | If all connections to the _SQL Server_ instance should be encrypted. If this parameter is not assigned a value, the default value is `$true` meaning that all connections must be encrypted. | |
 | **ServiceAccount** | Required | String | Name of the account running the _SQL Server_ _Windows_ service. If this parameter is set to `'LocalSystem'` then a connection error is displayed, instead use the value `'SYSTEM'`. | |
 | **SuppressRestart** | Write | Boolean | If set to `$true` then the required restart will be suppressed. You will need to restart the service before changes will take effect. The default value is `$false`. | |
-| **Ensure** | Write | String | If encryption should be enabled (`'Present'`) or disabled (`'Absent'`). | Present, Absent |
+| **Ensure** | Write | String | If encryption should be enabled (`'Present'`) or disabled (`'Absent'`). | `Present`, `Absent` |
 
 ## Description
 

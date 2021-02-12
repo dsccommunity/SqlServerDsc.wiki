@@ -7,7 +7,7 @@
 | **InstanceName** | Key | String | The name of the SQL instance to be configured. | |
 | **ServerName** | Write | String | The host name of the SQL Server to be configured. Default value is $env:COMPUTERNAME. | |
 | **Name** | Key | String | The name of the endpoint. | |
-| **State** | Write | String | The state of the endpoint. Valid states are Started, Stopped or Disabled. Default value is 'Started'. | Started, Stopped, Disabled |
+| **State** | Write | String | The state of the endpoint. Valid states are Started, Stopped or Disabled. Default value is 'Started'. | `Started`, `Stopped`, `Disabled` |
 
 # DEPRECATION NOTICE
 

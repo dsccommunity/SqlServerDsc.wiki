@@ -5,7 +5,7 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **InstanceName** | Key | String | The name of the _SQL Server_ instance to be configured. | |
-| **Type** | Key | String | The type of database default location to be configured. | Data, Log, Backup |
+| **Type** | Key | String | The type of database default location to be configured. | `Data`, `Log`, `Backup` |
 | **Path** | Required | String | The path to the default directory to be set for the type specified in the parameter **Type**. | |
 | **ServerName** | Write | String | The host name of the _SQL Server_ to be configured. Default value is the current computer name. | |
 | **RestartService** | Write | Boolean | If set to `$true` then _SQL Server_ and dependent services will be restarted if a change to the configuration is made. The default value is `$false`. | |

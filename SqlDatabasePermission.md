@@ -6,10 +6,10 @@
 | --- | --- | --- | --- | --- |
 | **DatabaseName** | Key | String | The name of the database. | |
 | **Name** | Key | String | The name of the user that should be granted or denied the permission. | |
-| **PermissionState** | Key | String | The state of the permission. | Grant, Deny, GrantWithGrant |
+| **PermissionState** | Key | String | The state of the permission. | `Grant`, `Deny`, `GrantWithGrant` |
 | **InstanceName** | Key | String | The name of the _SQL Server_ instance to be configured. Default value is `'MSSQLSERVER'`. | |
 | **Permissions** | Required | StringArray[] | The permissions to be granted or denied for the user in the database. | |
-| **Ensure** | Write | String | If the permission should be granted (`'Present'`) or revoked (`'Absent'`). | Present, Absent |
+| **Ensure** | Write | String | If the permission should be granted (`'Present'`) or revoked (`'Absent'`). | `Present`, `Absent` |
 | **ServerName** | Write | String | The host name of the _SQL Server_ to be configured. Default value is the current computer name. | |
 
 ## Description

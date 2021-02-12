@@ -5,7 +5,7 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **InstanceName** | Key | String | The name of the SQL instance to be configured. | |
-| **ProtocolName** | Required | String | The name of network protocol to be configured. Only tcp is currently supported. | Tcp |
+| **ProtocolName** | Required | String | The name of network protocol to be configured. Only tcp is currently supported. | `Tcp` |
 | **ServerName** | Write | String | The host name of the SQL Server to be configured. Default value is $env:COMPUTERNAME. | |
 | **IsEnabled** | Write | Boolean | Enables or disables the network protocol. | |
 | **TcpDynamicPort** | Write | Boolean | Specifies whether the SQL Server instance should use a dynamic port. Value cannot be set to 'True' if TcpPort is set to a non-empty string. | |

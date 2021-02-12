@@ -6,9 +6,9 @@
 | --- | --- | --- | --- | --- |
 | **InstanceName** | Key | String | The name of the _SQL Server_ instance to be configured. | |
 | **ServerName** | Write | String | The host name of the _SQL Server_ to be configured. Default value is the current computer name. | |
-| **Ensure** | Write | String | If the permission should be present or absent. Default value is `'Present'`. | Present, Absent |
+| **Ensure** | Write | String | If the permission should be present or absent. Default value is `'Present'`. | `Present`, `Absent` |
 | **Principal** | Key | String | The login to which permission will be set. | |
-| **Permission** | Write | StringArray[] | The permission to set for the login. | ConnectSql, AlterAnyAvailabilityGroup, ViewServerState, AlterAnyEndPoint |
+| **Permission** | Write | StringArray[] | The permission to set for the login. | `ConnectSql`, `AlterAnyAvailabilityGroup`, `ViewServerState`, `AlterAnyEndPoint` |
 
 ## Description
 

@@ -5,7 +5,7 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **InstanceName** | Key | String | The name of the _SQL Server_ instance to be configured. | |
-| **ServiceType** | Key | String | The service type to be managed for the instance that is specified in parameter **InstanceName**. | DatabaseEngine, SQLServerAgent, Search, IntegrationServices, AnalysisServices, ReportingServices, SQLServerBrowser, NotificationServices |
+| **ServiceType** | Key | String | The service type to be managed for the instance that is specified in parameter **InstanceName**. | `DatabaseEngine`, `SQLServerAgent`, `Search`, `IntegrationServices`, `AnalysisServices`, `ReportingServices`, `SQLServerBrowser`, `NotificationServices` |
 | **ServiceAccount** | Required | PSCredential | The service account that should be used when running the _Windows_ service. | |
 | **ServerName** | Write | String | The host name of the _SQL Server_ to be configured. Default value is the current computer name. | |
 | **RestartService** | Write | Boolean | Determines whether the service is automatically restarted when a change to the configuration was needed. | |

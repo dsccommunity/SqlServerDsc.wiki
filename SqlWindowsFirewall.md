@@ -4,7 +4,7 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Ensure** | Write | String | Ensures that _SQL Server_ services firewall rules are `'Present'` or `'Absent'` on the machine. | Present, Absent |
+| **Ensure** | Write | String | Ensures that _SQL Server_ services firewall rules are `'Present'` or `'Absent'` on the machine. | `Present`, `Absent` |
 | **SourcePath** | Write | String | UNC path to the root of the source files for installation. | |
 | **Features** | Key | String | _SQL Server_ features to enable firewall rules for. | |
 | **InstanceName** | Key | String | _SQL Server_ instance to enable firewall rules for. | |

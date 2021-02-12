@@ -4,7 +4,7 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Action** | Write | String | The action to be performed. Default value is `'Install'`. **NOTE: AddNode is not currently functional.** | Install, Upgrade, InstallFailoverCluster, AddNode, PrepareFailoverCluster, CompleteFailoverCluster |
+| **Action** | Write | String | The action to be performed. Default value is `'Install'`. **NOTE: AddNode is not currently functional.** | `Install`, `Upgrade`, `InstallFailoverCluster`, `AddNode`, `PrepareFailoverCluster`, `CompleteFailoverCluster` |
 | **SourcePath** | Write | String | The path to the root of the source files for installation. I.e and UNC path to a shared resource. Environment variables can be used in the path. | |
 | **SourceCredential** | Write | PSCredential | Credentials used to access the path set in the parameter **SourcePath**. See section [Considerations](#considerations) regarding the parameter **SourceCredential**. | |
 | **SuppressReboot** | Write | Boolean | Suppresses reboot. | |
@@ -26,7 +26,7 @@
 | **AgtSvcAccountUsername** | Read | String | Returns the username for the _SQL Agent_'s _Windows_ service. | |
 | **SQLCollation** | Write | String | Collation for _SQL Server Database Engine_. | |
 | **SQLSysAdminAccounts** | Write | StringArray[] | An array of accounts to be made _SQL Server_ administrators. | |
-| **SecurityMode** | Write | String | Security mode to apply to the _SQL Server_ instance. The value `'SQL'` indicates mixed-mode authentication while the value `'Windows'` indicates _Windows Authentication_. Default value is `'Windows'`. | SQL, Windows |
+| **SecurityMode** | Write | String | Security mode to apply to the _SQL Server_ instance. The value `'SQL'` indicates mixed-mode authentication while the value `'Windows'` indicates _Windows Authentication_. Default value is `'Windows'`. | `SQL`, `Windows` |
 | **SAPwd** | Write | PSCredential | Specifies the SA account's password. Only applicable if parameter **SecurityMode** is set to `'SQL'`. | |
 | **InstallSQLDataDir** | Write | String | Root path for _SQL Server_ database files. | |
 | **SQLUserDBDir** | Write | String | Path for _SQL Server_ database files. | |
@@ -38,7 +38,7 @@
 | **FTSvcAccountUsername** | Read | String | Returns the username for the _Full Text_' _Windows_ service. | |
 | **RSSvcAccount** | Write | PSCredential | Service account for _Reporting Services_'s _Windows_ service. | |
 | **RSSvcAccountUsername** | Read | String | Returns the username for the _Reporting Services_'s _Windows_ service. | |
-| **RSInstallMode** | Write | String | Specifies the install mode for _SQL Server Report Services_ service. | SharePointFilesOnlyMode, DefaultNativeMode, FilesOnlyMode |
+| **RSInstallMode** | Write | String | Specifies the install mode for _SQL Server Report Services_ service. | `SharePointFilesOnlyMode`, `DefaultNativeMode`, `FilesOnlyMode` |
 | **ASSvcAccount** | Write | PSCredential | Service account for _Analysis Services_'s _Windows_ service. | |
 | **ASSvcAccountUsername** | Read | String | Returns the username for the _SQL Server Analysis Services_'s _Windows_ service. | |
 | **ASCollation** | Write | String | Collation for the _SQL Server Analysis Services_. | |
@@ -48,15 +48,15 @@
 | **ASBackupDir** | Write | String | Path for _Analysis Services_'s backup files. | |
 | **ASTempDir** | Write | String | Path for _Analysis Services_'s temp files. | |
 | **ASConfigDir** | Write | String | Path for _Analysis Services_'s config files. | |
-| **ASServerMode** | Write | String | The server mode for _SQL Server Analysis Services_ instance. The default is to install in Multidimensional mode. Valid values in a cluster scenario are `'MULTIDIMENSIONAL'` or `'TABULAR'`. Parameter **ASServerMode** is case-sensitive. **All values must be expressed in upper case**. | MULTIDIMENSIONAL, TABULAR, POWERPIVOT |
+| **ASServerMode** | Write | String | The server mode for _SQL Server Analysis Services_ instance. The default is to install in Multidimensional mode. Valid values in a cluster scenario are `'MULTIDIMENSIONAL'` or `'TABULAR'`. Parameter **ASServerMode** is case-sensitive. **All values must be expressed in upper case**. | `MULTIDIMENSIONAL`, `TABULAR`, `POWERPIVOT` |
 | **ISSvcAccount** | Write | PSCredential | Service account for _Integration Services_'s _Windows_ service. | |
 | **ISSvcAccountUsername** | Read | String | Returns the username for the _Integration Services_'s _Windows_ service. | |
-| **SqlSvcStartupType** | Write | String | Specifies the startup mode for the _SQL Server Database Engine_'s _Windows_ service. | Automatic, Disabled, Manual |
-| **AgtSvcStartupType** | Write | String | Specifies the startup mode for the _SQL Server Agent_'s _Windows_ service. | Automatic, Disabled, Manual |
-| **IsSvcStartupType** | Write | String | Specifies the startup mode for the _SQL Server Integration Services_'s _Windows_ service. | Automatic, Disabled, Manual |
-| **AsSvcStartupType** | Write | String | Specifies the startup mode for the _SQL Server Analysis Services_'s _Windows_ service. | Automatic, Disabled, Manual |
-| **RSSVCStartupType** | Write | String | Specifies the startup mode for the _SQL Server Reporting Services_'s _Windows_ service. | Automatic, Disabled, Manual |
-| **BrowserSvcStartupType** | Write | String | Specifies the startup mode for _SQL Server Browser_'s _Windows_ service. | Automatic, Disabled, Manual |
+| **SqlSvcStartupType** | Write | String | Specifies the startup mode for the _SQL Server Database Engine_'s _Windows_ service. | `Automatic`, `Disabled`, `Manual` |
+| **AgtSvcStartupType** | Write | String | Specifies the startup mode for the _SQL Server Agent_'s _Windows_ service. | `Automatic`, `Disabled`, `Manual` |
+| **IsSvcStartupType** | Write | String | Specifies the startup mode for the _SQL Server Integration Services_'s _Windows_ service. | `Automatic`, `Disabled`, `Manual` |
+| **AsSvcStartupType** | Write | String | Specifies the startup mode for the _SQL Server Analysis Services_'s _Windows_ service. | `Automatic`, `Disabled`, `Manual` |
+| **RSSVCStartupType** | Write | String | Specifies the startup mode for the _SQL Server Reporting Services_'s _Windows_ service. | `Automatic`, `Disabled`, `Manual` |
+| **BrowserSvcStartupType** | Write | String | Specifies the startup mode for _SQL Server Browser_'s _Windows_ service. | `Automatic`, `Disabled`, `Manual` |
 | **FailoverClusterGroupName** | Write | String | The name of the resource group to create for the clustered _SQL Server_ instance. Default is `'SQL Server (InstanceName)'`. | |
 | **FailoverClusterIPAddress** | Write | StringArray[] | Specifies an array of IP addresses to be assigned to the clustered _SQL Server_ instance. IP addresses must be in [dotted-decimal notation](https://en.wikipedia.org/wiki/Dot-decimal_notation), for example `'10.0.0.100'`. If no IP address is specified, uses `'DEFAULT'` for this setup parameter. | |
 | **FailoverClusterNetworkName** | Write | String | Host name to be assigned to the clustered _SQL Server_ instance. | |

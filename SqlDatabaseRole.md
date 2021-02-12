@@ -11,7 +11,7 @@
 | **Members** | Write | StringArray[] | The members the database role should have. This parameter will replace all the current database role members with the specified members. Will only be used when parameter **Ensure** is set to `'Present'`. | |
 | **MembersToInclude** | Write | StringArray[] | The members the database role should include. This parameter will only add members to a database role. Will only be used when parameter **Ensure** is set to `'Present'`. Can not be used at the same time as parameter **Members**. | |
 | **MembersToExclude** | Write | StringArray[] | The members the database role should exclude. This parameter will only remove members from a database role. Will only be used when parameter **Ensure** is set to `'Present'`. Can not be used at the same time as parameter **Members**. | |
-| **Ensure** | Write | String | If `'Present'` then the role will be added to the database and the role membership will be set. If `'Absent'` then the role will be removed from the database. Default value is `'Present'`. | Present, Absent |
+| **Ensure** | Write | String | If `'Present'` then the role will be added to the database and the role membership will be set. If `'Absent'` then the role will be removed from the database. Default value is `'Present'`. | `Present`, `Absent` |
 | **MembersInDesiredState** | Read | Boolean | Returns whether the database role members are in the desired state. | |
 
 ## Description
