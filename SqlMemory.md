@@ -10,6 +10,8 @@
 | **DynamicAlloc** | Write | Boolean | If set to `$true` then max memory will be dynamically configured. When this parameter is set to `$true`, the parameter **MaxMemory** must be set to `$null` or not be configured. Default value is `$false`. | |
 | **MinMemory** | Write | SInt32 | Minimum amount of memory, in MB, in the buffer pool used by the instance of _SQL Server_. | |
 | **MaxMemory** | Write | SInt32 | Maximum amount of memory, in MB, in the buffer pool used by the instance of _SQL Server_. | |
+| **MinMemoryPercent** | Write | SInt32 | Minimum amount of memory, as a percentage of total server memory, in the buffer pool used by the instance of _SQL Server_. | |
+| **MaxMemoryPercent** | Write | SInt32 | Maximum amount of memory, as a percentage of total server memory, in the buffer pool used by the instance of _SQL Server_. | |
 | **ProcessOnlyOnActiveNode** | Write | Boolean | Specifies that the resource will only determine if a change is needed if the target node is the active host of the _SQL Server_ instance. | |
 | **IsActiveNode** | Read | Boolean | Returns if the current node is actively hosting the _SQL Server_ instance. | |
 
@@ -200,6 +202,108 @@ Configuration Example
         SqlMemory 'Set_SQLServerMaxMemory_ToDefault'
         {
             Ensure               = 'Absent'
+            ServerName           = 'sqltest.company.local'
+            InstanceName         = 'DSC'
+
+            PsDscRunAsCredential = $SqlAdministratorCredential
+        }
+    }
+}
+```
+
+### Example 5
+
+This example shows how to set the minimum and maximum memory
+configuration option, to a percentage of total server memory.
+In this case a value equal to 25 and 75 percent of total memory.
+
+```powershell
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [System.Management.Automation.PSCredential]
+        $SqlAdministratorCredential
+    )
+
+    Import-DscResource -ModuleName 'SqlServerDsc'
+
+    node localhost
+    {
+        SqlMemory 'Set_SQLServerMemoryByPercent'
+        {
+            Ensure               = 'Present'
+            DynamicAlloc         = $false
+            MinMemoryPercent     = 25
+            MaxMemoryPercent     = 75
+            ServerName           = 'sqltest.company.local'
+            InstanceName         = 'DSC'
+
+            PsDscRunAsCredential = $SqlAdministratorCredential
+        }
+    }
+}
+```
+
+### Example 6
+
+This example shows how to set the minimum memory, to 25 percent of total server memory and the maximum memory
+configuration option with the automatic configuration.
+
+```powershell
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [System.Management.Automation.PSCredential]
+        $SqlAdministratorCredential
+    )
+
+    Import-DscResource -ModuleName 'SqlServerDsc'
+
+    node localhost
+    {
+        SqlMemory 'Set_SQLServerMemoryByPercent'
+        {
+            Ensure               = 'Present'
+            DynamicAlloc         = $true
+            MinMemoryPercent     = 25
+            ServerName           = 'sqltest.company.local'
+            InstanceName         = 'DSC'
+
+            PsDscRunAsCredential = $SqlAdministratorCredential
+        }
+    }
+}
+```
+
+### Example 7
+
+This example shows how to set the maximum memory to 75 percent of total server memory and the minimum memory
+to a fixed value of 1024.
+
+```powershell
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [System.Management.Automation.PSCredential]
+        $SqlAdministratorCredential
+    )
+
+    Import-DscResource -ModuleName 'SqlServerDsc'
+
+    node localhost
+    {
+        SqlMemory 'Set_SQLServerMemoryByPercent'
+        {
+            Ensure               = 'Present'
+            DynamicAlloc         = $false
+            MaxMemoryPercent     = 75
+            MinMemory            = 1024
             ServerName           = 'sqltest.company.local'
             InstanceName         = 'DSC'
 
