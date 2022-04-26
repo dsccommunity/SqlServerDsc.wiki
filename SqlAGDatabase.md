@@ -14,6 +14,7 @@
 | **MatchDatabaseOwner** | Write | Boolean | If set to `$true`, this ensures the database owner of the database on the primary replica is the owner of the database on all secondary replicas. This requires the database owner is available as a login on all replicas and that the **PsDscRunAsCredential** has _impersonate any login_, _control server_, _impersonate login_, or _control login_ permissions. If set to `$false`, the owner of the database will be the username specified in **PsDscRunAsCredential**. The default is `$false`. | |
 | **ReplaceExisting** | Write | Boolean | If set to `$true`, this adds the restore option `WITH REPLACE`. If set to `$false`, existing databases and files will block the restore and throw error. The default is `$false`. | |
 | **ProcessOnlyOnActiveNode** | Write | Boolean | Specifies that the resource will only determine if a change is needed if the target node is the active host of the _SQL Server_ instance. | |
+| **StatementTimeout** | Write | SInt32 | Set the query timeout in seconds for the backup and restore operations. The default is 600 seconds (10mins). | |
 | **IsActiveNode** | Read | Boolean | Returns if the current node is actively hosting the _SQL Server_ instance. | |
 
 ## Description
@@ -38,7 +39,7 @@ All issues are not listed here, see [here for all open issues](https://github.co
 ### Example 1
 
 This example shows how to ensure that the databases 'DB*' and 'AdventureWorks'
-are members in the Availability Group 'TestAG'.
+are members of the Availability Group 'TestAG'.
 
 In the event this is applied to a Failover Cluster Instance (FCI), the
 ProcessOnlyOnActiveNode property will tell the Test-TargetResource function
@@ -112,7 +113,7 @@ Configuration Example
 ### Example 3
 
 This example shows how to ensure that the databases 'DB*' and 'AdventureWorks'
-'are the only members of the Availability Group 'TestAG'.
+are the only members of the Availability Group 'TestAG'.
 
 ```powershell
 Configuration Example
