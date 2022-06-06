@@ -13,13 +13,15 @@
 | **MembersToExclude** | Write | StringArray[] | The members the database role should exclude. This parameter will only remove members from a database role. Will only be used when parameter **Ensure** is set to `'Present'`. Can not be used at the same time as parameter **Members**. | |
 | **Ensure** | Write | String | If `'Present'` then the role will be added to the database and the role membership will be set. If `'Absent'` then the role will be removed from the database. Default value is `'Present'`. | `Present`, `Absent` |
 | **MembersInDesiredState** | Read | Boolean | Returns whether the database role members are in the desired state. | |
+| **DatabaseIsUpdateable** | Read | Boolean | Returns if the database is updatable. If the database is updatable, this will return `$true`. Otherwise it will return `$false`. | |
 
 ## Description
 
 The `SqlDatabaseRole` DSC resource is used to create a database role when
 Ensure is set to 'Present' or remove a database role when Ensure is set to
 'Absent'. The resource also manages members in both built-in and user
-created database roles.
+created database roles. If the targeted database is not updatable, the resource
+returns true.
 
 ## Requirements
 

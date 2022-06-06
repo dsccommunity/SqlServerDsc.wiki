@@ -16,13 +16,15 @@
 | **Force** | Write | Boolean | Specifies if it is allowed to re-create the database user if either the user type, the asymmetric key, or the certificate changes. Default value is `$false` not allowing database users to be re-created. | |
 | **AuthenticationType** | Read | String | Returns the authentication type of the login connected to the database user. This will return either `'Windows'`, `'Instance'`, or `'None'`. The value `'Windows'` means the login is using _Windows Authentication_, `'Instance'` means that the login is using _SQL Authentication_, and `'None'` means that the database user have no login connected to it. | |
 | **LoginType** | Read | String | Returns the login type of the login connected to the database user. If no login is connected to the database user this returns `$null`. | |
+| **DatabaseIsUpdateable** | Read | Boolean | Returns if the database is updatable. If the database is updatable, this will return `$true`. Otherwise it will return `$false`. | |
 
 ## Description
 
 The `SqlDatabaseUser` DSC resource is used to create database users.
 A database user can be created with or without a login, and a database
 user can be mapped to a certificate or asymmetric key. The resource also
-allows re-mapping of the SQL login.
+allows re-mapping of the SQL login. If the targeted database is not updatable,
+the resource returns true.
 
 > **Note:** This resource does not yet support [Contained Databases](https://docs.microsoft.com/en-us/sql/relational-databases/databases/contained-databases).
 
