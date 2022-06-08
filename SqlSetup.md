@@ -5,7 +5,7 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Action** | Write | String | The action to be performed. Default value is `'Install'`. **NOTE: AddNode is not currently functional.** | `Install`, `Upgrade`, `InstallFailoverCluster`, `AddNode`, `PrepareFailoverCluster`, `CompleteFailoverCluster` |
-| **SourcePath** | Write | String | The path to the root of the source files for installation. I.e and UNC path to a shared resource. Environment variables can be used in the path. | |
+| **SourcePath** | Required | String | The path to the root of the source files for installation. I.e and UNC path to a shared resource. Environment variables can be used in the path. | |
 | **SourceCredential** | Write | PSCredential | Credentials used to access the path set in the parameter **SourcePath**. See section [Considerations](#considerations) regarding the parameter **SourceCredential**. | |
 | **SuppressReboot** | Write | Boolean | Suppresses reboot. | |
 | **ForceReboot** | Write | Boolean | Forces reboot. | |
