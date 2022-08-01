@@ -8,7 +8,6 @@
 | **Ensure** | Required | String | An enumerated value that describes if the _SQL Server_ should have _Always On High Availability and Disaster Recovery_ (HADR) property enabled (`'Present'`) or disabled (`'Absent'`). | `Present`, `Absent` |
 | **ServerName** | Write | String | The hostname of the _SQL Server_ to be configured. Default value is the current computer name. | |
 | **RestartTimeout** | Write | UInt32 | The length of time, in seconds, to wait for the service to restart. Default value is `120` seconds. | |
-| **IsHadrEnabled** | Read | Boolean | Returns the status of _AlwaysOn High Availability and Disaster Recovery_ (HADR). | |
 
 ## Description
 

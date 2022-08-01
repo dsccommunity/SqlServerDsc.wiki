@@ -4,13 +4,15 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **DatabaseName** | Key | String | The name of the database. | |
-| **Name** | Key | String | The name of the user that should be granted or denied the permission. | |
-| **PermissionState** | Key | String | The state of the permission. | `Grant`, `Deny`, `GrantWithGrant` |
-| **InstanceName** | Key | String | The name of the _SQL Server_ instance to be configured. Default value is `'MSSQLSERVER'`. | |
-| **Permissions** | Required | StringArray[] | The permissions to be granted or denied for the user in the database. | |
-| **Ensure** | Write | String | If the permission should be granted (`'Present'`) or revoked (`'Absent'`). | `Present`, `Absent` |
-| **ServerName** | Write | String | The host name of the _SQL Server_ to be configured. Default value is the current computer name. | |
+| **InstanceName** | Key | System.String | The name of the _SQL Server_ instance to be configured. Default value is `'MSSQLSERVER'`. | |
+| **DatabaseName** | Key | System.String | The name of the database. | |
+| **Name** | Key | System.String | The name of the user that should be granted or denied the permission. | |
+| **ServerName** | Write | System.String | The host name of the _SQL Server_ to be configured. Default value is the current computer name. | |
+| **Permission** | Write | DatabasePermission[] | An array of database permissions to enforce. Any permission that is not part of the desired state will be revoked. Must provide all permission states (`Grant`, `Deny`, `GrantWithGrant`) with at least an empty string array for the advanced type `DatabasePermission`'s property `Permission`. Valid permission names can be found in the article [DatabasePermissionSet Class properties](https://docs.microsoft.com/en-us/dotnet/api/microsoft.sqlserver.management.smo.databasepermissionset#properties). This is an array of CIM instances of advanced type `DatabasePermission` from the namespace `root/Microsoft/Windows/DesiredStateConfiguration`. | |
+| **PermissionToInclude** | Write | DatabasePermission[] | An array of database permissions to include to the current state. The current state will not be affected unless the current state contradict the desired state. For example if the desired state specifies a deny permissions but in the current state that permission is granted, that permission will be changed to be denied. Valid permission names can be found in the article [DatabasePermissionSet Class properties](https://docs.microsoft.com/en-us/dotnet/api/microsoft.sqlserver.management.smo.databasepermissionset#properties). This is an array of CIM instances of advanced type `DatabasePermission` from the namespace `root/Microsoft/Windows/DesiredStateConfiguration`. | |
+| **PermissionToExclude** | Write | DatabasePermission[] | An array of database permissions to exclude (revoke) from the current state. Valid permission names can be found in the article [DatabasePermissionSet Class properties](https://docs.microsoft.com/en-us/dotnet/api/microsoft.sqlserver.management.smo.databasepermissionset#properties). This is an array of CIM instances of advanced type `DatabasePermission` from the namespace `root/Microsoft/Windows/DesiredStateConfiguration`. | |
+| **Credential** | Write | PSCredential | Specifies the credential to use to connect to the _SQL Server_ instance. If parameter **Credential'* is not provided then the resource instance is run using the credential that runs the configuration. | |
+| **Reasons** | Read | Reason[] | Returns the reason a property is not in desired state. | |
 
 ## Description
 
@@ -22,8 +24,6 @@ please read the article [Permissions (Database Engine)](https://docs.microsoft.c
 >grantee and _all the other users the grantee has granted the same permission to_,
 >will also get their permission revoked.
 
-Valid permission names can be found in the article [DatabasePermissionSet Class properties](https://docs.microsoft.com/en-us/dotnet/api/microsoft.sqlserver.management.smo.databasepermissionset#properties).
-
 ## Requirements
 
 * Target machine must be running Windows Server 2012 or later.
@@ -33,12 +33,51 @@ Valid permission names can be found in the article [DatabasePermissionSet Class 
 
 All issues are not listed here, see [here for all open issues](https://github.com/dsccommunity/SqlServerDsc/issues?q=is%3Aissue+is%3Aopen+in%3Atitle+SqlDatabasePermission).
 
+### `PSDscRunAsCredential` not supported
+
+The built-in property `PSDscRunAsCredential` does not work with class-based
+resources that using advanced type like the parameter `Permission` does.
+Use the parameter `Credential` instead of `PSDscRunAsCredential`.
+
+### Using `Credential` property.
+
+SQL Authentication and Group Managed Service Accounts is not supported as
+impersonation credentials. Currently only Windows Integrated Security is
+supported to use as credentials.
+
+For Windows Authentication the username must either be provided with the User
+Principal Name (UPN), e.g. 'username@domain.local' or if using non-domain
+(for example a local Windows Server account) account the username must be
+provided without the NetBIOS name, e.g. 'username'. The format 'DOMAIN\username'
+will not work.
+
+See more information in [Credential Overview](https://github.com/dsccommunity/SqlServerDsc/wiki/CredentialOverview).
+
+### Invalid values during compilation
+
+The parameter Permission is of type `[DatabasePermission]`. If a property
+in the type is set to an invalid value an error will occur, correct the
+values in the properties to valid values.
+This happens when the values are validated against the `[ValidateSet()]`
+of the resource. When there is an invalid value the following error will
+be thrown when the configuration is run (it will not show during compilation):
+
+```plaintext
+Failed to create an object of PowerShell class SqlDatabasePermission.
+    + CategoryInfo          : InvalidOperation: (root/Microsoft/...ConfigurationManager:String) [], CimException
+    + FullyQualifiedErrorId : InstantiatePSClassObjectFailed
+    + PSComputerName        : localhost
+```
+
 ## Examples
 
 ### Example 1
 
 This example shows how to ensure that the user account CONTOSO\SQLAdmin
-has "Connect" and "Update" SQL Permissions for database "AdventureWorks".
+is granted "Connect" and "Update" permissions for the databases DB01 and
+DB02. It also shows that the user account CONTOSO\SQLUser has is granted
+"Connect" and "Update" permissions, but also how it is denied the permission
+"Delete" for the database DB01.
 
 ```powershell
 Configuration Example
@@ -54,43 +93,82 @@ Configuration Example
 
     node localhost
     {
-        SqlDatabasePermission 'Grant_SqlDatabasePermissions_SQLAdmin_Db01'
+        SqlDatabasePermission 'Set_Database_Permissions_SQLAdmin_DB01'
         {
-            Ensure               = 'Present'
-            Name                 = 'CONTOSO\SQLAdmin'
-            DatabaseName         = 'AdventureWorks'
-            PermissionState      = 'Grant'
-            Permissions          = @('Connect', 'Update')
-            ServerName           = 'sqltest.company.local'
-            InstanceName         = 'DSC'
-
-            PsDscRunAsCredential = $SqlAdministratorCredential
+            ServerName   = 'sql01.company.local'
+            InstanceName = 'DSC'
+            DatabaseName = 'DB01'
+            Name         = 'CONTOSO\SQLAdmin'
+            Credential   = $SqlAdministratorCredential
+            Permission   = @(
+                DatabasePermission
+                {
+                    State      = 'Grant'
+                    Permission = @('Connect', 'Update')
+                }
+                DatabasePermission
+                {
+                    State      = 'GrantWithGrant'
+                    Permission = @()
+                }
+                DatabasePermission
+                {
+                    State      = 'Deny'
+                    Permission = @()
+                }
+            )
         }
 
-        SqlDatabasePermission 'Grant_SqlDatabasePermissions_SQLUser_Db01'
+        SqlDatabasePermission 'Set_Database_Permissions_SQLAdmin_DB02'
         {
-            Ensure               = 'Present'
-            Name                 = 'CONTOSO\SQLUser'
-            DatabaseName         = 'AdventureWorks'
-            PermissionState      = 'Grant'
-            Permissions          = @('Connect', 'Update')
-            ServerName           = 'sqltest.company.local'
-            InstanceName         = 'DSC'
-
-            PsDscRunAsCredential = $SqlAdministratorCredential
+            ServerName   = 'sql01.company.local'
+            InstanceName = 'DSC'
+            DatabaseName = 'DB02'
+            Name         = 'CONTOSO\SQLAdmin'
+            Credential   = $SqlAdministratorCredential
+            Permission   = @(
+                DatabasePermission
+                {
+                    State      = 'Grant'
+                    Permission = @('Connect', 'Update')
+                }
+                DatabasePermission
+                {
+                    State      = 'GrantWithGrant'
+                    Permission = @()
+                }
+                DatabasePermission
+                {
+                    State      = 'Deny'
+                    Permission = @()
+                }
+            )
         }
 
-        SqlDatabasePermission 'Grant_SqlDatabasePermissions_SQLAdmin_Db02'
+        SqlDatabasePermission 'Set_Database_Permissions_SQLUser_DB01'
         {
-            Ensure               = 'Present'
-            Name                 = 'CONTOSO\SQLAdmin'
-            DatabaseName         = 'AdventureWorksLT'
-            PermissionState      = 'Grant'
-            Permissions          = @('Connect', 'Update')
-            ServerName           = 'sqltest.company.local'
-            InstanceName         = 'DSC'
-
-            PsDscRunAsCredential = $SqlAdministratorCredential
+            ServerName   = 'sql01.company.local'
+            InstanceName = 'DSC'
+            DatabaseName = 'DB01'
+            Name         = 'CONTOSO\SQLUser'
+            Credential   = $SqlAdministratorCredential
+            Permission   = @(
+                DatabasePermission
+                {
+                    State      = 'Grant'
+                    Permission = @('Connect', 'Update')
+                }
+                DatabasePermission
+                {
+                    State      = 'GrantWithGrant'
+                    Permission = @()
+                }
+                DatabasePermission
+                {
+                    State      = 'Deny'
+                    Permission = @('Delete')
+                }
+            )
         }
     }
 }
@@ -98,8 +176,11 @@ Configuration Example
 
 ### Example 2
 
-This example shows how to ensure that the user account CONTOSO\SQLAdmin
-hasn't "Select" and "Create Table" SQL Permissions for database "AdventureWorks".
+This example shows how to enforce that if the user account CONTOSO\SQLAdmin
+in the databases DB01 would be granted the permission "Delete" outside of
+DSC, it is revoked.
+Any other existing permissions in the states Grant, Deny, and GrantWithGrant
+will not be changed (unless the contradict with the desired state).
 
 ```powershell
 Configuration Example
@@ -115,30 +196,20 @@ Configuration Example
 
     node localhost
     {
-        SqlDatabasePermission 'RevokeGrant_SqlDatabasePermissions_SQLAdmin'
+        SqlDatabasePermission 'Set_Database_Permissions_SQLAdmin_DB01'
         {
-            Ensure               = 'Absent'
-            Name                 = 'CONTOSO\SQLAdmin'
-            DatabaseName         = 'AdventureWorks'
-            PermissionState      = 'Grant'
-            Permissions          = @('Connect', 'Update')
-            ServerName           = 'sqltest.company.local'
-            InstanceName         = 'DSC'
-
-            PsDscRunAsCredential = $SqlAdministratorCredential
-        }
-
-        SqlDatabasePermission 'RevokeDeny_SqlDatabasePermissions_SQLAdmin'
-        {
-            Ensure               = 'Absent'
-            Name                 = 'CONTOSO\SQLAdmin'
-            DatabaseName         = 'AdventureWorks'
-            PermissionState      = 'Deny'
-            Permissions          = @('Select', 'CreateTable')
-            ServerName           = 'sqltest.company.local'
-            InstanceName         = 'DSC'
-
-            PsDscRunAsCredential = $SqlAdministratorCredential
+            ServerName            = 'sql01.company.local'
+            InstanceName          = 'DSC'
+            DatabaseName          = 'DB01'
+            Name                  = 'CONTOSO\SQLAdmin'
+            Credential            = $SqlAdministratorCredential
+            PermissionToExclude   = @(
+                DatabasePermission
+                {
+                    State      = 'Grant'
+                    Permission = @('Delete')
+                }
+            )
         }
     }
 }
@@ -147,7 +218,9 @@ Configuration Example
 ### Example 3
 
 This example shows how to ensure that the user account CONTOSO\SQLAdmin
-has "Connect" and "Update" SQL Permissions for database "AdventureWorks".
+is granted "Connect" and "Update" permissions for the databases DB01.
+Any existing permissions in the states Grant, Deny, and GrantWithGrant will
+not be changed (unless the contradict with the desired state).
 
 ```powershell
 Configuration Example
@@ -163,45 +236,21 @@ Configuration Example
 
     node localhost
     {
-        SqlDatabasePermission 'Deny_SqlDatabasePermissions_SQLAdmin_Db01'
+        SqlDatabasePermission 'Set_Database_Permissions_SQLAdmin_DB01'
         {
-            Ensure               = 'Present'
-            Name                 = 'CONTOSO\SQLAdmin'
-            DatabaseName         = 'AdventureWorks'
-            PermissionState      = 'Deny'
-            Permissions          = @('Select', 'CreateTable')
-            ServerName           = 'sqltest.company.local'
-            InstanceName         = 'DSC'
-
-            PsDscRunAsCredential = $SqlAdministratorCredential
-        }
-
-        SqlDatabasePermission 'Deny_SqlDatabasePermissions_SQLUser_Db01'
-        {
-            Ensure               = 'Present'
-            Name                 = 'CONTOSO\SQLUser'
-            DatabaseName         = 'AdventureWorks'
-            PermissionState      = 'Deny'
-            Permissions          = @('Select', 'CreateTable')
-            ServerName           = 'sqltest.company.local'
-            InstanceName         = 'DSC'
-
-            PsDscRunAsCredential = $SqlAdministratorCredential
-        }
-
-        SqlDatabasePermission 'Deny_SqlDatabasePermissions_SQLAdmin_Db02'
-        {
-            Ensure               = 'Present'
-            Name                 = 'CONTOSO\SQLAdmin'
-            DatabaseName         = 'AdventureWorksLT'
-            PermissionState      = 'Deny'
-            Permissions          = @('Select', 'CreateTable')
-            ServerName           = 'sqltest.company.local'
-            InstanceName         = 'DSC'
-
-            PsDscRunAsCredential = $SqlAdministratorCredential
+            ServerName            = 'sql01.company.local'
+            InstanceName          = 'DSC'
+            DatabaseName          = 'DB01'
+            Name                  = 'CONTOSO\SQLAdmin'
+            Credential            = $SqlAdministratorCredential
+            PermissionToInclude   = @(
+                DatabasePermission
+                {
+                    State      = 'Grant'
+                    Permission = @('Connect', 'Update')
+                }
+            )
         }
     }
 }
 ```
-
