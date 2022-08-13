@@ -11,6 +11,7 @@
 - [SqlAGReplica](SqlAGReplica)
 - [SqlAlias](SqlAlias)
 - [SqlAlwaysOnService](SqlAlwaysOnService)
+- [SqlAudit](SqlAudit)
 - [SqlConfiguration](SqlConfiguration)
 - [SqlDatabase](SqlDatabase)
 - [SqlDatabaseDefaultLocation](SqlDatabaseDefaultLocation)
