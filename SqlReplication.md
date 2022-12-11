@@ -12,7 +12,7 @@
 | **RemoteDistributor** | Write | String | Specifies the _SQL Server_ network name that will be used as distributor for local instance. Required if parameter **DistributionMode**  is set to `'Remote'`. | |
 | **WorkingDirectory** | Required | String | Publisher working directory. | |
 | **UseTrustedConnection** | Write | Boolean | Publisher security mode. Default value is `$true`. | |
-| **UninstallWithForce** | Write | Boolean | Force flag for uninstall procedure. Default values is `$true´. | |
+| **UninstallWithForce** | Write | Boolean | Force flag for uninstall procedure. Default values is `$trueÂ´. | |
 
 ## Description
 
