@@ -7,12 +7,13 @@
 | **InstanceName** | Key | String | Specifies the name of the _SQL Server Database Engine_ instance. For the default instance specify the value `'MSSQLSERVER'`. | |
 | **SetFilePath** | Key | String | Path to the T-SQL file that will perform _Set_ action. | |
 | **GetFilePath** | Key | String | Path to the T-SQL file that will perform _Get_ action. Any values returned by the T-SQL queries will also be returned when calling _Get_ (for example by using the cmdlet `Get-DscConfiguration`) through the `'GetResult'` property. | |
-| **TestFilePath** | Key | String | Path to the T-SQL file that will perform _Test_ action. Any script that does not throw an error or returns `NULL` is evaluated to `$true`. The cmdlet `Invoke-Sqlcmd` treats T-SQL `PRINT` statements as verbose text, and will not cause the test to return `$false`. | |
+| **TestFilePath** | Key | String | Path to the T-SQL file that will perform _Test_ action. Any script that does not throw an error or returns `NULL` is evaluated to `$true`. The cmdlet `Invoke-SqlCmd` treats T-SQL `PRINT` statements as verbose text, and will not cause the test to return `$false`. | |
 | **ServerName** | Write | String | Specifies the host name of the _SQL Server_ to be configured. Default value is the current computer name. | |
 | **Credential** | Write | PSCredential | The credentials to authenticate with, using _SQL Server Authentication_. To authenticate using _Windows Authentication_ assign the credentials to the built-in parameter **PsDscRunAsCredential**. If neither of the parameters **Credential** or **PsDscRunAsCredential** are assigned, then the SYSTEM account will be used to authenticate using _Windows Authentication_. | |
-| **Variable** | Write | StringArray[] | Specifies, as a string array, a scripting variable for use in the T-SQL script, and sets a value for the variable. Use a _Windows PowerShell_ array to specify multiple variables and their values. For more information how to use this, please go to the help documentation for [Invoke-Sqlcmd](https://docs.microsoft.com/en-us/powershell/module/sqlserver/invoke-sqlcmd). | |
-| **DisableVariables** | Write | Boolean | Specifies, as a boolean, whether or not PowerShell will ignore `Invoke-Sqlcmd` scripting variables that share a format such as `$(variable_name)`. For more information how to use this, please go to the help documentation for [Invoke-Sqlcmd](https://docs.microsoft.com/en-us/powershell/module/sqlserver/invoke-sqlcmd). | |
-| **QueryTimeout** | Write | UInt32 | Specifies, as an integer, the number of seconds after which the T-SQL script execution will time out. In some _SQL Server_ versions there is a bug in `Invoke-Sqlcmd` where the normal default value `0` (no timeout) is not respected and the default value is incorrectly set to 30 seconds. | |
+| **Variable** | Write | StringArray[] | Specifies, as a string array, a scripting variable for use in the T-SQL script, and sets a value for the variable. Use a _Windows PowerShell_ array to specify multiple variables and their values. For more information how to use this, please go to the help documentation for [Invoke-SqlCmd](https://docs.microsoft.com/en-us/powershell/module/sqlserver/Invoke-SqlCmd). | |
+| **DisableVariables** | Write | Boolean | Specifies, as a boolean, whether or not PowerShell will ignore `Invoke-SqlCmd` scripting variables that share a format such as `$(variable_name)`. For more information how to use this, please go to the help documentation for [Invoke-SqlCmd](https://docs.microsoft.com/en-us/powershell/module/sqlserver/Invoke-SqlCmd). | |
+| **QueryTimeout** | Write | UInt32 | Specifies, as an integer, the number of seconds after which the T-SQL script execution will time out. In some _SQL Server_ versions there is a bug in `Invoke-SqlCmd` where the normal default value `0` (no timeout) is not respected and the default value is incorrectly set to 30 seconds. | |
+| **Encrypt** | Write | String | Specifies how encryption should be enforced when using command `Invoke-SqlCmd`. When not specified, the default value is `Mandatory`. | `Mandatory`, `Optional`, `Strict` |
 | **GetResult** | Read | StringArray[] | Returns the result from the T-SQL script provided in the parameter **GetFilePath** when _Get_ was called. | |
 
 ## Description
@@ -27,6 +28,19 @@ Get T-SQL script, Set T-SQL script and the Test T-SQL script.
 * Target machine must be running SQL Server 2012 or later.
 * Target machine must have access to the SQLPS PowerShell module or the SqlServer
   PowerShell module.
+* Parameter `Encrypt` controls whether the connection used by `Invoke-SqlCmd`
+  should enforce encryption. This parameter can only be used together with the
+  module _SqlServer_ v22.x (minimum v22.0.49-preview). The parameter will be
+  ignored if an older major versions of the module _SqlServer_ is used.
+  Encryption is mandatory by default, which generates the following exception
+  when the correct certificates are not present:
+
+  ```plaintext
+  A connection was successfully established with the server, but then
+  an error occurred during the login process. (provider: SSL Provider,
+  error: 0 - The certificate chain was issued by an authority that is
+  not trusted.)
+  ```
 
 ## Known issues
 
