@@ -9,6 +9,7 @@
 | **TraceFlags** | Write | UInt32Array[] | An array of trace flags that startup options should have. This parameter will replace all the current trace flags with the specified trace flags. | |
 | **TraceFlagsToInclude** | Write | UInt32Array[] | An array of trace flags to be added to the existing trace flags. | |
 | **TraceFlagsToExclude** | Write | UInt32Array[] | An array of trace flags to be removed from the existing trace flags. | |
+| **ClearAllTraceFlags** | Write | Boolean | Specifies that there should be no trace flags set on the instance. | |
 | **RestartService** | Write | Boolean | Forces a restart of the Database Engine service and dependent services after the desired state is set. Default values is $false. | |
 | **RestartTimeout** | Write | UInt32 | The time the resource waits while the sql server services are restarted. Defaults to 120 seconds | |
 
@@ -54,7 +55,7 @@ Configuration Example
         {
             ServerName           = 'sqltest.company.local'
             InstanceName         = 'DSC'
-            TraceFlags           = 834, 1117, 1118, 2371, 3226
+            TraceFlags           = @(834, 1117, 1118, 2371, 3226)
             RestartService      = $true
 
             PsDscRunAsCredential = $SqlAdministratorCredential
@@ -86,8 +87,8 @@ Configuration Example
         {
             ServerName           = 'sqltest.company.local'
             InstanceName         = 'DSC'
-            TraceFlagsToInclude  = 834, 1117, 1118, 2371, 3226
-            TraceFlagsToExclude  = 1112
+            TraceFlagsToInclude  = @(834, 1117, 1118, 2371, 3226)
+            TraceFlagsToExclude  = @(1112)
             RestartService      = $true
 
             PsDscRunAsCredential = $SqlAdministratorCredential
@@ -118,8 +119,8 @@ Configuration Example
         {
             ServerName           = 'sqltest.company.local'
             InstanceName         = 'DSC'
+            ClearAllTraceFlags   = $true
             RestartService       = $true
-            TraceFlags           = @()
 
             PsDscRunAsCredential = $SqlAdministratorCredential
         }
