@@ -7,7 +7,7 @@
 | **InstanceName** | Key | System.String | The name of the _SQL Server_ instance to be configured. Default value is `'MSSQLSERVER'`. | |
 | **ServerName** | Write | System.String | The host name of the _SQL Server_ to be configured. Default value is the current computer name. | |
 | **Credential** | Write | PSCredential | Specifies the credential to use to connect to the _SQL Server_ instance. If parameter **Credential'* is not provided then the resource instance is run using the credential that runs the configuration. | |
-| **Reasons** | Read | Reason[] | Returns the reason a property is not in desired state. | |
+| **Reasons** | Read | SqlReason[] | Returns the reason a property is not in desired state. | |
 | **DatabaseName** | Key | System.String | The name of the database. | |
 | **Name** | Key | System.String | The name of the user that should be granted or denied the permission. | |
 | **Permission** | Write | DatabasePermission[] | An array of database permissions to enforce. Any permission that is not part of the desired state will be revoked. Must provide all permission states (`Grant`, `Deny`, `GrantWithGrant`) with at least an empty string array for the advanced type `DatabasePermission`'s property `Permission`. Valid permission names can be found in the article [DatabasePermissionSet Class properties](https://docs.microsoft.com/en-us/dotnet/api/microsoft.sqlserver.management.smo.databasepermissionset#properties). This is an array of CIM instances of advanced type `DatabasePermission` from the namespace `root/Microsoft/Windows/DesiredStateConfiguration`. | |

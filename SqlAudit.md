@@ -7,7 +7,7 @@
 | **InstanceName** | Key | System.String | The name of the _SQL Server_ instance to be configured. Default value is `'MSSQLSERVER'`. | |
 | **ServerName** | Write | System.String | The host name of the _SQL Server_ to be configured. Default value is the current computer name. | |
 | **Credential** | Write | PSCredential | Specifies the credential to use to connect to the _SQL Server_ instance. If parameter **Credential'* is not provided then the resource instance is run using the credential that runs the configuration. | |
-| **Reasons** | Read | Reason[] | Returns the reason a property is not in desired state. | |
+| **Reasons** | Read | SqlReason[] | Returns the reason a property is not in desired state. | |
 | **Name** | Key | System.String | The name of the audit. | |
 | **LogType** | Write | System.String | Specifies the to which log an audit logs to. Mutually exclusive to parameter **Path**. | `SecurityLog`, `ApplicationLog` |
 | **Path** | Write | System.String | Specifies the destination path for a file audit. Mutually exclusive to parameter **LogType**. | |
