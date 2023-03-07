@@ -1,7 +1,7 @@
 # SqlServerDsc Module
-
-- [Home](Home) 
+ 
 - [CredentialOverview](CredentialOverview)
+- [Home](Home)
 - [SqlAG](SqlAG)
 - [SqlAGDatabase](SqlAGDatabase)
 - [SqlAgentAlert](SqlAgentAlert)
