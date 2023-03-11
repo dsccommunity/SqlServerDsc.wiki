@@ -1,8 +1,10 @@
+<!--
 ---
 description: "test of front-matter"
-group:
+group: Resources
 parentGroup:
----
+--- 
+-->
 # Welcome to the SqlServerDsc wiki
 
 <sup>*SqlServerDsc v16.2.0-preview0002*</sup>
