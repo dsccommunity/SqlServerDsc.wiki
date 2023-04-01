@@ -10,6 +10,7 @@
 | **ServiceAccount** | Required | String | Name of the account running the _SQL Server_ _Windows_ service. If this parameter is set to `'LocalSystem'` then a connection error is displayed, instead use the value `'SYSTEM'`. | |
 | **SuppressRestart** | Write | Boolean | If set to `$true` then the required restart will be suppressed. You will need to restart the service before changes will take effect. The default value is `$false`. | |
 | **Ensure** | Write | String | If encryption should be enabled (`'Present'`) or disabled (`'Absent'`). | `Present`, `Absent` |
+| **ServerName** | Write | String | Specifies the host name that will be used when restarting the SQL Server instance. If the SQL Server belongs to a cluster or availability group specify the host name for the listener or cluster group. The specified name must match the name that is used by the certificate specified for the parameter `Thumbprint`. Default value is `localhost`. | |
 
 ## Description
 
@@ -57,6 +58,7 @@ Configuration Example
             ForceEncryption = $true
             Ensure          = 'Present'
             ServiceAccount  = 'SqlSvc'
+            ServerName      = 'host.company.local'
         }
     }
 }
