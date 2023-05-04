@@ -20,6 +20,7 @@
 | **ReadOnlyRoutingConnectionUrl** | Write | String | Specifies the fully qualified domain name (FQDN) and port to use when routing to the replica for read only connections. | |
 | **ReadOnlyRoutingList** | Write | StringArray[] | Specifies an ordered list of replica server names that represent the probe sequence for connection director to use when redirecting read-only connections through this availability replica. This parameter applies if the availability replica is the current primary replica of the availability group. | |
 | **ProcessOnlyOnActiveNode** | Write | Boolean | Specifies that the resource will only determine if a change is needed if the target node is the active host of the _SQL Server_ instance. | |
+| **SeedingMode** | Write | String | Specifies the seeding mode. When creating a replica the default value is `'Manual`'. | `Automatic`, `Manual` |
 | **EndpointPort** | Read | UInt16 | Returns the network port the endpoint is listening on. | |
 | **EndpointUrl** | Read | String | Returns the URL of the availability group replica endpoint. | |
 | **IsActiveNode** | Read | Boolean | Returns if the current node is actively hosting the _SQL Server Database Engine_ instance. | |

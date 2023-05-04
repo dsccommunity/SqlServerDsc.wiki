@@ -19,6 +19,7 @@
 | **EndpointHostName** | Write | String | Specifies the hostname or IP address of the availability group replica endpoint. When creating a group the default is the instance network name. | |
 | **FailureConditionLevel** | Write | String | Specifies the automatic failover behavior of the availability group. | `OnServerDown`, `OnServerUnresponsive`, `OnCriticalServerErrors`, `OnModerateServerErrors`, `OnAnyQualifiedFailureCondition` |
 | **FailoverMode** | Write | String | Specifies the failover mode. When creating a group the default is `'Manual'`. | `Automatic`, `Manual` |
+| **SeedingMode** | Write | String | Specifies the seeding mode. When creating a group the default is `'Manual`'. | `Automatic`, `Manual` |
 | **HealthCheckTimeout** | Write | UInt32 | Specifies the length of time, in milliseconds, after which _AlwaysOn Availability Groups_ declare an unresponsive server to be unhealthy. When creating a group the default is `30000`. | |
 | **ProcessOnlyOnActiveNode** | Write | Boolean | Specifies that the resource will only determine if a change is needed if the target node is the active host of the _SQL Server_ instance. | |
 | **EndpointUrl** | Read | String | Returns the URL of the availability group replica endpoint. | |
