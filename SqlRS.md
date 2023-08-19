@@ -121,7 +121,8 @@ Report Manager:
 http://localhost:80/MyReports
 https://localhost:443/MyReports
 
-Note: this resource does not currently handle SSL bindings for HTTPS endpoints.
+> [!NOTE]
+> This resource does not currently handle SSL bindings for HTTPS endpoints.
 
 ```powershell
 Configuration Example
@@ -153,7 +154,8 @@ custom Report Server Web Service and Report Manager URLs and enable SSL.
 Report Server Web Service: https://localhost:443/MyReportServer ()
 Report Manager: https://localhost:443/MyReports
 
-Note: this resource does not currently handle SSL bindings for HTTPS endpoints.
+> [!NOTE]
+> This resource does not currently handle SSL bindings for HTTPS endpoints.
 
 ```powershell
 Configuration Example

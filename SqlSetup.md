@@ -4,7 +4,7 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Action** | Write | String | The action to be performed. Default value is `'Install'`. **NOTE: AddNode is not currently functional.** | `Install`, `Upgrade`, `InstallFailoverCluster`, `AddNode`, `PrepareFailoverCluster`, `CompleteFailoverCluster` |
+| **Action** | Write | String | The action to be performed. Default value is `'Install'`. <br />> [!NOTE] **AddNode is not currently functional.** | `Install`, `Upgrade`, `InstallFailoverCluster`, `AddNode`, `PrepareFailoverCluster`, `CompleteFailoverCluster` |
 | **SourcePath** | Required | String | The path to the root of the source files for installation. I.e and UNC path to a shared resource. Environment variables can be used in the path. | |
 | **SourceCredential** | Write | PSCredential | Credentials used to access the path set in the parameter **SourcePath**. See section [Considerations](#considerations) regarding the parameter **SourceCredential**. | |
 | **SuppressReboot** | Write | Boolean | Suppresses reboot. | |
@@ -141,10 +141,11 @@ available on all versions of _SQL Server_.
 - SSMS
 - ADV_SSMS
 
-> **Note:** It is not possible to add or remove features to a SQL Server failover
->cluster. This is a limitation of SQL Server. See article
->[You cannot add or remove features to a SQL Server 2008, SQL Server 2008 R2, or
->SQL Server 2012 failover cluster](https://support.microsoft.com/en-us/help/2547273/you-cannot-add-or-remove-features-to-a-sql-server-2008,-sql-server-2008-r2,-or-sql-server-2012-failover-cluster).
+> [!NOTE]
+> It is not possible to add or remove features to a SQL Server failover
+> cluster. This is a limitation of SQL Server. See article
+> [You cannot add or remove features to a SQL Server 2008, SQL Server 2008 R2, or
+> SQL Server 2012 failover cluster](https://support.microsoft.com/en-us/help/2547273/you-cannot-add-or-remove-features-to-a-sql-server-2008,-sql-server-2008-r2,-or-sql-server-2012-failover-cluster).
 
 ## Skip rules
 
@@ -217,8 +218,9 @@ Feature flags are used to toggle resource functionality on or off. One or
 more feature flags can be added to the parameter `FeatureFlag`, i.e.
 `FeatureFlag = @('DetectionSharedFeatures')`.
 
->**NOTE:** The functionality, exposed with a feature flag, can be changed
->from one release to another, including having breaking changes.
+> [!NOTE]
+> The functionality, exposed with a feature flag, can be changed
+> from one release to another, including having breaking changes.
 
 <!-- markdownlint-disable MD013 -->
 Feature flag | Description
