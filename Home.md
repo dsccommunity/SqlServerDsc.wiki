@@ -1,6 +1,6 @@
 # Welcome to the SqlServerDsc wiki
 
-<sup>*SqlServerDsc v16.4.0-preview0005*</sup>
+<sup>*SqlServerDsc v16.4.0-preview0006*</sup>
 
 Here you will find all the information you need to make use of the SqlServerDsc
 DSC resources in the latest release. This includes details of the resources
