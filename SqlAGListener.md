@@ -12,6 +12,8 @@
 | **IpAddress** | Write | StringArray[] | The IP address used for the availability group listener, in the format `'192.168.10.45/255.255.252.0'`. If using DHCP, set to the first IP-address of the DHCP subnet, in the format `'192.168.8.1/255.255.252.0'`. Must be valid in the cluster-allowed IP range. | |
 | **Port** | Write | UInt16 | The port used for the availability group listener. | |
 | **DHCP** | Write | Boolean | If DHCP should be used for the availability group listener instead of static IP address. | |
+| **ProcessOnlyOnActiveNode** | Write | Boolean | Specifies that the resource will only determine if a change is needed if the target node is the active host of the SQL Server instance. | |
+| **IsActiveNode** | Read | Boolean | Determines if the current node is actively hosting the SQL Server instance. | |
 
 ## Description
 
@@ -39,6 +41,11 @@ All issues are not listed here, see [here for all open issues](https://github.co
 This example will add an Availability Group listener with the same name
 as the cluster role VCO.
 
+In the event this is applied to a Failover Cluster Instance (FCI), the
+ProcessOnlyOnActiveNode property will tell the Test-TargetResource function
+to evaluate if any changes are needed if the node is actively hosting the
+SQL Server instance.
+
 ```powershell
 Configuration Example
 {
@@ -55,15 +62,16 @@ Configuration Example
     {
         SqlAGListener 'AvailabilityGroupListenerWithSameNameAsVCO'
         {
-            Ensure               = 'Present'
-            ServerName           = 'SQLNODE01.company.local'
-            InstanceName         = 'MSSQLSERVER'
-            AvailabilityGroup    = 'AG-01'
-            Name                 = 'AG-01'
-            IpAddress            = '192.168.0.73/255.255.255.0'
-            Port                 = 5301
+            Ensure                  = 'Present'
+            ServerName              = 'SQLNODE01.company.local'
+            InstanceName            = 'MSSQLSERVER'
+            AvailabilityGroup       = 'AG-01'
+            Name                    = 'AG-01'
+            IpAddress               = '192.168.0.73/255.255.255.0'
+            Port                    = 5301
+            ProcessOnlyOnActiveNode = $true
 
-            PsDscRunAsCredential = $SqlAdministratorCredential
+            PsDscRunAsCredential    = $SqlAdministratorCredential
         }
     }
 }
@@ -73,6 +81,11 @@ Configuration Example
 
 This example will add an Availability Group listener with a different
 than the cluster role VCO.
+
+In the event this is applied to a Failover Cluster Instance (FCI), the
+ProcessOnlyOnActiveNode property will tell the Test-TargetResource function
+to evaluate if any changes are needed if the node is actively hosting the
+SQL Server instance.
 
 ```powershell
 Configuration Example
@@ -90,15 +103,16 @@ Configuration Example
     {
         SqlAGListener 'AvailabilityGroupListenerWithDifferentNameAsVCO'
         {
-            Ensure               = 'Present'
-            ServerName           = 'SQLNODE01.company.local'
-            InstanceName         = 'MSSQLSERVER'
-            AvailabilityGroup    = 'AvailabilityGroup-01'
-            Name                 = 'AG-01'
-            IpAddress            = '192.168.0.74/255.255.255.0'
-            Port                 = 5302
+            Ensure                  = 'Present'
+            ServerName              = 'SQLNODE01.company.local'
+            InstanceName            = 'MSSQLSERVER'
+            AvailabilityGroup       = 'AvailabilityGroup-01'
+            Name                    = 'AG-01'
+            IpAddress               = '192.168.0.74/255.255.255.0'
+            Port                    = 5302
+            ProcessOnlyOnActiveNode = $true
 
-            PsDscRunAsCredential = $SqlAdministratorCredential
+            PsDscRunAsCredential    = $SqlAdministratorCredential
         }
     }
 }
@@ -175,6 +189,11 @@ Configuration Example
 This example will add an Availability Group listener using DHCP on the
 default server subnet.
 
+In the event this is applied to a Failover Cluster Instance (FCI), the
+ProcessOnlyOnActiveNode property will tell the Test-TargetResource function
+to evaluate if any changes are needed if the node is actively hosting the
+SQL Server instance.
+
 ```powershell
 Configuration Example
 {
@@ -191,19 +210,20 @@ Configuration Example
     {
         SqlAGListener 'AvailabilityGroupListenerWithSameNameAsVCO'
         {
-            Ensure               = 'Present'
-            ServerName           = 'SQLNODE01.company.local'
-            InstanceName         = 'MSSQLSERVER'
-            AvailabilityGroup    = 'AG-01'
-            Name                 = 'AG-01'
+            Ensure                  = 'Present'
+            ServerName              = 'SQLNODE01.company.local'
+            InstanceName            = 'MSSQLSERVER'
+            AvailabilityGroup       = 'AG-01'
+            Name                    = 'AG-01'
             <#
                 If not specifying parameter DHCP, then the default will be
                 DHCP with the default server subnet.
             #>
-            DHCP                 = $true
-            Port                 = 5301
+            DHCP                    = $true
+            Port                    = 5301
+            ProcessOnlyOnActiveNode = $true
 
-            PsDscRunAsCredential = $SqlAdministratorCredential
+            PsDscRunAsCredential    = $SqlAdministratorCredential
         }
     }
 }
@@ -213,6 +233,11 @@ Configuration Example
 
 This example will add an Availability Group listener using DHCP with a specific subnet.
 
+In the event this is applied to a Failover Cluster Instance (FCI), the
+ProcessOnlyOnActiveNode property will tell the Test-TargetResource function
+to evaluate if any changes are needed if the node is actively hosting the
+SQL Server instance.
+
 ```powershell
 Configuration Example
 {
@@ -229,16 +254,17 @@ Configuration Example
     {
         SqlAGListener 'AvailabilityGroupListenerWithSameNameAsVCO'
         {
-            Ensure               = 'Present'
-            ServerName           = 'SQLNODE01.company.local'
-            InstanceName         = 'MSSQLSERVER'
-            AvailabilityGroup    = 'AG-01'
-            Name                 = 'AG-01'
-            DHCP                 = $true
-            IpAddress            = '192.168.0.1/255.255.252.0'
-            Port                 = 5301
+            Ensure                  = 'Present'
+            ServerName              = 'SQLNODE01.company.local'
+            InstanceName            = 'MSSQLSERVER'
+            AvailabilityGroup       = 'AG-01'
+            Name                    = 'AG-01'
+            DHCP                    = $true
+            IpAddress               = '192.168.0.1/255.255.252.0'
+            Port                    = 5301
+            ProcessOnlyOnActiveNode = $true
 
-            PsDscRunAsCredential = $SqlAdministratorCredential
+            PsDscRunAsCredential    = $SqlAdministratorCredential
         }
     }
 }
