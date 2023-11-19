@@ -1,6 +1,6 @@
 # Welcome to the SqlServerDsc wiki
 
-<sup>*SqlServerDsc v16.5.1-preview0001*</sup>
+<sup>*SqlServerDsc v16.5.1-preview0002*</sup>
 
 Here you will find all the information you need to make use of the SqlServerDsc
 DSC resources in the latest release. This includes details of the resources
@@ -84,7 +84,7 @@ machine-wide, or at minimum set for each user that runs DSC resources, on
 the target node. Make sure you comply with any license terms that is part
 of dbatools.
 
-> [!NOTE]
+> [!TIP]
 > It is also possible to use any module as a preferred module if
 > its name is set as the value of the environment variable `SMODefaultModuleName`.
 
