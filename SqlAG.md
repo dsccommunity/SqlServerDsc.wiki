@@ -3,7 +3,7 @@
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
-| --- | --- | --- |
+| --- | --- | --- | --- | ---
 | **Name** | Key | String | Specifies the name of the availability group. | |
 | **ServerName** | Required | String | Hostname of the SQL Server to be configured. | |
 | **InstanceName** | Key | String | Name of the SQL instance to be configured. | |
