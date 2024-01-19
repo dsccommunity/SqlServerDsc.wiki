@@ -3,7 +3,7 @@
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
-| --- | --- | --- | --- | --- |
+|  |  | --- |
 | **InstanceName** | Key | String | Specifies the name of the _SQL Server Database Engine_ instance. For the default instance specify the value `'MSSQLSERVER'`. | |
 | **SetFilePath** | Key | String | Path to the T-SQL file that will perform _Set_ action. | |
 | **GetFilePath** | Key | String | Path to the T-SQL file that will perform _Get_ action. Any values returned by the T-SQL queries will also be returned when calling _Get_ (for example by using the cmdlet `Get-DscConfiguration`) through the `'GetResult'` property. | |
@@ -359,4 +359,5 @@ Configuration Example
     }
 }
 ```
+
 

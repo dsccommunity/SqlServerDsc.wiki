@@ -3,7 +3,7 @@
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
-| --- | --- | --- | --- | --- |
+|  |  | --- |
 | **InstanceName** | Key | String | The name of the _SQL Server_ instance to be configured. | |
 | **Type** | Key | String | The type of database default location to be configured. | `Data`, `Log`, `Backup` |
 | **Path** | Required | String | The path to the default directory to be set for the type specified in the parameter **Type**. | |
@@ -88,4 +88,5 @@ Configuration Example
     }
 }
 ```
+
 

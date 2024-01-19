@@ -3,7 +3,7 @@
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
-| --- | --- | --- | --- | --- |
+|  |  | --- |
 | **Name** | Key | String | The name of Alias (e.g. `'svr01\inst01'`). | |
 | **Protocol** | Write | String | Protocol to use when connecting. Valid values are `'TCP'` (_TCP/IP_) or `'NP'` (_Named Pipes_). Default value is `'TCP'`. | `TCP`, `NP` |
 | **ServerName** | Write | String | The _SQL Server_ you are aliasing. This should be set to the NetBIOS name or fully qualified domain name (FQDN). | |
@@ -122,4 +122,5 @@ Configuration Example
     }
 }
 ```
+
 

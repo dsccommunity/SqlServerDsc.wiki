@@ -3,7 +3,7 @@
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
-| --- | --- | --- | --- | --- |
+|  |  | --- |
 | **InstanceName** | Key | String | Specifies the _SQL Server_ instance name where replication distribution will be configured. | |
 | **Ensure** | Write | String | `'Present'` will configure replication, `'Absent'` will disable (remove) replication. Default value is `'Present'`. | `Present`, `Absent` |
 | **DistributorMode** | Required | String | `'Local'` - Instance will be configured as it's own distributor. `'Remote'` - Instance will be configure with remote distributor (remote distributor needs to be already configured for distribution). | `Local`, `Remote` |
@@ -98,4 +98,5 @@ Configuration Example
     }
 }
 ```
+
 

@@ -3,7 +3,7 @@
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
-| --- | --- | --- | --- | --- |
+|  |  | --- |
 | **Name** | Key | String | Specifies the name of the database user to be added or removed. | |
 | **InstanceName** | Key | String | Specifies the _SQL Server_ instance in which the database exist. | |
 | **DatabaseName** | Key | String | Specifies the name of the database in which to configure the database user. | |
@@ -233,4 +233,5 @@ Configuration Example
     }
 }
 ```
+
 

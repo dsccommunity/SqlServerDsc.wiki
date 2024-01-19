@@ -3,7 +3,7 @@
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
-| --- | --- | --- | --- | --- |
+|  |  | --- |
 | **InstanceName** | Key | String | The name of the _SQL Server_ instance to be configured. | |
 | **ServerName** | Write | String | The host name of the _SQL Server_ to be configured. Default value is the current computer name. | |
 | **Name** | Key | String | Name of the cluster role/group to look for (normally the same as the _Availability Group_ name). | |
@@ -106,4 +106,5 @@ Configuration Example
     }
 }
 ```
+
 

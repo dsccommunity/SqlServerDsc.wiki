@@ -3,7 +3,7 @@
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
-| --- | --- | --- | --- | --- |
+|  |  | --- |
 | **Name** | Key | String | The name of the availability group replica. For named instances this must be in the following format `'ServerName\InstanceName'`. | |
 | **AvailabilityGroupName** | Key | String | The name of the availability group. | |
 | **ServerName** | Required | String | Hostname of the _SQL Server_ to be configured. | |
@@ -190,4 +190,5 @@ Configuration Example
     }
 }
 ```
+
 
