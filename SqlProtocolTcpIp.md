@@ -3,7 +3,7 @@
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
-|  |  | --- |
+| --- | --- | --- | --- | --- |
 | **InstanceName** | Key | String | Specifies the name of the _SQL Server_ instance to manage the IP address group for. | |
 | **IpAddressGroup** | Key | String | Specifies the name of the IP address group in the TCP/IP protocol, e.g. `'IP1'`, `'IP2'` etc., or `'IPAll'`. | |
 | **ServerName** | Write | String | Specifies the host name of the _SQL Server_ to be configured. If the _SQL Server_ belongs to a cluster or availability group specify the host name for the listener or cluster group. Default value is the current computer name. | |

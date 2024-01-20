@@ -3,7 +3,7 @@
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
-|  |  | --- |
+| --- | --- | --- | --- | --- |
 | **InstanceName** | Key | String | Name of the _SQL Server_ instance to be configured. | |
 | **Thumbprint** | Required | String | Thumbprint of the certificate being used for encryption. If parameter **Ensure** is set to `'Absent'` then the parameter **Certificate** can be set to an empty string. | |
 | **ForceEncryption** | Write | Boolean | If all connections to the _SQL Server_ instance should be encrypted. If this parameter is not assigned a value, the default value is `$true` meaning that all connections must be encrypted. | |

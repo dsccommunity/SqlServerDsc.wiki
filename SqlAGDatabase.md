@@ -3,7 +3,7 @@
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
-|  |  | --- |
+| --- | --- | --- | --- | --- |
 | **DatabaseName** | Required | StringArray[] | The name of the database(s) to add to the availability group. This accepts wildcards. | |
 | **ServerName** | Key | String | Hostname of the _SQL Server_ where the primary replica of the availability group lives. If the availability group is not currently on this server, the resource will attempt to connect to the server where the primary replica lives. | |
 | **InstanceName** | Key | String | Name of the _SQL Server_ instance where the primary replica of the availability group lives. If the availability group is not currently on this instance, the resource will attempt to connect to the instance where the primary replica lives. | |

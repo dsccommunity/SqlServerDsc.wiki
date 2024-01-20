@@ -3,7 +3,7 @@
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
-|  |  | --- |
+| --- | --- | --- | --- | --- |
 | **InstanceName** | Key | String | Name of the _Microsoft SQL Server Reporting Service_ instance to installed. This can only be set to `'SSRS'`. | `SSRS` |
 | **IAcceptLicenseTerms** | Required | String | Accept licens terms. This must be set to `'Yes'`. | `Yes` |
 | **SourcePath** | Required | String | The path to the installation media file to be used for installation, e.g an UNC path to a shared resource. Environment variables can be used in the path. | |

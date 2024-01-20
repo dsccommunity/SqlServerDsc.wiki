@@ -3,7 +3,7 @@
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
-|  |  | --- |
+| --- | --- | --- | --- | --- |
 | **InstanceName** | Key | String | Name of the _SQL Server_ instance to be configured. | |
 | **OptionName** | Key | String | The name of the _SQL Server Database Engine_ instance configuration option. For all possible values reference the article [Server Configuration Options (SQL Server)](https://docs.microsoft.com/en-us/sql/database-engine/configure-windows/server-configuration-options-sql-server) or run `sp_configure`. | |
 | **OptionValue** | Required | SInt32 | The desired value of the configuration option. | |

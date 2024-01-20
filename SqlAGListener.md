@@ -3,7 +3,7 @@
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
-|  |  | --- |
+| --- | --- | --- | --- | --- |
 | **InstanceName** | Key | String | The _SQL Server_ instance name of the primary replica. | |
 | **ServerName** | Required | String | The host name or fully qualified domain name (FQDN) of the primary replica. | |
 | **Name** | Required | String | The name of the availability group listener, max 15 characters. This name will be used as the _Virtual Computer Object_ (VCO). | |

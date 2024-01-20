@@ -3,7 +3,7 @@
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
-|  |  | --- |
+| --- | --- | --- | --- | --- |
 | **InstanceName** | Key | String | The name of the _SQL Server_ instance to be configured. | |
 | **ServerName** | Write | String | The host name of the _SQL Server_ to be configured. Default value is the current computer name. | |
 | **Ensure** | Write | String | When set to `'Present'` then min and max memory will be set to either the value in parameter **MinMemory** and **MaxMemory**, or dynamically configured when parameter **DynamicAlloc** is set to `$true`. When set to `'Absent'` min and max memory will be set to its default values. Default value is `'Present'`. | `Present`, `Absent` |

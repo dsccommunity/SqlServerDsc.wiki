@@ -3,7 +3,7 @@
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
-|  |  | --- |
+| --- | --- | --- | --- | --- |
 | **Name** | Key | String | The name of the _SQL Server_ database. | |
 | **InstanceName** | Key | String | The name of the _SQL Server_ instance to be configured. | |
 | **Ensure** | Write | String | When set to `'Present'`, the database will be created. When set to `'Absent'`, the database will be dropped. Default value is `'Present'`. | `Present`, `Absent` |

@@ -3,7 +3,7 @@
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
-|  |  | --- |
+| --- | --- | --- | --- | --- |
 | **InstanceName** | Key | String | The name of the _SQL Server_ instance to be configured. | |
 | **DatabaseName** | Key | String | The name of the database in which the role should be configured. | |
 | **Name** | Key | String | The name of the database role to be added or removed. | |

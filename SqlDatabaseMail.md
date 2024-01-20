@@ -3,7 +3,7 @@
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
-|  |  | --- |
+| --- | --- | --- | --- | --- |
 | **AccountName** | Key | String | The name of the _Database Mail_ account. | |
 | **InstanceName** | Key | String | The name of the _SQL Server_ instance to be configured. | |
 | **EmailAddress** | Required | String | The e-mail address from which mail will originate. | |

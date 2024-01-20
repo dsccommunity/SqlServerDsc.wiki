@@ -3,7 +3,7 @@
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
-|  |  | --- |
+| --- | --- | --- | --- | --- |
 | **InstanceName** | Key | String | Name of the _SQL Server Reporting Services_ instance to be configured. | |
 | **DatabaseServerName** | Required | String | Name of the _SQL Server_ to host the _Reporting Services_ database. | |
 | **DatabaseInstanceName** | Required | String | Name of the _SQL Server_ instance to host the _Reporting Services_ database. | |

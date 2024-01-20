@@ -3,7 +3,7 @@
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
-|  |  | --- |
+| --- | --- | --- | --- | --- |
 | **EndpointName** | Key | String | The name of the endpoint. | |
 | **InstanceName** | Key | String | The name of the _SQL Server_ instance to be configured. | |
 | **EndpointType** | Required | String | Specifies the type of endpoint. Currently the only types that are supported are the _Database Mirroring_ and the _Service Broker_ type. | `DatabaseMirroring`, `ServiceBroker` |

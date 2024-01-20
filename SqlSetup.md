@@ -3,7 +3,229 @@
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
-|  |  |  | ---
+| --- | --- | --- | --- | --- |
+| **Action** | Write | String | The action to be performed. Default value is `'Install'`. | `Install`, `Upgrade`, `InstallFailoverCluster`, `AddNode`, `PrepareFailoverCluster`, `CompleteFailoverCluster` |
+| **SourcePath** | Required | String | The path to the root of the source files for installation. I.e and UNC path to a shared resource. Environment variables can be used in the path. | |
+| **SourceCredential** | Write | PSCredential | Credentials used to access the path set in the parameter **SourcePath**. See section [Considerations](#considerations) regarding the parameter **SourceCredential**. | |
+| **SuppressReboot** | Write | Boolean | Suppresses reboot. | |
+| **ForceReboot** | Write | Boolean | Forces reboot. | |
+| **Features** | Write | String | _SQL Server_ features to be installed. | |
+| **InstanceName** | Key | String | Specifies the name of the instance to be installed. | |
+| **InstanceID** | Write | String | _SQL Server_ instance ID (if different from parameter **InstanceName**). | |
+| **ProductKey** | Write | String | Product key for licensed installations. | |
+| **UpdateEnabled** | Write | String | Enabled updates during installation. | |
+| **UpdateSource** | Write | String | Path to the source of updates to be applied during installation. | |
+| **SQMReporting** | Write | String | Enable customer experience reporting. | |
+| **ErrorReporting** | Write | String | Enable error reporting. | |
+| **InstallSharedDir** | Write | String | Installation path for shared _SQL Server_ files. | |
+| **InstallSharedWOWDir** | Write | String | Installation path for x86 shared _SQL Server_ files. | |
+| **InstanceDir** | Write | String | Installation path for _SQL Server_ instance files. | |
+| **SQLSvcAccount** | Write | PSCredential | Service account for the _SQL Server_'s _Windows_ service. | |
+| **SQLSvcAccountUsername** | Read | String | Returns the username for the _SQL Server_'s _Windows_ service. | |
+| **AgtSvcAccount** | Write | PSCredential | Service account for the _SQL Agent_'s _Windows_ service. | |
+| **AgtSvcAccountUsername** | Read | String | Returns the username for the _SQL Agent_'s _Windows_ service. | |
+| **SQLCollation** | Write | String | Collation for _SQL Server Database Engine_. | |
+| **SQLSysAdminAccounts** | Write | StringArray[] | An array of accounts to be made _SQL Server_ administrators. | |
+| **SecurityMode** | Write | String | Security mode to apply to the _SQL Server_ instance. The value `'SQL'` indicates mixed-mode authentication while the value `'Windows'` indicates _Windows Authentication_. Default value is `'Windows'`. | `SQL`, `Windows` |
+| **SAPwd** | Write | PSCredential | Specifies the SA account's password. Only applicable if parameter **SecurityMode** is set to `'SQL'`. | |
+| **InstallSQLDataDir** | Write | String | Root path for _SQL Server_ database files. | |
+| **SQLUserDBDir** | Write | String | Path for _SQL Server_ database files. | |
+| **SQLUserDBLogDir** | Write | String | Path for _SQL Server_ log files. | |
+| **SQLTempDBDir** | Write | String | Path for _SQL Server_ temporary database data files. | |
+| **SQLTempDBLogDir** | Write | String | Path for _SQL Server_ temporary database log files. | |
+| **SQLBackupDir** | Write | String | Path for _SQL Server_ backup files. | |
+| **FTSvcAccount** | Write | PSCredential | Service account for the _Full Text_'s _Windows_ service. | |
+| **FTSvcAccountUsername** | Read | String | Returns the username for the _Full Text_' _Windows_ service. | |
+| **RSSvcAccount** | Write | PSCredential | Service account for _Reporting Services_'s _Windows_ service. | |
+| **RSSvcAccountUsername** | Read | String | Returns the username for the _Reporting Services_'s _Windows_ service. | |
+| **RSInstallMode** | Write | String | Specifies the install mode for _SQL Server Report Services_ service. | `SharePointFilesOnlyMode`, `DefaultNativeMode`, `FilesOnlyMode` |
+| **ASSvcAccount** | Write | PSCredential | Service account for _Analysis Services_'s _Windows_ service. | |
+| **ASSvcAccountUsername** | Read | String | Returns the username for the _SQL Server Analysis Services_'s _Windows_ service. | |
+| **ASCollation** | Write | String | Collation for the _SQL Server Analysis Services_. | |
+| **ASSysAdminAccounts** | Write | StringArray[] | Array of accounts to be made _Analysis Services_ admins. | |
+| **ASDataDir** | Write | String | Path for _Analysis Services_'s data files. | |
+| **ASLogDir** | Write | String | Path for _Analysis Services_'s log files. | |
+| **ASBackupDir** | Write | String | Path for _Analysis Services_'s backup files. | |
+| **ASTempDir** | Write | String | Path for _Analysis Services_'s temp files. | |
+| **ASConfigDir** | Write | String | Path for _Analysis Services_'s config files. | |
+| **ASServerMode** | Write | String | The server mode for _SQL Server Analysis Services_ instance. The default is to install in Multidimensional mode. Valid values in a cluster scenario are `'MULTIDIMENSIONAL'` or `'TABULAR'`. Parameter **ASServerMode** is case-sensitive. **All values must be expressed in upper case**. | `MULTIDIMENSIONAL`, `TABULAR`, `POWERPIVOT` |
+| **ISSvcAccount** | Write | PSCredential | Service account for _Integration Services_'s _Windows_ service. | |
+| **ISSvcAccountUsername** | Read | String | Returns the username for the _Integration Services_'s _Windows_ service. | |
+| **SqlSvcStartupType** | Write | String | Specifies the startup mode for the _SQL Server Database Engine_'s _Windows_ service. | `Automatic`, `Disabled`, `Manual` |
+| **AgtSvcStartupType** | Write | String | Specifies the startup mode for the _SQL Server Agent_'s _Windows_ service. | `Automatic`, `Disabled`, `Manual` |
+| **IsSvcStartupType** | Write | String | Specifies the startup mode for the _SQL Server Integration Services_'s _Windows_ service. | `Automatic`, `Disabled`, `Manual` |
+| **AsSvcStartupType** | Write | String | Specifies the startup mode for the _SQL Server Analysis Services_'s _Windows_ service. | `Automatic`, `Disabled`, `Manual` |
+| **RSSVCStartupType** | Write | String | Specifies the startup mode for the _SQL Server Reporting Services_'s _Windows_ service. | `Automatic`, `Disabled`, `Manual` |
+| **BrowserSvcStartupType** | Write | String | Specifies the startup mode for _SQL Server Browser_'s _Windows_ service. | `Automatic`, `Disabled`, `Manual` |
+| **FailoverClusterGroupName** | Write | String | The name of the resource group to create for the clustered _SQL Server_ instance. Default is `'SQL Server (InstanceName)'`. | |
+| **FailoverClusterIPAddress** | Write | StringArray[] | Specifies an array of IP addresses to be assigned to the clustered _SQL Server_ instance. IP addresses must be in [dotted-decimal notation](https://en.wikipedia.org/wiki/Dot-decimal_notation), for example `'10.0.0.100'`. If no IP address is specified, uses `'DEFAULT'` for this setup parameter. | |
+| **FailoverClusterNetworkName** | Write | String | Host name to be assigned to the clustered _SQL Server_ instance. | |
+| **SqlTempdbFileCount** | Write | UInt32 | Specifies the number of temporary database data files to be added by setup. | |
+| **SqlTempdbFileSize** | Write | UInt32 | Specifies the initial size of each temporary database data file in MB. | |
+| **SqlTempdbFileGrowth** | Write | UInt32 | Specifies the file growth increment of each temporary database data file in MB. | |
+| **SqlTempdbLogFileSize** | Write | UInt32 | Specifies the initial size of each temporary database log file in MB. | |
+| **SqlTempdbLogFileGrowth** | Write | UInt32 | Specifies the file growth increment of each temporary database data file in MB. | |
+| **NpEnabled** | Write | Boolean | Specifies the state of the _Named Pipes_ protocol for the _SQL Server_ service. The value `$true` will enable the _Named Pipes_ protocol and `$false` will disabled it. | |
+| **TcpEnabled** | Write | Boolean | Specifies the state of the _TCP_ protocol for the _SQL Server_ service. The value `$true` will enable the _TCP_ protocol and `$false` will disabled it. | |
+| **SetupProcessTimeout** | Write | UInt32 | The timeout, in seconds, to wait for the setup process to finish. Default value is `7200` seconds (2 hours). If the setup process does not finish before this time, an error will be thrown. | |
+| **FeatureFlag** | Write | StringArray[] | Feature flags are used to toggle DSC resource functionality on or off. See the DSC resource documentation for what additional functionality exist through a feature flag. | |
+| **UseEnglish** | Write | Boolean | Specifies to install the English version of _SQL Server_ on a localized operating system when the installation media includes language packs for both English and the language corresponding to the operating system. | |
+| **SkipRule** | Write | StringArray[] | Specifies optional skip rules during setup. | |
+| **ServerName** | Write | String | Specifies the host or network name of the _SQL Server_ instance. If the SQL Server belongs to a cluster or availability group it could be set to the host name for the listener or cluster group. If using a secure connection the specified value should be the same name that is used in the certificate. Default value is the current computer name. | |
+| **SqlVersion** | Write | String | Specifies the SQL Server version that should be installed. Only the major version will be used, but the provided value must be set to at least major and minor version (e.g. `14.0`). When providing this parameter the media will not be used to evaluate version. Although, if the setup action is `Upgrade` then setting this parameter will throw an exception as the version from the install media is required. | |
+| **IsClustered** | Read | Boolean | Returns a boolean value of `$true` if the instance is clustered, otherwise it returns `$false`. | |
+
+## Description
+
+The `SqlSetup` DSC resource installs SQL Server on the target node.
+
+## Requirements
+
+- Target machine must be running Windows Server 2012 or later.
+- For configurations that utilize the `'InstallFailoverCluster'` action, the following
+  parameters are required (beyond those required for the standalone installation).
+  See the article [Install SQL Server from the Command Prompt](https://docs.microsoft.com/en-us/sql/database-engine/install-windows/install-sql-server-from-the-command-prompt)
+  under the section [Failover Cluster Parameters](https://docs.microsoft.com/en-us/sql/database-engine/install-windows/install-sql-server-from-the-command-prompt#ClusterInstall)
+  for more information.
+  - `InstanceName` (can be `'MSSQLSERVER'` if you want to install a default
+    clustered instance).
+  - `FailoverClusterNetworkName`
+  - `FailoverClusterIPAddress`
+  - Additional parameters needed when installing Database Engine.
+    - `InstallSQLDataDir`
+    - `AgtSvcAccount`
+    - `SQLSvcAccount`
+    - `SQLSysAdminAccounts`
+  - Additional parameters needed when installing Analysis Services.
+    - `ASSysAdminAccounts`
+    - `AsSvcAccount`
+- These parameters cannot be used for configurations that utilize the
+  `'InstallFailoverCluster'` action:
+  - `BrowserSvcStartupType`
+- The parameters below can only be used when installing SQL Server 2016 or
+  later:
+  - `SqlTempDbFileCount`
+  - `SqlTempDbFileSize`
+  - `SqlTempDbFileGrowth`
+  - `SqlTempDbLogFileSize`
+  - `SqlTempDbLogFileGrowth`
+- When installing _SQL Server Analysis Services_ the account used to start
+  the service must have the correct permissions in directory tree for the
+  data folders. If not the service can fail with an access denied error.
+  For more information see the [issue #1443](https://github.com/dsccommunity/SqlServerDsc/issues/1443).
+  To change permissions on folders the DSC resource [FileSystemAccessRule](https://github.com/dsccommunity/FileSystemDsc)
+  can be used.
+- On certain operating systems, when using least privilege for the service
+  account for the _SQL Server Database Engine_ the security policy setting
+  [Network access: Restrict clients allowed to make remote calls to SAM](https://docs.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/network-access-restrict-clients-allowed-to-make-remote-sam-calls)
+  can result in an access denied when validating accounts in the domain.
+  For more information see the [issue #1559](https://github.com/dsccommunity/SqlServerDsc/issues/1559).
+
+## Features supported
+
+This is a list of currently supported features. All features might not be
+available on all versions of _SQL Server_.
+
+- SQLENGINE
+- REPLICATION
+- DQ
+- DQC
+- BOL
+- CONN
+- BC
+- SDK
+- MDS
+- FULLTEXT
+- RS
+- AS
+- IS
+- SSMS
+- ADV_SSMS
+
+> [!IMPORTANT]
+> It is not possible to add or remove features to a SQL Server failover
+> cluster. This is a limitation of SQL Server. See article
+> [You cannot add or remove features to a SQL Server 2008, SQL Server 2008 R2, or
+> SQL Server 2012 failover cluster](https://support.microsoft.com/en-us/help/2547273/you-cannot-add-or-remove-features-to-a-sql-server-2008,-sql-server-2008-r2,-or-sql-server-2012-failover-cluster).
+
+## Skip rules
+
+The parameter `SkipRule` accept one or more skip rules with will be passed
+to `setup.exe`. Using the parameter `SkipRule` is _not recommended_ in a
+production environment unless there is a valid reason for it.
+
+For more information about skip rules see the article [SQL 2012 Setup Rules – The 'Missing Reference'](https://deep.data.blog/2014/04/02/sql-2012-setup-rules-the-missing-reference/).
+
+## Credentials for running the resource
+
+### PsDscRunAsCredential
+
+If PsDscRunAsCredential is set, the installation will be performed with those
+credentials, and the user name will be used as the first system administrator.
+
+### SYSTEM
+
+If PsDscRunAsCredential is not assigned credentials then installation will be
+performed by the SYSTEM account. When installing as the SYSTEM account, then
+parameter SQLSysAdminAccounts and ASSysAdminAccounts must be specified when
+installing feature Database Engine and Analysis Services respectively.
+
+## Credentials for service accounts
+
+### Service Accounts
+
+Service account username containing dollar sign ('$') is allowed, but if the
+dollar sign is at the end of the username it will be considered a Managed Service
+Account.
+
+### Managed Service Accounts
+
+If a service account username has a dollar sign at the end of the name it will
+be considered a Managed Service Account. Any password passed in
+the credential object will be ignored, meaning the account is not expected to
+need a '*SVCPASSWORD' argument in the setup arguments.
+
+## Note about 'tempdb' properties
+
+The properties `SqlTempdbFileSize` and `SqlTempdbFileGrowth` that are
+returned from `Get-TargetResource` will return the sum of the average size
+and growth. If tempdb has data files with both percentage and megabytes the
+value returned is a sum of the average megabytes and the average percentage.
+For example is there is one data file using growth 100MB and another file
+having growth set to 10% then the returned value would be 110.
+This will be notable if there are multiple files in the filegroup `PRIMARY`
+with different sizes and growths.
+
+## Considerations for the parameter SourceCredential
+
+Using the parameter `SourceCredential` will trigger a copy of the installation
+media to a temp folder on the target node. Setup will then be started from
+the temp folder on the target node. For any subsequent calls to the resource,
+the parameter `SourceCredential` is used to evaluate what major version the
+file 'setup.exe' has in the path set, again, by the parameter `SourcePath`.
+To know how the temp folder is evaluated please read the online documentation
+for [System.IO.Path.GetTempPath()](https://msdn.microsoft.com/en-us/library/system.io.path.gettemppath(v=vs.110).aspx).
+If the path, that is assigned to parameter `SourcePath`, contains a leaf folder,
+for example '\\server\share\folder', then that leaf folder will be used as the
+name of the temporary folder. If the path, that is assigned to parameter
+`SourcePath`, does not have a leaf folder, for example '\\server\share', then
+a unique GUID will be used as the name of the temporary folder.
+
+## Feature flags
+
+_Not to be mistaken with the **Features** parameter._
+
+Feature flags are used to toggle resource functionality on or off. One or
+more feature flags can be added to the parameter `FeatureFlag`, i.e.
+`FeatureFlag = @('DetectionSharedFeatures')`.
+
+> [!CAUTION]
+> The functionality, exposed with a feature flag, can be changed
+> from one release to another, including having breaking changes.
+
+<!-- markdownlint-disable MD013 -->
+Feature flag | Description
+--- | ---
 DetectionSharedFeatures | A new way of detecting if the shared features is installed or not. This was implemented because the previous implementation did not work fully with SQL Server 2017.
 AnalysisServicesConnection | A new method of loading the assembly *Microsoft.AnalysisServices*. Using this, no longer is the helper function `Connect-SqlAnalysis` using `LoadWithPartial()` to load the assembly **Microsoft.AnalysisServices**. This requires the [SqlServer module](https://www.powershellgallery.com/packages/SqlServer) to be present on the node.
 <!-- markdownlint-enable MD013 -->
