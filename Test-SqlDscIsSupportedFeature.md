@@ -6,7 +6,8 @@ Tests that a feature is supported by a Microsoft SQL Server major version.
 ## SYNTAX
 
 ```
-Test-SqlDscIsSupportedFeature [-Feature] <String> [-ProductVersion] <String> [<CommonParameters>]
+Test-SqlDscIsSupportedFeature [-Feature] <String> [-ProductVersion] <String>
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -66,5 +67,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
 
 

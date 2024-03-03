@@ -6,7 +6,8 @@ Disconnect from a SQL Server Database Engine instance.
 ## SYNTAX
 
 ```
-Disconnect-SqlDscDatabaseEngine [-ServerObject] <Server> [-Force] [-WhatIf] [-Confirm] [<CommonParameters>]
+Disconnect-SqlDscDatabaseEngine [-ServerObject] <Server> [-Force] 
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -103,5 +104,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
 
 

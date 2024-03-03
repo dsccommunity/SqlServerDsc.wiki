@@ -7,8 +7,8 @@ Set permission for a database principal.
 
 ```
 Set-SqlDscDatabasePermission [-ServerObject] <Server> [-DatabaseName] <String> [-Name] <String>
- [-State] <String> [-Permission] <DatabasePermissionSet> [-WithGrant] [-Force] [-WhatIf] [-Confirm]
- [<CommonParameters>]
+ [-State] <String> [-Permission] <DatabasePermissionSet> [-WithGrant] [-Force]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -194,5 +194,6 @@ If specifying `-ErrorAction 'Stop'` the
 command will throw an error if the database or database principal is missing.
 
 ## RELATED LINKS
+
 
 

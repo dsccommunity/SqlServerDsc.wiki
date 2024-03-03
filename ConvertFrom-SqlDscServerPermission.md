@@ -7,7 +7,8 @@ Microsoft.SqlServer.Management.Smo.ServerPermissionSet.
 ## SYNTAX
 
 ```
-ConvertFrom-SqlDscServerPermission [-Permission] <ServerPermission> [<CommonParameters>]
+ConvertFrom-SqlDscServerPermission [-Permission] <ServerPermission> 
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -55,5 +56,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
 
 

@@ -7,7 +7,8 @@ objects into an array of DatabasePermission objects.
 ## SYNTAX
 
 ```
-ConvertTo-SqlDscDatabasePermission [-DatabasePermissionInfo] <DatabasePermissionInfo[]> [<CommonParameters>]
+ConvertTo-SqlDscDatabasePermission [-DatabasePermissionInfo] <DatabasePermissionInfo[]>
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -55,5 +56,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
 
 

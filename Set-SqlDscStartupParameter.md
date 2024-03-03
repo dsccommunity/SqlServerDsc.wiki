@@ -8,7 +8,8 @@ Sets startup parameters on a Database Engine instance.
 ### ByServerName (Default)
 ```
 Set-SqlDscStartupParameter [-ServerName <String>] [-InstanceName <String>] [-TraceFlag <UInt32[]>]
- [-InternalTraceFlag <UInt32[]>] [-Force] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-InternalTraceFlag <UInt32[]>] [-Force] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ### ByServiceObject
@@ -187,5 +188,6 @@ This command should support setting the values according to this documentation:
 https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/database-engine-service-startup-options
 
 ## RELATED LINKS
+
 
 

@@ -7,7 +7,8 @@ Set permission for a login.
 
 ```
 Set-SqlDscServerPermission [-ServerObject] <Server> [-Name] <String> [-State] <String>
- [-Permission] <ServerPermissionSet> [-WithGrant] [-Force] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-Permission] <ServerPermissionSet> [-WithGrant] [-Force] [-WhatIf]
+ [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -174,5 +175,6 @@ If specifying `-ErrorAction 'Stop'` the
 command will throw an error if the principal is missing.
 
 ## RELATED LINKS
+
 
 

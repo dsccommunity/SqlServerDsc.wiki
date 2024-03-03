@@ -6,7 +6,8 @@ Get server configuration option.
 ## SYNTAX
 
 ```
-Get-SqlDscConfigurationOption [-ServerObject] <Server> [[-Name] <String>] [-Refresh] [<CommonParameters>]
+Get-SqlDscConfigurationOption [-ServerObject] <Server> [[-Name] <String>] [-Refresh]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -92,5 +93,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
 
 

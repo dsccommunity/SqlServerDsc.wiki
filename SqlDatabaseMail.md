@@ -16,6 +16,7 @@
 | **Description** | Write | String | The description for the _Database Mail_ profile and account. | |
 | **LoggingLevel** | Write | String | The logging level that the _Database Mail_ will use. If not specified the default logging level is `'Extended'`. | `Normal`, `Extended`, `Verbose` |
 | **TcpPort** | Write | UInt16 | The TCP port used for communication. Default value is port `25`. | |
+| **UseDefaultCredentials** | Write | Boolean | Specifies if the DatabaseEngine credentials are used for SMTP server authentication. | |
 
 ## Description
 

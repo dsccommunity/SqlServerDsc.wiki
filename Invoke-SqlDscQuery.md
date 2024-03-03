@@ -9,13 +9,15 @@ Executes a query on the specified database.
 ```
 Invoke-SqlDscQuery [-ServerName <String>] [-InstanceName <String>] [-Credential <PSCredential>]
  [-LoginType <String>] [-Encrypt] -DatabaseName <String> -Query <String> [-PassThru]
- [-StatementTimeout <Int32>] [-RedactText <String[]>] [-Force] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-StatementTimeout <Int32>] [-RedactText <String[]>] [-Force] [-WhatIf]
+ [-Confirm] [<CommonParameters>]
 ```
 
 ### ByServerObject
 ```
 Invoke-SqlDscQuery -ServerObject <Server> -DatabaseName <String> -Query <String> [-PassThru]
- [-StatementTimeout <Int32>] [-RedactText <String[]>] [-Force] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-StatementTimeout <Int32>] [-RedactText <String[]>] [-Force] [-WhatIf]
+ [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -307,5 +309,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
 
 

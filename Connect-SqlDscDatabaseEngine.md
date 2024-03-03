@@ -14,7 +14,8 @@ Connect-SqlDscDatabaseEngine [-ServerName <String>] [-InstanceName <String>] [-S
 ### SqlServerWithCredential
 ```
 Connect-SqlDscDatabaseEngine [-ServerName <String>] [-InstanceName <String>] -Credential <PSCredential>
- [-LoginType <String>] [-StatementTimeout <Int32>] [-Encrypt] [<CommonParameters>]
+ [-LoginType <String>] [-StatementTimeout <Int32>] [-Encrypt] 
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -161,5 +162,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
 
 

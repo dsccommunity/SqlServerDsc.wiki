@@ -7,7 +7,8 @@ Get current startup parameters on a Database Engine instance.
 
 ### ByServerName (Default)
 ```
-Get-SqlDscStartupParameter [-ServerName <String>] [-InstanceName <String>] [<CommonParameters>]
+Get-SqlDscStartupParameter [-ServerName <String>] [-InstanceName <String>] 
+ [<CommonParameters>]
 ```
 
 ### ByServiceObject
@@ -112,5 +113,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
 
 

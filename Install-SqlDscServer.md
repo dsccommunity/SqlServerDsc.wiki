@@ -9,8 +9,8 @@ Executes an setup action using Microsoft SQL Server setup executable.
 ```
 Install-SqlDscServer [-Install] [-AcceptLicensingTerms] -MediaPath <String> -AzureSubscriptionId <String>
  -AzureResourceGroup <String> -AzureRegion <String> -AzureTenantId <String> -AzureServicePrincipal <String>
- -AzureServicePrincipalSecret <SecureString> [-AzureArcProxy <String>] [-Timeout <UInt32>] [-Force] [-WhatIf]
- [-Confirm] [<CommonParameters>]
+ -AzureServicePrincipalSecret <SecureString> [-AzureArcProxy <String>] [-Timeout <UInt32>] [-Force]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### InstallRole
@@ -40,8 +40,8 @@ Install-SqlDscServer [-Install] [-AcceptLicensingTerms] [-SuppressPrivacyStateme
  [-RSSvcStartupType <String>] [-MPYCacheDirectory <String>] [-MRCacheDirectory <String>] [-SqlInstJava]
  [-SqlJavaDir <String>] [-AzureSubscriptionId <String>] [-AzureResourceGroup <String>] [-AzureRegion <String>]
  [-AzureTenantId <String>] [-AzureServicePrincipal <String>] [-AzureServicePrincipalSecret <SecureString>]
- [-AzureArcProxy <String>] [-SkipRules <String[]>] [-ProductCoveredBySA] [-Timeout <UInt32>] [-Force] [-WhatIf]
- [-Confirm] [<CommonParameters>]
+ [-AzureArcProxy <String>] [-SkipRules <String[]>] [-ProductCoveredBySA] [-Timeout <UInt32>] [-Force]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### Install
@@ -70,8 +70,8 @@ Install-SqlDscServer [-Install] [-AcceptLicensingTerms] [-SuppressPrivacyStateme
  [-MRCacheDirectory <String>] [-SqlInstJava] [-SqlJavaDir <String>] [-AzureSubscriptionId <String>]
  [-AzureResourceGroup <String>] [-AzureRegion <String>] [-AzureTenantId <String>]
  [-AzureServicePrincipal <String>] [-AzureServicePrincipalSecret <SecureString>] [-AzureArcProxy <String>]
- [-SkipRules <String[]>] [-ProductCoveredBySA] [-Timeout <UInt32>] [-Force] [-WhatIf] [-Confirm]
- [<CommonParameters>]
+ [-SkipRules <String[]>] [-ProductCoveredBySA] [-Timeout <UInt32>] [-Force]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### PrepareImage
@@ -89,15 +89,15 @@ Install-SqlDscServer [-Upgrade] [-AcceptLicensingTerms] -MediaPath <String> -Ins
  [-UpdateEnabled] [-UpdateSource <String>] [-InstanceDir <String>] [-InstanceId <String>]
  [-ProductKey <String>] [-BrowserSvcStartupType <String>] [-FTUpgradeOption <String>] [-ISSvcAccount <String>]
  [-ISSvcPassword <SecureString>] [-ISSvcStartupType <String>] [-AllowUpgradeForSSRSSharePointMode]
- [-FailoverClusterRollOwnership <UInt16>] [-ProductCoveredBySA] [-Timeout <UInt32>] [-Force] [-WhatIf]
- [-Confirm] [<CommonParameters>]
+ [-FailoverClusterRollOwnership <UInt16>] [-ProductCoveredBySA] [-Timeout <UInt32>] [-Force]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### EditionUpgrade
 ```
 Install-SqlDscServer [-EditionUpgrade] [-AcceptLicensingTerms] -MediaPath <String> -InstanceName <String>
- -ProductKey <String> [-SkipRules <String[]>] [-ProductCoveredBySA] [-Timeout <UInt32>] [-Force] [-WhatIf]
- [-Confirm] [<CommonParameters>]
+ -ProductKey <String> [-SkipRules <String[]>] [-ProductCoveredBySA] [-Timeout <UInt32>] [-Force]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### InstallFailoverCluster
@@ -121,7 +121,8 @@ Install-SqlDscServer [-InstallFailoverCluster] [-AcceptLicensingTerms] [-IAcknow
  [-RsInstallMode <String>] [-RSSvcAccount <String>] [-RSSvcPassword <SecureString>]
  [-RSSvcStartupType <String>] [-FailoverClusterGroup <String>] [-FailoverClusterDisks <String[]>]
  -FailoverClusterNetworkName <String> -FailoverClusterIPAddresses <String[]> [-SkipRules <String[]>]
- [-ProductCoveredBySA] [-Timeout <UInt32>] [-Force] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-ProductCoveredBySA] [-Timeout <UInt32>] [-Force] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ### PrepareFailoverCluster
@@ -143,7 +144,8 @@ Install-SqlDscServer [-PrepareFailoverCluster] [-AcceptLicensingTerms] [-IAcknow
 ```
 Install-SqlDscServer -ConfigurationFile <String> -MediaPath <String> [-AgtSvcPassword <SecureString>]
  [-ASSvcPassword <SecureString>] [-SqlSvcPassword <SecureString>] [-ISSvcPassword <SecureString>]
- [-RSSvcPassword <SecureString>] [-Timeout <UInt32>] [-Force] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-RSSvcPassword <SecureString>] [-Timeout <UInt32>] [-Force] [-WhatIf]
+ [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -2063,6 +2065,7 @@ the SQL Server command line setup documentation which will stay relevant.
 ## RELATED LINKS
 
 [https://docs.microsoft.com/en-us/sql/database-engine/install-windows/install-sql-server-from-the-command-prompt](https://docs.microsoft.com/en-us/sql/database-engine/install-windows/install-sql-server-from-the-command-prompt)
+
 
 
 

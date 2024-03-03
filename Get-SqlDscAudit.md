@@ -6,7 +6,8 @@ Get server audit.
 ## SYNTAX
 
 ```
-Get-SqlDscAudit [-ServerObject] <Server> [[-Name] <String>] [-Refresh] [<CommonParameters>]
+Get-SqlDscAudit [-ServerObject] <Server> [[-Name] <String>] [-Refresh] 
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -86,5 +87,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
 
 

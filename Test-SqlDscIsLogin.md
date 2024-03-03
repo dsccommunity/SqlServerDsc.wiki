@@ -6,7 +6,8 @@ Returns whether the database principal exist.
 ## SYNTAX
 
 ```
-Test-SqlDscIsLogin [-ServerObject] <Server> [-Name] <String> [<CommonParameters>]
+Test-SqlDscIsLogin [-ServerObject] <Server> [-Name] <String> 
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -65,5 +66,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
 
 

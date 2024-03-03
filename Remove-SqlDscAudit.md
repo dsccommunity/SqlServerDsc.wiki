@@ -7,13 +7,14 @@ Removes a server audit.
 
 ### ServerObject
 ```
-Remove-SqlDscAudit -ServerObject <Server> -Name <String> [-Force] [-Refresh] [-WhatIf] [-Confirm]
- [<CommonParameters>]
+Remove-SqlDscAudit -ServerObject <Server> -Name <String> [-Force] [-Refresh]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### AuditObject
 ```
-Remove-SqlDscAudit -AuditObject <Audit> [-Force] [-WhatIf] [-Confirm] [<CommonParameters>]
+Remove-SqlDscAudit -AuditObject <Audit> [-Force] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -162,5 +163,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
 
 

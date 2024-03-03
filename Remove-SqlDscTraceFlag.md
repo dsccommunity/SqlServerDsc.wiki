@@ -7,14 +7,14 @@ Removes trace flags from a Database Engine instance.
 
 ### ByServerName (Default)
 ```
-Remove-SqlDscTraceFlag [-ServerName <String>] [-InstanceName <String>] -TraceFlag <UInt32[]> [-Force] [-WhatIf]
- [-Confirm] [<CommonParameters>]
+Remove-SqlDscTraceFlag [-ServerName <String>] [-InstanceName <String>] -TraceFlag <UInt32[]> [-Force]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### ByServiceObject
 ```
-Remove-SqlDscTraceFlag -ServiceObject <Service> -TraceFlag <UInt32[]> [-Force] [-WhatIf] [-Confirm]
- [<CommonParameters>]
+Remove-SqlDscTraceFlag -ServiceObject <Service> -TraceFlag <UInt32[]> [-Force]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -176,5 +176,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
 
 

@@ -7,7 +7,8 @@ Get current trace flags on a Database Engine instance.
 
 ### ByServerName (Default)
 ```
-Get-SqlDscTraceFlag [-ServerName <String>] [-InstanceName <String>] [<CommonParameters>]
+Get-SqlDscTraceFlag [-ServerName <String>] [-InstanceName <String>] 
+ [<CommonParameters>]
 ```
 
 ### ByServiceObject
@@ -112,5 +113,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
 
 

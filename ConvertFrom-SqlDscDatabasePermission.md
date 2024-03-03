@@ -7,7 +7,8 @@ Microsoft.SqlServer.Management.Smo.DatabasePermissionSet.
 ## SYNTAX
 
 ```
-ConvertFrom-SqlDscDatabasePermission [-Permission] <DatabasePermission> [<CommonParameters>]
+ConvertFrom-SqlDscDatabasePermission [-Permission] <DatabasePermission> 
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -55,5 +56,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
 
 

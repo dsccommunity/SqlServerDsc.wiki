@@ -14,7 +14,8 @@ Add-SqlDscNode [-AcceptLicensingTerms] [-IAcknowledgeEntCalLimits] [-MediaPath] 
  [[-SqlSvcAccount] <String>] [[-SqlSvcPassword] <SecureString>] [[-ISSvcAccount] <String>]
  [[-ISSvcPassword] <SecureString>] [[-RsInstallMode] <String>] [[-RSSvcAccount] <String>]
  [[-RSSvcPassword] <SecureString>] [-FailoverClusterIPAddresses] <String[]> [-ConfirmIPDependencyChange]
- [-ProductCoveredBySA] [[-Timeout] <UInt32>] [-Force] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-ProductCoveredBySA] [[-Timeout] <UInt32>] [-Force] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -545,6 +546,7 @@ the SQL Server command line setup documentation which will stay relevant.
 ## RELATED LINKS
 
 [https://docs.microsoft.com/en-us/sql/database-engine/install-windows/install-sql-server-from-the-command-prompt](https://docs.microsoft.com/en-us/sql/database-engine/install-windows/install-sql-server-from-the-command-prompt)
+
 
 
 

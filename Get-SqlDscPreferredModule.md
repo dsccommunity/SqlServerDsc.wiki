@@ -6,7 +6,8 @@ Get the first available (preferred) module that is installed.
 ## SYNTAX
 
 ```
-Get-SqlDscPreferredModule [[-Name] <String[]>] [-Refresh] [<CommonParameters>]
+Get-SqlDscPreferredModule [[-Name] <String[]>] [-Refresh] 
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -97,5 +98,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
 
 

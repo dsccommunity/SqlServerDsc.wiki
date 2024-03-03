@@ -7,7 +7,8 @@ Uninstall features from a Microsoft SQL Server instance.
 
 ```
 Uninstall-SqlDscServer [-MediaPath] <String> [-InstanceName] <String> [[-Features] <String[]>]
- [[-Timeout] <UInt32>] [-Force] [-SuppressPrivacyStatementNotice] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [[-Timeout] <UInt32>] [-Force] [-SuppressPrivacyStatementNotice] 
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -175,6 +176,7 @@ the SQL Server command line setup documentation which will stay relevant.
 ## RELATED LINKS
 
 [https://docs.microsoft.com/en-us/sql/database-engine/install-windows/install-sql-server-from-the-command-prompt](https://docs.microsoft.com/en-us/sql/database-engine/install-windows/install-sql-server-from-the-command-prompt)
+
 
 
 

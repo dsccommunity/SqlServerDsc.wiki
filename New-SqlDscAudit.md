@@ -9,16 +9,16 @@ Creates a server audit.
 ```
 New-SqlDscAudit -ServerObject <Server> -Name <String> [-AuditFilter <String>] [-OnFailure <String>]
  [-QueueDelay <UInt32>] [-AuditGuid <String>] [-Force] [-Refresh] [-PassThru] -Path <String>
- -MaximumFileSize <UInt32> -MaximumFileSizeUnit <String> -MaximumRolloverFiles <UInt32> [-WhatIf] [-Confirm]
- [<CommonParameters>]
+ -MaximumFileSize <UInt32> -MaximumFileSizeUnit <String> -MaximumRolloverFiles <UInt32>
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### FileWithSizeAndMaxFiles
 ```
 New-SqlDscAudit -ServerObject <Server> -Name <String> [-AuditFilter <String>] [-OnFailure <String>]
  [-QueueDelay <UInt32>] [-AuditGuid <String>] [-Force] [-Refresh] [-PassThru] -Path <String>
- -MaximumFileSize <UInt32> -MaximumFileSizeUnit <String> -MaximumFiles <UInt32> [-ReserveDiskSpace] [-WhatIf]
- [-Confirm] [<CommonParameters>]
+ -MaximumFileSize <UInt32> -MaximumFileSizeUnit <String> -MaximumFiles <UInt32> [-ReserveDiskSpace]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### FileWithMaxRolloverFiles
@@ -32,28 +32,30 @@ New-SqlDscAudit -ServerObject <Server> -Name <String> [-AuditFilter <String>] [-
 ```
 New-SqlDscAudit -ServerObject <Server> -Name <String> [-AuditFilter <String>] [-OnFailure <String>]
  [-QueueDelay <UInt32>] [-AuditGuid <String>] [-Force] [-Refresh] [-PassThru] -Path <String>
- -MaximumFiles <UInt32> [-ReserveDiskSpace] [-WhatIf] [-Confirm] [<CommonParameters>]
+ -MaximumFiles <UInt32> [-ReserveDiskSpace] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ### FileWithSize
 ```
 New-SqlDscAudit -ServerObject <Server> -Name <String> [-AuditFilter <String>] [-OnFailure <String>]
  [-QueueDelay <UInt32>] [-AuditGuid <String>] [-Force] [-Refresh] [-PassThru] -Path <String>
- -MaximumFileSize <UInt32> -MaximumFileSizeUnit <String> [-WhatIf] [-Confirm] [<CommonParameters>]
+ -MaximumFileSize <UInt32> -MaximumFileSizeUnit <String> [-WhatIf]
+ [-Confirm] [<CommonParameters>]
 ```
 
 ### File
 ```
 New-SqlDscAudit -ServerObject <Server> -Name <String> [-AuditFilter <String>] [-OnFailure <String>]
- [-QueueDelay <UInt32>] [-AuditGuid <String>] [-Force] [-Refresh] [-PassThru] -Path <String> [-WhatIf]
- [-Confirm] [<CommonParameters>]
+ [-QueueDelay <UInt32>] [-AuditGuid <String>] [-Force] [-Refresh] [-PassThru] -Path <String>
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### Log
 ```
 New-SqlDscAudit -ServerObject <Server> -Name <String> [-AuditFilter <String>] [-OnFailure <String>]
- [-QueueDelay <UInt32>] [-AuditGuid <String>] [-Force] [-Refresh] [-PassThru] -LogType <String> [-WhatIf]
- [-Confirm] [<CommonParameters>]
+ [-QueueDelay <UInt32>] [-AuditGuid <String>] [-Force] [-Refresh] [-PassThru] -LogType <String>
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -395,5 +397,6 @@ See the SQL Server documentation for more information for the possible
 parameter values to pass to this command: https://docs.microsoft.com/en-us/sql/t-sql/statements/create-server-audit-transact-sql
 
 ## RELATED LINKS
+
 
 

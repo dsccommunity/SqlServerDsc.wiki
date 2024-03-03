@@ -6,7 +6,8 @@ Imports a (preferred) module in a standardized way.
 ## SYNTAX
 
 ```
-Import-SqlDscPreferredModule [[-Name] <String>] [-Force] [<CommonParameters>]
+Import-SqlDscPreferredModule [[-Name] <String>] [-Force] 
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -94,5 +95,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
 
 

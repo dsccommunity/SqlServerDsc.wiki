@@ -19,8 +19,8 @@ Complete-SqlDscImage [-AcceptLicensingTerms] [-MediaPath] <String> [[-InstanceNa
  [[-SqlTempDbLogFileGrowth] <UInt16>] [[-SqlUserDbDir] <String>] [[-SqlUserDbLogDir] <String>]
  [[-FileStreamLevel] <UInt16>] [[-FileStreamShareName] <String>] [-NpEnabled] [-TcpEnabled]
  [[-RsInstallMode] <String>] [[-RSSvcAccount] <String>] [[-RSSvcPassword] <SecureString>]
- [[-RSSvcStartupType] <String>] [-ProductCoveredBySA] [[-Timeout] <UInt32>] [-Force] [-WhatIf] [-Confirm]
- [<CommonParameters>]
+ [[-RSSvcStartupType] <String>] [-ProductCoveredBySA] [[-Timeout] <UInt32>] [-Force]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -793,6 +793,7 @@ the SQL Server command line setup documentation which will stay relevant.
 ## RELATED LINKS
 
 [https://docs.microsoft.com/en-us/sql/database-engine/install-windows/install-sql-server-from-the-command-prompt](https://docs.microsoft.com/en-us/sql/database-engine/install-windows/install-sql-server-from-the-command-prompt)
+
 
 
 

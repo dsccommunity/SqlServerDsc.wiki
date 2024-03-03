@@ -7,14 +7,14 @@ Add trace flags to a Database Engine instance.
 
 ### ByServerName (Default)
 ```
-Add-SqlDscTraceFlag [-ServerName <String>] [-InstanceName <String>] -TraceFlag <UInt32[]> [-Force] [-WhatIf]
- [-Confirm] [<CommonParameters>]
+Add-SqlDscTraceFlag [-ServerName <String>] [-InstanceName <String>] -TraceFlag <UInt32[]> [-Force]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### ByServiceObject
 ```
-Add-SqlDscTraceFlag -ServiceObject <Service> -TraceFlag <UInt32[]> [-Force] [-WhatIf] [-Confirm]
- [<CommonParameters>]
+Add-SqlDscTraceFlag -ServiceObject <Service> -TraceFlag <UInt32[]> [-Force]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -176,5 +176,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
 
 

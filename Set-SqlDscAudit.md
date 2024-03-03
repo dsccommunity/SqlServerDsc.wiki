@@ -9,16 +9,16 @@ Updates a server audit.
 ```
 Set-SqlDscAudit -ServerObject <Server> -Name <String> [-AuditFilter <String>] [-OnFailure <String>]
  [-QueueDelay <UInt32>] [-AuditGuid <String>] [-Force] [-Refresh] [-PassThru] [-Path <String>]
- -MaximumFileSize <UInt32> -MaximumFileSizeUnit <String> -MaximumRolloverFiles <UInt32> [-WhatIf] [-Confirm]
- [<CommonParameters>]
+ -MaximumFileSize <UInt32> -MaximumFileSizeUnit <String> -MaximumRolloverFiles <UInt32>
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### ServerObjectWithSizeAndMaxFiles
 ```
 Set-SqlDscAudit -ServerObject <Server> -Name <String> [-AuditFilter <String>] [-OnFailure <String>]
  [-QueueDelay <UInt32>] [-AuditGuid <String>] [-Force] [-Refresh] [-PassThru] [-Path <String>]
- -MaximumFileSize <UInt32> -MaximumFileSizeUnit <String> -MaximumFiles <UInt32> [-ReserveDiskSpace] [-WhatIf]
- [-Confirm] [<CommonParameters>]
+ -MaximumFileSize <UInt32> -MaximumFileSizeUnit <String> -MaximumFiles <UInt32> [-ReserveDiskSpace]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### ServerObjectWithMaxRolloverFiles
@@ -32,36 +32,39 @@ Set-SqlDscAudit -ServerObject <Server> -Name <String> [-AuditFilter <String>] [-
 ```
 Set-SqlDscAudit -ServerObject <Server> -Name <String> [-AuditFilter <String>] [-OnFailure <String>]
  [-QueueDelay <UInt32>] [-AuditGuid <String>] [-Force] [-Refresh] [-PassThru] [-Path <String>]
- -MaximumFiles <UInt32> [-ReserveDiskSpace] [-WhatIf] [-Confirm] [<CommonParameters>]
+ -MaximumFiles <UInt32> [-ReserveDiskSpace] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ### ServerObjectWithSize
 ```
 Set-SqlDscAudit -ServerObject <Server> -Name <String> [-AuditFilter <String>] [-OnFailure <String>]
  [-QueueDelay <UInt32>] [-AuditGuid <String>] [-Force] [-Refresh] [-PassThru] [-Path <String>]
- -MaximumFileSize <UInt32> -MaximumFileSizeUnit <String> [-WhatIf] [-Confirm] [<CommonParameters>]
+ -MaximumFileSize <UInt32> -MaximumFileSizeUnit <String> [-WhatIf]
+ [-Confirm] [<CommonParameters>]
 ```
 
 ### ServerObject
 ```
 Set-SqlDscAudit -ServerObject <Server> -Name <String> [-AuditFilter <String>] [-OnFailure <String>]
- [-QueueDelay <UInt32>] [-AuditGuid <String>] [-Force] [-Refresh] [-PassThru] [-Path <String>] [-WhatIf]
- [-Confirm] [<CommonParameters>]
+ [-QueueDelay <UInt32>] [-AuditGuid <String>] [-Force] [-Refresh] [-PassThru] [-Path <String>]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### AuditObjectWithSizeAndMaxRolloverFiles
 ```
 Set-SqlDscAudit -AuditObject <Audit> [-AuditFilter <String>] [-OnFailure <String>] [-QueueDelay <UInt32>]
  [-AuditGuid <String>] [-Force] [-Refresh] [-PassThru] [-Path <String>] -MaximumFileSize <UInt32>
- -MaximumFileSizeUnit <String> -MaximumRolloverFiles <UInt32> [-WhatIf] [-Confirm] [<CommonParameters>]
+ -MaximumFileSizeUnit <String> -MaximumRolloverFiles <UInt32> [-WhatIf]
+ [-Confirm] [<CommonParameters>]
 ```
 
 ### AuditObjectWithSizeAndMaxFiles
 ```
 Set-SqlDscAudit -AuditObject <Audit> [-AuditFilter <String>] [-OnFailure <String>] [-QueueDelay <UInt32>]
  [-AuditGuid <String>] [-Force] [-Refresh] [-PassThru] [-Path <String>] -MaximumFileSize <UInt32>
- -MaximumFileSizeUnit <String> -MaximumFiles <UInt32> [-ReserveDiskSpace] [-WhatIf] [-Confirm]
- [<CommonParameters>]
+ -MaximumFileSizeUnit <String> -MaximumFiles <UInt32> [-ReserveDiskSpace] 
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### AuditObjectWithMaxRolloverFiles
@@ -88,8 +91,8 @@ Set-SqlDscAudit -AuditObject <Audit> [-AuditFilter <String>] [-OnFailure <String
 ### AuditObject
 ```
 Set-SqlDscAudit -AuditObject <Audit> [-AuditFilter <String>] [-OnFailure <String>] [-QueueDelay <UInt32>]
- [-AuditGuid <String>] [-Force] [-Refresh] [-PassThru] [-Path <String>] [-WhatIf] [-Confirm]
- [<CommonParameters>]
+ [-AuditGuid <String>] [-Force] [-Refresh] [-PassThru] [-Path <String>] 
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -435,5 +438,6 @@ See the SQL Server documentation for more information for the possible
 parameter values to pass to this command: https://docs.microsoft.com/en-us/sql/t-sql/statements/create-server-audit-transact-sql
 
 ## RELATED LINKS
+
 
 

@@ -6,7 +6,8 @@ Returns the current permissions for the principal.
 ## SYNTAX
 
 ```
-Get-SqlDscServerPermission [-ServerObject] <Server> [-Name] <String> [<CommonParameters>]
+Get-SqlDscServerPermission [-ServerObject] <Server> [-Name] <String> 
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -72,5 +73,6 @@ If specifying `-ErrorAction 'Stop'` the command
 will throw an error if the principal is missing.
 
 ## RELATED LINKS
+
 
 

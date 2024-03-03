@@ -7,13 +7,14 @@ Disables a server audit.
 
 ### ServerObject
 ```
-Disable-SqlDscAudit -ServerObject <Server> -Name <String> [-Force] [-Refresh] [-WhatIf] [-Confirm]
- [<CommonParameters>]
+Disable-SqlDscAudit -ServerObject <Server> -Name <String> [-Force] [-Refresh]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### AuditObject
 ```
-Disable-SqlDscAudit -AuditObject <Audit> [-Force] [-WhatIf] [-Confirm] [<CommonParameters>]
+Disable-SqlDscAudit -AuditObject <Audit> [-Force] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -162,5 +163,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
 
 
