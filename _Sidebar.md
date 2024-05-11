@@ -36,6 +36,7 @@
 - [Remove-SqlDscNode](Remove-SqlDscNode)
 - [Remove-SqlDscTraceFlag](Remove-SqlDscTraceFlag)
 - [Repair-SqlDscServer](Repair-SqlDscServer)
+- [Save-SqlDscSqlServerMediaFile](Save-SqlDscSqlServerMediaFile)
 - [Set-SqlDscAudit](Set-SqlDscAudit)
 - [Set-SqlDscDatabasePermission](Set-SqlDscDatabasePermission)
 - [Set-SqlDscServerPermission](Set-SqlDscServerPermission)
