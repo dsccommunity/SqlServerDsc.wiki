@@ -45,6 +45,20 @@ Connect-SqlDscDatabaseEngine -ServerName 'sql.company.local' -InstanceName 'MyIn
 
 Connects to the instance 'MyInstance' on the server 'sql.company.local'.
 
+### EXAMPLE 4
+```
+Connect-SqlDscDatabaseEngine -Credential ([System.Management.Automation.PSCredential]::new('DOMAIN\SqlUser', (ConvertTo-SecureString -String 'MyP@ssw0rd1' -AsPlainText -Force)))
+```
+
+Connects to the default instance on the local server impersonating the Windows user 'DOMAIN\SqlUser'.
+
+### EXAMPLE 5
+```
+Connect-SqlDscDatabaseEngine -LoginType 'SqlLogin' -Credential ([System.Management.Automation.PSCredential]::new('sa', (ConvertTo-SecureString -String 'MyP@ssw0rd1' -AsPlainText -Force)))
+```
+
+Connects to the default instance on the local server using the SQL login 'sa'.
+
 ## PARAMETERS
 
 ### -Credential
@@ -104,7 +118,7 @@ are 'WindowsUser' or 'SqlLogin'.
 Default value is 'WindowsUser'
 If set to 'WindowsUser' then the it will impersonate using the Windows
 login specified in the parameter Credential.
-If set to 'WindowsUser' then the it will impersonate using the native SQL
+If set to 'SqlLogin' then it will impersonate using the native SQL
 login specified in the parameter Credential.
 
 ```yaml
