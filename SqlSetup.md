@@ -26,7 +26,7 @@
 | **AgtSvcAccountUsername** | Read | String | Returns the username for the _SQL Agent_'s _Windows_ service. | |
 | **SQLCollation** | Write | String | Collation for _SQL Server Database Engine_. | |
 | **SQLSysAdminAccounts** | Write | StringArray[] | An array of accounts to be made _SQL Server_ administrators. | |
-| **SecurityMode** | Write | String | Security mode to apply to the _SQL Server_ instance. The value `'SQL'` indicates mixed-mode authentication while the value `'Windows'` indicates _Windows Authentication_. Default value is `'Windows'`. | `SQL`, `Windows` |
+| **SecurityMode** | Write | String | Security mode to apply to the _SQL Server_ instance. The value `'SQL'` indicates mixed-mode authentication. | `SQL` |
 | **SAPwd** | Write | PSCredential | Specifies the SA account's password. Only applicable if parameter **SecurityMode** is set to `'SQL'`. | |
 | **InstallSQLDataDir** | Write | String | Root path for _SQL Server_ database files. | |
 | **SQLUserDBDir** | Write | String | Path for _SQL Server_ database files. | |
