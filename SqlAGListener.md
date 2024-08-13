@@ -270,4 +270,3 @@ Configuration Example
 }
 ```
 
-

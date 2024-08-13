@@ -4,6 +4,7 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
+| **Id** | Key | String | Unique identifier for this resource. Set this to a unique value - allowing multiple resources with only the Variable parameter changing. The information entered is never used during the actual process of running the scripts. | |
 | **InstanceName** | Key | String | Specifies the name of the _SQL Server Database Engine_ instance. For the default instance specify the value `'MSSQLSERVER'`. | |
 | **SetFilePath** | Key | String | Path to the T-SQL file that will perform _Set_ action. | |
 | **GetFilePath** | Key | String | Path to the T-SQL file that will perform _Get_ action. Any values returned by the T-SQL queries will also be returned when calling _Get_ (for example by using the cmdlet `Get-DscConfiguration`) through the `'GetResult'` property. | |
@@ -28,6 +29,10 @@ Get T-SQL script, Set T-SQL script and the Test T-SQL script.
 * Target machine must be running SQL Server 2012 or later.
 * Target machine must have access to the SQLPS PowerShell module or the SqlServer
   PowerShell module.
+* Parameter `Id` is a unique identifier for this resource, allowing multiple
+  resources to be created, with only the Variable parameter changing.
+  Set this to any unique value - the information entered is never used during
+  the actual process of running the scripts.
 * Parameter `Encrypt` controls whether the connection used by `Invoke-SqlCmd`
   should enforce encryption. This parameter can only be used together with the
   module _SqlServer_ v22.x (minimum v22.0.49-preview). The parameter will be
@@ -89,6 +94,7 @@ Configuration Example
     {
         SqlScript 'RunAsSqlCredential'
         {
+            Id           = 'RunAsSqlCredential'
             ServerName   = 'localhost'
             InstanceName = 'SQL2016'
             Credential   = $SqlCredential
@@ -124,6 +130,7 @@ Configuration Example
     {
         SqlScript 'RunAsSYSTEM'
         {
+            Id           = 'RunAsSYSTEM'
             ServerName   = 'localhost'
             InstanceName = 'SQL2016'
 
@@ -135,6 +142,7 @@ Configuration Example
 
         SqlScript 'RunAsUser'
         {
+            Id                   = 'RunAsUser'
             ServerName           = 'localhost'
             InstanceName         = 'SQL2016'
 
@@ -148,6 +156,7 @@ Configuration Example
 
         SqlScript 'RunAsUser-With30SecondTimeout'
         {
+            Id                   = 'RunAsUser-With30SecondTimeout'
             ServerName           = 'localhost'
             InstanceName         = 'SQL2016'
 
@@ -310,6 +319,7 @@ Configuration Example
 
         SqlScript 'Integration_Test'
         {
+            Id                   = 'Integration_Test'
             ServerName           = $Node.ServerName
             InstanceName         = $Node.InstanceName
 
@@ -347,6 +357,7 @@ Configuration Example
     {
         SqlScript 'RunWithDisabledVariables'
         {
+            Id               = 'RunWithDisabledVariables'
             ServerName       = 'localhost'
             InstanceName     = 'SQL2016'
             Credential       = $SqlCredential
@@ -359,5 +370,4 @@ Configuration Example
     }
 }
 ```
-
 

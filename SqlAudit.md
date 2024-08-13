@@ -237,4 +237,3 @@ Configuration Example
     }
 }
 ```
-
