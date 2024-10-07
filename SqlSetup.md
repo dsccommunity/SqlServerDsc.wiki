@@ -235,8 +235,6 @@ AnalysisServicesConnection | A new method of loading the assembly *Microsoft.Ana
 
 All issues are not listed here, see [here for all open issues](https://github.com/dsccommunity/SqlServerDsc/issues?q=is%3Aissue+is%3Aopen+in%3Atitle+SqlSetup).
 
-> [!IMPORTANT] The setup action AddNode is not currently functional.
-
 ## Examples
 
 ### Example 1
