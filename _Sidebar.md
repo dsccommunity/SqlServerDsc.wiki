@@ -87,3 +87,5 @@
 ### Usage
 
 - [Credential overview](Credential-overview)
+- [Setting up a SQL Server AlwaysOn Availability Groups](Setting-up-a-SQL-Server-AlwaysOn-Availability-Groups)
+- [Setting up a SQL Server Failover Cluster](Setting-up-a-SQL-Server-Failover-Cluster)
