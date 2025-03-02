@@ -3,14 +3,14 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **InstanceName** | Key | String | The name of the _SQL Server_ instance to be configured. | |
-| **ServerName** | Write | String | The host name of the _SQL Server_ to be configured. Default value is the current computer name. | |
-| **Ensure** | Write | String | When set to `'Present'` then min and max memory will be set to either the value in parameter **MinMemory** and **MaxMemory**, or dynamically configured when parameter **DynamicAlloc** is set to `$true`. When set to `'Absent'` min and max memory will be set to its default values. Default value is `'Present'`. | `Present`, `Absent` |
 | **DynamicAlloc** | Write | Boolean | If set to `$true` then max memory will be dynamically configured. When this parameter is set to `$true`, the parameter **MaxMemory** must be set to `$null` or not be configured. Default value is `$false`. | |
-| **MinMemory** | Write | SInt32 | Minimum amount of memory, in MB, in the buffer pool used by the instance of _SQL Server_. | |
+| **Ensure** | Write | String | When set to `'Present'` then min and max memory will be set to either the value in parameter **MinMemory** and **MaxMemory**, or dynamically configured when parameter **DynamicAlloc** is set to `$true`. When set to `'Absent'` min and max memory will be set to its default values. Default value is `'Present'`. | `Present`, `Absent` |
 | **MaxMemory** | Write | SInt32 | Maximum amount of memory, in MB, in the buffer pool used by the instance of _SQL Server_. | |
-| **MinMemoryPercent** | Write | SInt32 | Minimum amount of memory, as a percentage of total server memory, in the buffer pool used by the instance of _SQL Server_. | |
 | **MaxMemoryPercent** | Write | SInt32 | Maximum amount of memory, as a percentage of total server memory, in the buffer pool used by the instance of _SQL Server_. | |
+| **MinMemory** | Write | SInt32 | Minimum amount of memory, in MB, in the buffer pool used by the instance of _SQL Server_. | |
+| **MinMemoryPercent** | Write | SInt32 | Minimum amount of memory, as a percentage of total server memory, in the buffer pool used by the instance of _SQL Server_. | |
 | **ProcessOnlyOnActiveNode** | Write | Boolean | Specifies that the resource will only determine if a change is needed if the target node is the active host of the _SQL Server_ instance. | |
+| **ServerName** | Write | String | The host name of the _SQL Server_ to be configured. Default value is the current computer name. | |
 | **IsActiveNode** | Read | Boolean | Returns if the current node is actively hosting the _SQL Server_ instance. | |
 
 ## Description

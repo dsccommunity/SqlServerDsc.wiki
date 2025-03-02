@@ -4,13 +4,13 @@
 | --- | --- | --- | --- | --- |
 | **InstanceName** | Key | String | Specifies the name of the _SQL Server_ instance to enable the protocol for. | |
 | **ProtocolName** | Key | String | Specifies the name of network protocol to be configured. | `SharedMemory`, `NamedPipes`, `TcpIp` |
-| **ServerName** | Write | String | Specifies the host name of the _SQL Server_ to be configured. If the SQL Server belongs to a cluster or availability group specify the host name for the listener or cluster group. Default value is the current computer name. | |
 | **Enabled** | Write | Boolean | Specifies if the protocol should be enabled or disabled. | |
-| **ListenOnAllIpAddresses** | Write | Boolean | Specifies to listen on all IP addresses. Only used for the _TCP/IP_ protocol, ignored for all other protocols. | |
 | **KeepAlive** | Write | SInt32 | Specifies the keep alive duration in milliseconds. Only used for the _TCP/IP_ protocol, ignored for all other protocols. | |
+| **ListenOnAllIpAddresses** | Write | Boolean | Specifies to listen on all IP addresses. Only used for the _TCP/IP_ protocol, ignored for all other protocols. | |
 | **PipeName** | Write | String | Specifies the name of the named pipe. Only used for the _Named Pipes_ protocol, ignored for all other protocols. | |
-| **SuppressRestart** | Write | Boolean | If set to `$true` then the any attempt by the resource to restart the service is suppressed. The default value is `$false`. | |
 | **RestartTimeout** | Write | UInt16 | Timeout value for restarting the _SQL Server_ services. The default value is `120` seconds. | |
+| **ServerName** | Write | String | Specifies the host name of the _SQL Server_ to be configured. If the SQL Server belongs to a cluster or availability group specify the host name for the listener or cluster group. Default value is the current computer name. | |
+| **SuppressRestart** | Write | Boolean | If set to `$true` then the any attempt by the resource to restart the service is suppressed. The default value is `$false`. | |
 | **HasMultiIPAddresses** | Read | Boolean | Returns `$true` or `$false` whether the instance has multiple IP addresses or not. | |
 
 ## Description

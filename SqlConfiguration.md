@@ -5,9 +5,9 @@
 | **InstanceName** | Key | String | Name of the _SQL Server_ instance to be configured. | |
 | **OptionName** | Key | String | The name of the _SQL Server Database Engine_ instance configuration option. For all possible values reference the article [Server Configuration Options (SQL Server)](https://docs.microsoft.com/en-us/sql/database-engine/configure-windows/server-configuration-options-sql-server) or run `sp_configure`. | |
 | **OptionValue** | Required | SInt32 | The desired value of the configuration option. | |
-| **ServerName** | Write | String | The hostname of the _SQL Server_ to be configured. Default value is the current computer name. | |
 | **RestartService** | Write | Boolean | Determines whether the instance should be restarted after updating the configuration option. | |
 | **RestartTimeout** | Write | UInt32 | The length of time, in seconds, to wait for the service to restart. Default is `120` seconds. | |
+| **ServerName** | Write | String | The hostname of the _SQL Server_ to be configured. Default value is the current computer name. | |
 
 ## Description
 

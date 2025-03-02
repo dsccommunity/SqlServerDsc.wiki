@@ -3,24 +3,24 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **InstanceName** | Key | System.String | The name of the _SQL Server_ instance to be configured. Default value is `'MSSQLSERVER'`. | |
-| **ServerName** | Write | System.String | The host name of the _SQL Server_ to be configured. Default value is the current computer name. | |
-| **Credential** | Write | PSCredential | Specifies the credential to use to connect to the _SQL Server_ instance. If parameter **Credential'* is not provided then the resource instance is run using the credential that runs the configuration. | |
-| **Reasons** | Read | SqlReason[] | Returns the reason a property is not in desired state. | |
 | **Name** | Key | System.String | The name of the audit. | |
-| **LogType** | Write | System.String | Specifies the to which log an audit logs to. Mutually exclusive to parameter **Path**. | `SecurityLog`, `ApplicationLog` |
-| **Path** | Write | System.String | Specifies the destination path for a file audit. Mutually exclusive to parameter **LogType**. | |
 | **AuditFilter** | Write | System.String | | |
-| **MaximumFiles** | Write | Nullable[System.UInt32] | Specifies the number of files on disk. Mutually exclusive to parameter **MaximumRolloverFiles**. Mutually exclusive to parameter **LogType**. | |
-| **MaximumFileSize** | Write | Nullable[System.UInt32] | Specifies the maximum file size in units by parameter **MaximumFileSizeUnit**. If this is specified the parameter **MaximumFileSizeUnit** must also be specified. Mutually exclusive to parameter **LogType**. Minimum allowed value is 2 (MB). It also allowed to set the value to 0 which mean unlimited file size. | |
-| **MaximumFileSizeUnit** | Write | System.String | Specifies the unit that is used for the file size. If this is specified the parameter **MaximumFileSize** must also be specified. Mutually exclusive to parameter **LogType**. | `Megabyte`, `Gigabyte`, `Terabyte` |
-| **MaximumRolloverFiles** | Write | Nullable[System.UInt32] | Specifies the amount of files on disk before SQL Server starts reusing the files. Mutually exclusive to parameter **MaximumFiles** and **LogType**. | |
-| **OnFailure** | Write | System.String | Specifies what should happen when writing events to the store fails. This can be `Continue`, `FailOperation`, or `Shutdown`. | `Continue`, `FailOperation`, `Shutdown` |
-| **QueueDelay** | Write | Nullable[System.UInt32] | Specifies the maximum delay before a event is written to the store. When set to low this could impact server performance. When set to high events could be missing when a server crashes. | |
 | **AuditGuid** | Write | System.String | | |
-| **ReserveDiskSpace** | Write | Nullable[System.Boolean] | Specifies if the needed file space should be reserved. only needed when writing to a file log. Mutually exclusive to parameter **LogType**. | |
-| **Enabled** | Write | Nullable[System.Boolean] | Specifies if the audit should be enabled. Defaults to `$false`. | |
-| **Ensure** | Write | Ensure | Specifies if the server audit should be present or absent. If set to `Present` the audit will be added if it does not exist, or updated if the audit exist. If `Absent` then the audit will be removed from the server. Defaults to `Present`. | |
-| **Force** | Write | Nullable[System.Boolean] | Specifies if it is allowed to re-create the server audit if a current audit exist with the same name but of a different audit type. Defaults to `$false` not allowing server audits to be re-created. | |
+| **Credential** | Write | System.Management.Automation.PSCredential | Specifies the credential to use to connect to the _SQL Server_ instance. If parameter **Credential'* is not provided then the resource instance is run using the credential that runs the configuration. | |
+| **Enabled** | Write | System.Boolean | Specifies if the audit should be enabled. Defaults to `$false`. | |
+| **Ensure** | Write | Ensure | Specifies if the server audit should be present or absent. If set to `Present` the audit will be added if it does not exist, or updated if the audit exist. If `Absent` then the audit will be removed from the server. Defaults to `Present`. | `Present`, `Absent` |
+| **Force** | Write | System.Boolean | Specifies if it is allowed to re-create the server audit if a current audit exist with the same name but of a different audit type. Defaults to `$false` not allowing server audits to be re-created. | |
+| **LogType** | Write | System.String | Specifies the to which log an audit logs to. Mutually exclusive to parameter **Path**. | `SecurityLog`, `ApplicationLog` |
+| **MaximumFiles** | Write | System.UInt32 | Specifies the number of files on disk. Mutually exclusive to parameter **MaximumRolloverFiles**. Mutually exclusive to parameter **LogType**. | |
+| **MaximumFileSize** | Write | System.UInt32 | Specifies the maximum file size in units by parameter **MaximumFileSizeUnit**. If this is specified the parameter **MaximumFileSizeUnit** must also be specified. Mutually exclusive to parameter **LogType**. Minimum allowed value is 2 (MB). It also allowed to set the value to 0 which mean unlimited file size. | |
+| **MaximumFileSizeUnit** | Write | System.String | Specifies the unit that is used for the file size. If this is specified the parameter **MaximumFileSize** must also be specified. Mutually exclusive to parameter **LogType**. | `Megabyte`, `Gigabyte`, `Terabyte` |
+| **MaximumRolloverFiles** | Write | System.UInt32 | Specifies the amount of files on disk before SQL Server starts reusing the files. Mutually exclusive to parameter **MaximumFiles** and **LogType**. | |
+| **OnFailure** | Write | System.String | Specifies what should happen when writing events to the store fails. This can be `Continue`, `FailOperation`, or `Shutdown`. | `Continue`, `FailOperation`, `Shutdown` |
+| **Path** | Write | System.String | Specifies the destination path for a file audit. Mutually exclusive to parameter **LogType**. | |
+| **QueueDelay** | Write | System.UInt32 | Specifies the maximum delay before a event is written to the store. When set to low this could impact server performance. When set to high events could be missing when a server crashes. | |
+| **ReserveDiskSpace** | Write | System.Boolean | Specifies if the needed file space should be reserved. only needed when writing to a file log. Mutually exclusive to parameter **LogType**. | |
+| **ServerName** | Write | System.String | The host name of the _SQL Server_ to be configured. Default value is the current computer name. | |
+| **Reasons** | Read | SqlReason[] | Returns the reason a property is not in desired state. | |
 
 ## Description
 

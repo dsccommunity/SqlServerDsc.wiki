@@ -2,14 +2,14 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | String | The name of the _SQL Server_ database. | |
 | **InstanceName** | Key | String | The name of the _SQL Server_ instance to be configured. | |
-| **Ensure** | Write | String | When set to `'Present'`, the database will be created. When set to `'Absent'`, the database will be dropped. Default value is `'Present'`. | `Present`, `Absent` |
-| **ServerName** | Write | String | The host name of the _SQL Server_ to be configured. Default value is the current computer name. | |
+| **Name** | Key | String | The name of the _SQL Server_ database. | |
 | **Collation** | Write | String | The name of the collation to use for the new database. Default value is the collation used by the server. | |
 | **CompatibilityLevel** | Write | String | Specifies the version of the _SQL Database Compatibility Level_ to use for the specified database. | `Version80`, `Version90`, `Version100`, `Version110`, `Version120`, `Version130`, `Version140`, `Version150`, `Version160` |
-| **RecoveryModel** | Write | String | The recovery model for the specified database. | `Simple`, `Full`, `BulkLogged` |
+| **Ensure** | Write | String | When set to `'Present'`, the database will be created. When set to `'Absent'`, the database will be dropped. Default value is `'Present'`. | `Present`, `Absent` |
 | **OwnerName** | Write | String | Specifies the name of the login that should be the owner of the database. | |
+| **RecoveryModel** | Write | String | The recovery model for the specified database. | `Simple`, `Full`, `BulkLogged` |
+| **ServerName** | Write | String | The host name of the _SQL Server_ to be configured. Default value is the current computer name. | |
 
 ## Description
 

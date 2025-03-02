@@ -7,12 +7,12 @@
 | **EmailAddress** | Required | String | The e-mail address from which mail will originate. | |
 | **MailServerName** | Required | String | The fully qualified domain name (FQDN) of the mail server name to which e-mail are sent. | |
 | **ProfileName** | Required | String | The name of the _Database Mail_ profile. | |
-| **Ensure** | Write | String | Specifies the desired state of the _Database Mail_ account. When set to `'Present'` the _Database Mail_ account will be created. When set to `'Absent'` the _Database Mail_ account will be removed. Default value is `'Present'`. | `Present`, `Absent` |
-| **ServerName** | Write | String | The hostname of the _SQL Server_ to be configured. Default value is the current computer name. | |
-| **DisplayName** | Write | String | The display name of the originating email address. Default value is the same value assigned to the parameter **EmailAddress**. | |
-| **ReplyToAddress** | Write | String | The e-mail address to which the receiver of e-mails will reply to. Default value is the same e-mail address assigned to parameter **EmailAddress**. | |
 | **Description** | Write | String | The description for the _Database Mail_ profile and account. | |
+| **DisplayName** | Write | String | The display name of the originating email address. Default value is the same value assigned to the parameter **EmailAddress**. | |
+| **Ensure** | Write | String | Specifies the desired state of the _Database Mail_ account. When set to `'Present'` the _Database Mail_ account will be created. When set to `'Absent'` the _Database Mail_ account will be removed. Default value is `'Present'`. | `Present`, `Absent` |
 | **LoggingLevel** | Write | String | The logging level that the _Database Mail_ will use. If not specified the default logging level is `'Extended'`. | `Normal`, `Extended`, `Verbose` |
+| **ReplyToAddress** | Write | String | The e-mail address to which the receiver of e-mails will reply to. Default value is the same e-mail address assigned to parameter **EmailAddress**. | |
+| **ServerName** | Write | String | The hostname of the _SQL Server_ to be configured. Default value is the current computer name. | |
 | **TcpPort** | Write | UInt16 | The TCP port used for communication. Default value is port `25`. | |
 | **UseDefaultCredentials** | Write | Boolean | Specifies if the DatabaseEngine credentials are used for SMTP server authentication. | |
 

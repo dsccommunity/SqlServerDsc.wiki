@@ -4,15 +4,15 @@
 | --- | --- | --- | --- | --- |
 | **InstanceName** | Key | String | Specifies the name of the _SQL Server_ instance to manage the IP address group for. | |
 | **IpAddressGroup** | Key | String | Specifies the name of the IP address group in the TCP/IP protocol, e.g. `'IP1'`, `'IP2'` etc., or `'IPAll'`. | |
-| **ServerName** | Write | String | Specifies the host name of the _SQL Server_ to be configured. If the _SQL Server_ belongs to a cluster or availability group specify the host name for the listener or cluster group. Default value is the current computer name. | |
 | **Enabled** | Write | Boolean | Specified if the IP address group should be enabled or disabled. Only used if the parameter **IpAddressGroup** is _not_ set to `'IPAll'`. If not specified, the existing value will not be changed. | |
 | **IpAddress** | Write | String | Specifies the IP address for the IP address group. Only used if the parameter **IpAddressGroup** is _not_ set to `'IPAll'`. If not specified, the existing value will not be changed. | |
-| **UseTcpDynamicPort** | Write | Boolean | Specifies whether the _SQL Server_ instance should use a dynamic port. If not specified, the existing value will not be changed. This parameter is not allowed to be used at the same time as the parameter **TcpPort**. | |
-| **TcpPort** | Write | String | Specifies the TCP port(s) that _SQL Server_ instance should be listening on. If the IP address should listen on more than one port, list all ports as a string value with the port numbers separated with a comma, e.g. `'1433,1500,1501'`. This parameter is limited to 2047 characters. If not specified, the existing value will not be changed. This parameter is not allowed to be used at the same time as the parameter **UseTcpDynamicPort**. | |
-| **SuppressRestart** | Write | Boolean | If set to `$true` then the any attempt by the resource to restart the service is suppressed. The default value is `$false`. | |
 | **RestartTimeout** | Write | UInt16 | Timeout value for restarting the _SQL Server_ services. The default value is `120` seconds. | |
-| **IsActive** | Read | Boolean | Returns `$true` or `$false` whether the IP address group is active. Not applicable for IP address group `'IPAll'`. | |
+| **ServerName** | Write | String | Specifies the host name of the _SQL Server_ to be configured. If the _SQL Server_ belongs to a cluster or availability group specify the host name for the listener or cluster group. Default value is the current computer name. | |
+| **SuppressRestart** | Write | Boolean | If set to `$true` then the any attempt by the resource to restart the service is suppressed. The default value is `$false`. | |
+| **TcpPort** | Write | String | Specifies the TCP port(s) that _SQL Server_ instance should be listening on. If the IP address should listen on more than one port, list all ports as a string value with the port numbers separated with a comma, e.g. `'1433,1500,1501'`. This parameter is limited to 2047 characters. If not specified, the existing value will not be changed. This parameter is not allowed to be used at the same time as the parameter **UseTcpDynamicPort**. | |
+| **UseTcpDynamicPort** | Write | Boolean | Specifies whether the _SQL Server_ instance should use a dynamic port. If not specified, the existing value will not be changed. This parameter is not allowed to be used at the same time as the parameter **TcpPort**. | |
 | **AddressFamily** | Read | String | Returns the IP address's adress family. Not applicable for IP address group `'IPAll'`. | |
+| **IsActive** | Read | Boolean | Returns `$true` or `$false` whether the IP address group is active. Not applicable for IP address group `'IPAll'`. | |
 | **TcpDynamicPort** | Read | String | Returns the TCP/IP dynamic port. Only applicable for the IP address group `'IPAll'`. | |
 
 ## Description

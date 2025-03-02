@@ -2,19 +2,19 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | String | Specifies the name of the database user to be added or removed. | |
-| **InstanceName** | Key | String | Specifies the _SQL Server_ instance in which the database exist. | |
 | **DatabaseName** | Key | String | Specifies the name of the database in which to configure the database user. | |
-| **ServerName** | Write | String | Specifies the host name of the _SQL Server_ on which the instance exist. Default value is the current computer name. | |
-| **LoginName** | Write | String | Specifies the name of the login to associate with the database user. This must be specified if parameter **UserType** is set to `'Login'`. | |
+| **InstanceName** | Key | String | Specifies the _SQL Server_ instance in which the database exist. | |
+| **Name** | Key | String | Specifies the name of the database user to be added or removed. | |
 | **AsymmetricKeyName** | Write | String | Specifies the name of the asymmetric key to associate with the database user. This must be specified if parameter **UserType** is set to `'AsymmetricKey'`. | |
 | **CertificateName** | Write | String | Specifies the name of the certificate to associate with the database user. This must be specified if parameter **UserType** is set to `'Certificate'`. | |
-| **UserType** | Write | String | Specifies the type of the database user. Default value is `'NoLogin'`. | `Login`, `NoLogin`, `Certificate`, `AsymmetricKey` |
 | **Ensure** | Write | String | Specifies if the database user should be present or absent. If `'Present'` then the database user will be added to the database and, if needed, the login mapping will be updated. If `'Absent'` then the database user will be removed from the database. Default value is `'Present'`. | `Present`, `Absent` |
 | **Force** | Write | Boolean | Specifies if it is allowed to re-create the database user if either the user type, the asymmetric key, or the certificate changes. Default value is `$false` not allowing database users to be re-created. | |
+| **LoginName** | Write | String | Specifies the name of the login to associate with the database user. This must be specified if parameter **UserType** is set to `'Login'`. | |
+| **ServerName** | Write | String | Specifies the host name of the _SQL Server_ on which the instance exist. Default value is the current computer name. | |
+| **UserType** | Write | String | Specifies the type of the database user. Default value is `'NoLogin'`. | `Login`, `NoLogin`, `Certificate`, `AsymmetricKey` |
 | **AuthenticationType** | Read | String | Returns the authentication type of the login connected to the database user. This will return either `'Windows'`, `'Instance'`, or `'None'`. The value `'Windows'` means the login is using _Windows Authentication_, `'Instance'` means that the login is using _SQL Authentication_, and `'None'` means that the database user have no login connected to it. | |
-| **LoginType** | Read | String | Returns the login type of the login connected to the database user. If no login is connected to the database user this returns `$null`. | |
 | **DatabaseIsUpdateable** | Read | Boolean | Returns if the database is updatable. If the database is updatable, this will return `$true`. Otherwise it will return `$false`. | |
+| **LoginType** | Read | String | Returns the login type of the login connected to the database user. If no login is connected to the database user this returns `$null`. | |
 
 ## Description
 

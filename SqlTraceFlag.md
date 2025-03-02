@@ -2,14 +2,14 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **ServerName** | Write | String | The host name of the _SQL Server_ to be configured. Default value is the current computer name. | |
 | **InstanceName** | Key | String | The name of the _SQL Server_ instance to be configured. | |
-| **TraceFlags** | Write | UInt32Array[] | An array of trace flags that startup options should have. This parameter will replace all the current trace flags with the specified trace flags. | |
-| **TraceFlagsToInclude** | Write | UInt32Array[] | An array of trace flags to be added to the existing trace flags. | |
-| **TraceFlagsToExclude** | Write | UInt32Array[] | An array of trace flags to be removed from the existing trace flags. | |
 | **ClearAllTraceFlags** | Write | Boolean | Specifies that there should be no trace flags set on the instance. | |
 | **RestartService** | Write | Boolean | Forces a restart of the Database Engine service and dependent services after the desired state is set. Default values is $false. | |
 | **RestartTimeout** | Write | UInt32 | The time the resource waits while the sql server services are restarted. Defaults to 120 seconds | |
+| **ServerName** | Write | String | The host name of the _SQL Server_ to be configured. Default value is the current computer name. | |
+| **TraceFlags** | Write | UInt32Array[] | An array of trace flags that startup options should have. This parameter will replace all the current trace flags with the specified trace flags. | |
+| **TraceFlagsToExclude** | Write | UInt32Array[] | An array of trace flags to be removed from the existing trace flags. | |
+| **TraceFlagsToInclude** | Write | UInt32Array[] | An array of trace flags to be added to the existing trace flags. | |
 
 ## Description
 

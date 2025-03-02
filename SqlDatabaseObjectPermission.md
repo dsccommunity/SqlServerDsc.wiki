@@ -2,15 +2,15 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **InstanceName** | Key | String | Specifies the name of the _SQL Server_ instance to be configured. | |
 | **DatabaseName** | Key | String | Specifies the name of the database where the object resides. | |
-| **SchemaName** | Key | String | Specifies the name of the schema for the database object. | |
+| **InstanceName** | Key | String | Specifies the name of the _SQL Server_ instance to be configured. | |
+| **Name** | Key | String | Specifies the name of the database user, user-defined database role, or database application role that will have the permission. | |
 | **ObjectName** | Key | String | Specifies the name of the database object to set permission for. Can be an empty value when setting permission for a schema. | |
 | **ObjectType** | Key | String | Specifies the type of the database object specified in parameter **ObjectName**. | `Schema`, `Table`, `View`, `StoredProcedure` |
-| **Name** | Key | String | Specifies the name of the database user, user-defined database role, or database application role that will have the permission. | |
+| **SchemaName** | Key | String | Specifies the name of the schema for the database object. | |
 | **Permission** | Required | DSC_DatabaseObjectPermission[] | Specifies the permissions for the database object and the principal. The permissions is an array of embedded instances of the `DSC_DatabaseObjectPermission` CIM class. | |
-| **ServerName** | Write | String | Specifies the host name of the _SQL Server_ to be configured. Default value is the current computer name. | |
 | **Force** | Write | Boolean | Specifies that permissions that has parameter **Ensure** set to `'Present'` (the default value for permissions) should always be enforced even if that encompasses cascading revocations. An example if the desired state is `'Grant'` but the current state is `'GrantWithGrant'`. If parameter **Force** is set to `$true` the _With Grant_ permission is revoked, if set to `$false` an exception is thrown since the desired state could not be set. Default is to throw an exception. | |
+| **ServerName** | Write | String | Specifies the host name of the _SQL Server_ to be configured. Default value is the current computer name. | |
 
 ### DSC_DatabaseObjectPermission
 
@@ -18,8 +18,8 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **State** | Key | String | Specifies the state of the permission. | `Grant`, `Deny`, `GrantWithGrant` |
 | **Permission** | Key | String | Specifies a set of permissions. Valid permission names can be found in the article [ObjectPermissionSet Class properties](https://docs.microsoft.com/en-us/dotnet/api/microsoft.sqlserver.management.smo.objectpermissionset#properties). | |
+| **State** | Key | String | Specifies the state of the permission. | `Grant`, `Deny`, `GrantWithGrant` |
 | **Ensure** | Write | String | Specifies the desired state of the permission. When set to `'Present'` the permissions will be added. When set to `'Absent'` the permissions will be removed. Default value is `'Present'`. | `Present`, `Absent` |
 
 ## Description

@@ -2,77 +2,77 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Action** | Write | String | The action to be performed. Default value is `'Install'`. | `Install`, `Upgrade`, `InstallFailoverCluster`, `AddNode`, `PrepareFailoverCluster`, `CompleteFailoverCluster` |
-| **SourcePath** | Required | String | The path to the root of the source files for installation. I.e and UNC path to a shared resource. Environment variables can be used in the path. | |
-| **SourceCredential** | Write | PSCredential | Credentials used to access the path set in the parameter **SourcePath**. See section [Considerations](#considerations) regarding the parameter **SourceCredential**. | |
-| **SuppressReboot** | Write | Boolean | Suppresses reboot. | |
-| **ForceReboot** | Write | Boolean | Forces reboot. | |
-| **Features** | Write | String | _SQL Server_ features to be installed. | |
 | **InstanceName** | Key | String | Specifies the name of the instance to be installed. | |
-| **InstanceID** | Write | String | _SQL Server_ instance ID (if different from parameter **InstanceName**). | |
-| **ProductKey** | Write | String | Product key for licensed installations. | |
-| **ProductCoveredbySA** | Write | Boolean | Specifies the Software Assurance license coverage for SQL Server instance. | |
-| **UpdateEnabled** | Write | String | Enabled updates during installation. | |
-| **UpdateSource** | Write | String | Path to the source of updates to be applied during installation. | |
-| **SQMReporting** | Write | String | Enable customer experience reporting. | |
-| **ErrorReporting** | Write | String | Enable error reporting. | |
-| **InstallSharedDir** | Write | String | Installation path for shared _SQL Server_ files. | |
-| **InstallSharedWOWDir** | Write | String | Installation path for x86 shared _SQL Server_ files. | |
-| **InstanceDir** | Write | String | Installation path for _SQL Server_ instance files. | |
-| **SQLSvcAccount** | Write | PSCredential | Service account for the _SQL Server_'s _Windows_ service. | |
-| **SQLSvcAccountUsername** | Read | String | Returns the username for the _SQL Server_'s _Windows_ service. | |
+| **SourcePath** | Required | String | The path to the root of the source files for installation. I.e and UNC path to a shared resource. Environment variables can be used in the path. | |
+| **Action** | Write | String | The action to be performed. Default value is `'Install'`. | `Install`, `Upgrade`, `InstallFailoverCluster`, `AddNode`, `PrepareFailoverCluster`, `CompleteFailoverCluster` |
 | **AgtSvcAccount** | Write | PSCredential | Service account for the _SQL Agent_'s _Windows_ service. | |
-| **AgtSvcAccountUsername** | Read | String | Returns the username for the _SQL Agent_'s _Windows_ service. | |
-| **SQLCollation** | Write | String | Collation for _SQL Server Database Engine_. | |
-| **SQLSysAdminAccounts** | Write | StringArray[] | An array of accounts to be made _SQL Server_ administrators. | |
-| **SecurityMode** | Write | String | Security mode to apply to the _SQL Server_ instance. The value `'SQL'` indicates mixed-mode authentication. | `SQL` |
-| **SAPwd** | Write | PSCredential | Specifies the SA account's password. Only applicable if parameter **SecurityMode** is set to `'SQL'`. | |
-| **InstallSQLDataDir** | Write | String | Root path for _SQL Server_ database files. | |
-| **SQLUserDBDir** | Write | String | Path for _SQL Server_ database files. | |
-| **SQLUserDBLogDir** | Write | String | Path for _SQL Server_ log files. | |
-| **SQLTempDBDir** | Write | String | Path for _SQL Server_ temporary database data files. | |
-| **SQLTempDBLogDir** | Write | String | Path for _SQL Server_ temporary database log files. | |
-| **SQLBackupDir** | Write | String | Path for _SQL Server_ backup files. | |
-| **FTSvcAccount** | Write | PSCredential | Service account for the _Full Text_'s _Windows_ service. | |
-| **FTSvcAccountUsername** | Read | String | Returns the username for the _Full Text_' _Windows_ service. | |
-| **RSSvcAccount** | Write | PSCredential | Service account for _Reporting Services_'s _Windows_ service. | |
-| **RSSvcAccountUsername** | Read | String | Returns the username for the _Reporting Services_'s _Windows_ service. | |
-| **RSInstallMode** | Write | String | Specifies the install mode for _SQL Server Report Services_ service. | `SharePointFilesOnlyMode`, `DefaultNativeMode`, `FilesOnlyMode` |
-| **ASSvcAccount** | Write | PSCredential | Service account for _Analysis Services_'s _Windows_ service. | |
-| **ASSvcAccountUsername** | Read | String | Returns the username for the _SQL Server Analysis Services_'s _Windows_ service. | |
+| **AgtSvcStartupType** | Write | String | Specifies the startup mode for the _SQL Server Agent_'s _Windows_ service. | `Automatic`, `Disabled`, `Manual` |
+| **ASBackupDir** | Write | String | Path for _Analysis Services_'s backup files. | |
 | **ASCollation** | Write | String | Collation for the _SQL Server Analysis Services_. | |
-| **ASSysAdminAccounts** | Write | StringArray[] | Array of accounts to be made _Analysis Services_ admins. | |
+| **ASConfigDir** | Write | String | Path for _Analysis Services_'s config files. | |
 | **ASDataDir** | Write | String | Path for _Analysis Services_'s data files. | |
 | **ASLogDir** | Write | String | Path for _Analysis Services_'s log files. | |
-| **ASBackupDir** | Write | String | Path for _Analysis Services_'s backup files. | |
-| **ASTempDir** | Write | String | Path for _Analysis Services_'s temp files. | |
-| **ASConfigDir** | Write | String | Path for _Analysis Services_'s config files. | |
 | **ASServerMode** | Write | String | The server mode for _SQL Server Analysis Services_ instance. The default is to install in Multidimensional mode. Valid values in a cluster scenario are `'MULTIDIMENSIONAL'` or `'TABULAR'`. Parameter **ASServerMode** is case-sensitive. **All values must be expressed in upper case**. | `MULTIDIMENSIONAL`, `TABULAR`, `POWERPIVOT` |
-| **ISSvcAccount** | Write | PSCredential | Service account for _Integration Services_'s _Windows_ service. | |
-| **ISSvcAccountUsername** | Read | String | Returns the username for the _Integration Services_'s _Windows_ service. | |
-| **SqlSvcStartupType** | Write | String | Specifies the startup mode for the _SQL Server Database Engine_'s _Windows_ service. | `Automatic`, `Disabled`, `Manual` |
-| **AgtSvcStartupType** | Write | String | Specifies the startup mode for the _SQL Server Agent_'s _Windows_ service. | `Automatic`, `Disabled`, `Manual` |
-| **IsSvcStartupType** | Write | String | Specifies the startup mode for the _SQL Server Integration Services_'s _Windows_ service. | `Automatic`, `Disabled`, `Manual` |
+| **ASSvcAccount** | Write | PSCredential | Service account for _Analysis Services_'s _Windows_ service. | |
 | **AsSvcStartupType** | Write | String | Specifies the startup mode for the _SQL Server Analysis Services_'s _Windows_ service. | `Automatic`, `Disabled`, `Manual` |
-| **RSSVCStartupType** | Write | String | Specifies the startup mode for the _SQL Server Reporting Services_'s _Windows_ service. | `Automatic`, `Disabled`, `Manual` |
+| **ASSysAdminAccounts** | Write | StringArray[] | Array of accounts to be made _Analysis Services_ admins. | |
+| **ASTempDir** | Write | String | Path for _Analysis Services_'s temp files. | |
 | **BrowserSvcStartupType** | Write | String | Specifies the startup mode for _SQL Server Browser_'s _Windows_ service. | `Automatic`, `Disabled`, `Manual` |
+| **ErrorReporting** | Write | String | Enable error reporting. | |
 | **FailoverClusterGroupName** | Write | String | The name of the resource group to create for the clustered _SQL Server_ instance. Default is `'SQL Server (InstanceName)'`. | |
 | **FailoverClusterIPAddress** | Write | StringArray[] | Specifies an array of IP addresses to be assigned to the clustered _SQL Server_ instance. IP addresses must be in [dotted-decimal notation](https://en.wikipedia.org/wiki/Dot-decimal_notation), for example `'10.0.0.100'`. If no IP address is specified, uses `'DEFAULT'` for this setup parameter. | |
 | **FailoverClusterNetworkName** | Write | String | Host name to be assigned to the clustered _SQL Server_ instance. | |
-| **SqlTempdbFileCount** | Write | UInt32 | Specifies the number of temporary database data files to be added by setup. | |
-| **SqlTempdbFileSize** | Write | UInt32 | Specifies the initial size of each temporary database data file in MB. | |
-| **SqlTempdbFileGrowth** | Write | UInt32 | Specifies the file growth increment of each temporary database data file in MB. | |
-| **SqlTempdbLogFileSize** | Write | UInt32 | Specifies the initial size of each temporary database log file in MB. | |
-| **SqlTempdbLogFileGrowth** | Write | UInt32 | Specifies the file growth increment of each temporary database data file in MB. | |
-| **NpEnabled** | Write | Boolean | Specifies the state of the _Named Pipes_ protocol for the _SQL Server_ service. The value `$true` will enable the _Named Pipes_ protocol and `$false` will disabled it. | |
-| **TcpEnabled** | Write | Boolean | Specifies the state of the _TCP_ protocol for the _SQL Server_ service. The value `$true` will enable the _TCP_ protocol and `$false` will disabled it. | |
-| **SetupProcessTimeout** | Write | UInt32 | The timeout, in seconds, to wait for the setup process to finish. Default value is `7200` seconds (2 hours). If the setup process does not finish before this time, an error will be thrown. | |
 | **FeatureFlag** | Write | StringArray[] | Feature flags are used to toggle DSC resource functionality on or off. See the DSC resource documentation for what additional functionality exist through a feature flag. | |
-| **UseEnglish** | Write | Boolean | Specifies to install the English version of _SQL Server_ on a localized operating system when the installation media includes language packs for both English and the language corresponding to the operating system. | |
-| **SkipRule** | Write | StringArray[] | Specifies optional skip rules during setup. | |
+| **Features** | Write | String | _SQL Server_ features to be installed. | |
+| **ForceReboot** | Write | Boolean | Forces reboot. | |
+| **FTSvcAccount** | Write | PSCredential | Service account for the _Full Text_'s _Windows_ service. | |
+| **InstallSharedDir** | Write | String | Installation path for shared _SQL Server_ files. | |
+| **InstallSharedWOWDir** | Write | String | Installation path for x86 shared _SQL Server_ files. | |
+| **InstallSQLDataDir** | Write | String | Root path for _SQL Server_ database files. | |
+| **InstanceDir** | Write | String | Installation path for _SQL Server_ instance files. | |
+| **InstanceID** | Write | String | _SQL Server_ instance ID (if different from parameter **InstanceName**). | |
+| **ISSvcAccount** | Write | PSCredential | Service account for _Integration Services_'s _Windows_ service. | |
+| **IsSvcStartupType** | Write | String | Specifies the startup mode for the _SQL Server Integration Services_'s _Windows_ service. | `Automatic`, `Disabled`, `Manual` |
+| **NpEnabled** | Write | Boolean | Specifies the state of the _Named Pipes_ protocol for the _SQL Server_ service. The value `$true` will enable the _Named Pipes_ protocol and `$false` will disabled it. | |
+| **ProductCoveredbySA** | Write | Boolean | Specifies the Software Assurance license coverage for SQL Server instance. | |
+| **ProductKey** | Write | String | Product key for licensed installations. | |
+| **RSInstallMode** | Write | String | Specifies the install mode for _SQL Server Report Services_ service. | `SharePointFilesOnlyMode`, `DefaultNativeMode`, `FilesOnlyMode` |
+| **RSSvcAccount** | Write | PSCredential | Service account for _Reporting Services_'s _Windows_ service. | |
+| **RSSVCStartupType** | Write | String | Specifies the startup mode for the _SQL Server Reporting Services_'s _Windows_ service. | `Automatic`, `Disabled`, `Manual` |
+| **SAPwd** | Write | PSCredential | Specifies the SA account's password. Only applicable if parameter **SecurityMode** is set to `'SQL'`. | |
+| **SecurityMode** | Write | String | Security mode to apply to the _SQL Server_ instance. The value `'SQL'` indicates mixed-mode authentication. | `SQL` |
 | **ServerName** | Write | String | Specifies the host or network name of the _SQL Server_ instance. If the SQL Server belongs to a cluster or availability group it could be set to the host name for the listener or cluster group. If using a secure connection the specified value should be the same name that is used in the certificate. Default value is the current computer name. | |
+| **SetupProcessTimeout** | Write | UInt32 | The timeout, in seconds, to wait for the setup process to finish. Default value is `7200` seconds (2 hours). If the setup process does not finish before this time, an error will be thrown. | |
+| **SkipRule** | Write | StringArray[] | Specifies optional skip rules during setup. | |
+| **SourceCredential** | Write | PSCredential | Credentials used to access the path set in the parameter **SourcePath**. See section [Considerations](#considerations) regarding the parameter **SourceCredential**. | |
+| **SQLBackupDir** | Write | String | Path for _SQL Server_ backup files. | |
+| **SQLCollation** | Write | String | Collation for _SQL Server Database Engine_. | |
+| **SQLSvcAccount** | Write | PSCredential | Service account for the _SQL Server_'s _Windows_ service. | |
+| **SqlSvcStartupType** | Write | String | Specifies the startup mode for the _SQL Server Database Engine_'s _Windows_ service. | `Automatic`, `Disabled`, `Manual` |
+| **SQLSysAdminAccounts** | Write | StringArray[] | An array of accounts to be made _SQL Server_ administrators. | |
+| **SQLTempDBDir** | Write | String | Path for _SQL Server_ temporary database data files. | |
+| **SqlTempdbFileCount** | Write | UInt32 | Specifies the number of temporary database data files to be added by setup. | |
+| **SqlTempdbFileGrowth** | Write | UInt32 | Specifies the file growth increment of each temporary database data file in MB. | |
+| **SqlTempdbFileSize** | Write | UInt32 | Specifies the initial size of each temporary database data file in MB. | |
+| **SQLTempDBLogDir** | Write | String | Path for _SQL Server_ temporary database log files. | |
+| **SqlTempdbLogFileGrowth** | Write | UInt32 | Specifies the file growth increment of each temporary database data file in MB. | |
+| **SqlTempdbLogFileSize** | Write | UInt32 | Specifies the initial size of each temporary database log file in MB. | |
+| **SQLUserDBDir** | Write | String | Path for _SQL Server_ database files. | |
+| **SQLUserDBLogDir** | Write | String | Path for _SQL Server_ log files. | |
 | **SqlVersion** | Write | String | Specifies the SQL Server version that should be installed. Only the major version will be used, but the provided value must be set to at least major and minor version (e.g. `14.0`). When providing this parameter the media will not be used to evaluate version. Although, if the setup action is `Upgrade` then setting this parameter will throw an exception as the version from the install media is required. | |
+| **SQMReporting** | Write | String | Enable customer experience reporting. | |
+| **SuppressReboot** | Write | Boolean | Suppresses reboot. | |
+| **TcpEnabled** | Write | Boolean | Specifies the state of the _TCP_ protocol for the _SQL Server_ service. The value `$true` will enable the _TCP_ protocol and `$false` will disabled it. | |
+| **UpdateEnabled** | Write | String | Enabled updates during installation. | |
+| **UpdateSource** | Write | String | Path to the source of updates to be applied during installation. | |
+| **UseEnglish** | Write | Boolean | Specifies to install the English version of _SQL Server_ on a localized operating system when the installation media includes language packs for both English and the language corresponding to the operating system. | |
+| **AgtSvcAccountUsername** | Read | String | Returns the username for the _SQL Agent_'s _Windows_ service. | |
+| **ASSvcAccountUsername** | Read | String | Returns the username for the _SQL Server Analysis Services_'s _Windows_ service. | |
+| **FTSvcAccountUsername** | Read | String | Returns the username for the _Full Text_' _Windows_ service. | |
 | **IsClustered** | Read | Boolean | Returns a boolean value of `$true` if the instance is clustered, otherwise it returns `$false`. | |
+| **ISSvcAccountUsername** | Read | String | Returns the username for the _Integration Services_'s _Windows_ service. | |
+| **RSSvcAccountUsername** | Read | String | Returns the username for the _Reporting Services_'s _Windows_ service. | |
+| **SQLSvcAccountUsername** | Read | String | Returns the username for the _SQL Server_'s _Windows_ service. | |
 
 ## Description
 
