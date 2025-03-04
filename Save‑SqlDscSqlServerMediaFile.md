@@ -6,8 +6,8 @@ media file to the specified file path
 
 ```
 Save-SqlDscSqlServerMediaFile [-Url] <String> [-DestinationPath] <FileInfo> [[-FileName] <String>]
- [[-Language] <String>] [-Quiet] [-Force] [-WhatIf] [-Confirm]
- [<CommonParameters>]
+ [[-Language] <String>] [-Quiet] [-Force] [-SkipExecution] [-WhatIf]
+ [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -31,19 +31,26 @@ This downloads the SQL Server 2022 media and saves it to the specified destinati
 
 ### EXAMPLE 2
 ```
+Save-SqlDscSqlServerMediaFile -Url 'https://download.microsoft.com/download/c/c/9/cc9c6797-383c-4b24-8920-dc057c1de9d3/SQL2022-SSEI-Dev.exe' -DestinationPath 'C:\path\to\destination' -SkipExecution
+```
+
+This downloads the SQL Server 2022 installer executable but does not execute it to extract the ISO.
+
+### EXAMPLE 3
+```
 Save-SqlDscSqlServerMediaFile -Url 'https://download.microsoft.com/download/d/a/2/da259851-b941-459d-989c-54a18a5d44dd/SQL2019-SSEI-Dev.exe' -DestinationPath 'C:\path\to\destination'
 ```
 
 This downloads the SQL Server 2019 media and saves it to the specified destination path.
 
-### EXAMPLE 3
+### EXAMPLE 4
 ```
 Save-SqlDscSqlServerMediaFile -Url 'https://download.microsoft.com/download/E/F/2/EF23C21D-7860-4F05-88CE-39AA114B014B/SQLServer2017-x64-ENU.iso' -DestinationPath 'C:\path\to\destination'
 ```
 
 This downloads the SQL Server 2017 media and saves it to the specified destination path.
 
-### EXAMPLE 4
+### EXAMPLE 5
 ```
 Save-SqlDscSqlServerMediaFile -Url 'https://download.microsoft.com/download/9/0/7/907AD35F-9F9C-43A5-9789-52470555DB90/ENU/SQLServer2016SP1-FullSlipstream-x64-ENU.iso' -DestinationPath 'C:\path\to\destination'
 ```
@@ -121,6 +128,24 @@ Accept wildcard characters: False
 
 ### -Quiet
 Disables verbose progress output during the download process.
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -SkipExecution
+When specified, and the URL points to an executable (.exe), the function will
+download the executable file without executing it.
+The file will be saved using
+the provided FileName parameter.
 
 ```yaml
 Type: SwitchParameter
