@@ -47,6 +47,7 @@
 - [Test-SqlDscIsDatabasePrincipal](Test‑SqlDscIsDatabasePrincipal)
 - [Test-SqlDscIsLogin](Test‑SqlDscIsLogin)
 - [Test-SqlDscIsSupportedFeature](Test‑SqlDscIsSupportedFeature)
+- [Test-SqlDscRSInstalled](Test‑SqlDscRSInstalled)
 - [Uninstall-SqlDscBIReportServer](Uninstall‑SqlDscBIReportServer)
 - [Uninstall-SqlDscReportingService](Uninstall‑SqlDscReportingService)
 - [Uninstall-SqlDscServer](Uninstall‑SqlDscServer)
