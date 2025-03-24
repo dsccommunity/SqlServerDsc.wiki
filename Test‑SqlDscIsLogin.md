@@ -1,5 +1,5 @@
 ## SYNOPSIS
-Returns whether the database principal exist.
+Returns whether the server principal exist and is a login.
 
 ## SYNTAX
 
@@ -9,7 +9,7 @@ Test-SqlDscIsLogin [-ServerObject] <Server> [-Name] <String>
 ```
 
 ## DESCRIPTION
-Returns whether the database principal exist.
+Returns whether the server principal exist and is a login.
 
 ## EXAMPLES
 
@@ -24,7 +24,7 @@ Returns $true if the principal exist as a login, if not $false is returned.
 ## PARAMETERS
 
 ### -Name
-Specifies the name of the database principal.
+Specifies the name of the server principal.
 
 ```yaml
 Type: String

@@ -46,6 +46,7 @@
 - [Set-SqlDscTraceFlag](Set‑SqlDscTraceFlag)
 - [Test-SqlDscIsDatabasePrincipal](Test‑SqlDscIsDatabasePrincipal)
 - [Test-SqlDscIsLogin](Test‑SqlDscIsLogin)
+- [Test-SqlDscIsRole](Test‑SqlDscIsRole)
 - [Test-SqlDscIsSupportedFeature](Test‑SqlDscIsSupportedFeature)
 - [Test-SqlDscRSInstalled](Test‑SqlDscRSInstalled)
 - [Uninstall-SqlDscBIReportServer](Uninstall‑SqlDscBIReportServer)
