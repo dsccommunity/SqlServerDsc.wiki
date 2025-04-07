@@ -5,7 +5,8 @@ Uninstalls SQL Server Power BI Report Server.
 
 ```
 Uninstall-SqlDscBIReportServer [-MediaPath] <String> [[-LogPath] <String>] [-SuppressRestart]
- [[-Timeout] <UInt32>] [-Force] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [[-Timeout] <UInt32>] [-Force] [-PassThru] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -33,6 +34,13 @@ Uninstall-SqlDscBIReportServer -MediaPath 'E:\PowerBIReportServer.exe' -Force
 ```
 
 Uninstalls Power BI Report Server without prompting for confirmation.
+
+### EXAMPLE 4
+```
+$exitCode = Uninstall-SqlDscBIReportServer -MediaPath 'E:\PowerBIReportServer.exe' -PassThru
+```
+
+Uninstalls Power BI Report Server and returns the setup exit code.
 
 ## PARAMETERS
 
@@ -83,6 +91,21 @@ Aliases:
 Required: True
 Position: 1
 Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -PassThru
+If specified the command will return the setup process exit code.
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
@@ -160,6 +183,8 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
+### When PassThru is specified the function will return the setup process exit
+### code as System.Int32. Otherwise, the function does not generate any output.
 ## NOTES
 
 ## RELATED LINKS

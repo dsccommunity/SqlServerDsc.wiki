@@ -6,7 +6,8 @@ Installs SQL Server Power BI Report Server.
 ```
 Install-SqlDscBIReportServer [-AcceptLicensingTerms] [-MediaPath] <String> [[-ProductKey] <String>]
  [-EditionUpgrade] [[-Edition] <String>] [[-LogPath] <String>] [[-InstallFolder] <String>] [-SuppressRestart]
- [[-Timeout] <UInt32>] [-Force] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [[-Timeout] <UInt32>] [-Force] [-PassThru] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -42,6 +43,13 @@ Install-SqlDscBIReportServer -AcceptLicensingTerms -MediaPath 'E:\PowerBIReportS
 
 Installs Power BI Report Server and upgrades the edition using a product key.
 Also specifies a custom log path.
+
+### EXAMPLE 5
+```
+$exitCode = Install-SqlDscBIReportServer -AcceptLicensingTerms -MediaPath 'E:\PowerBIReportServer.exe' -PassThru
+```
+
+Installs Power BI Report Server with default settings and returns the setup exit code.
 
 ## PARAMETERS
 
@@ -171,6 +179,21 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
+### -PassThru
+If specified the command will return the setup process exit code.
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### -ProductKey
 Specifies the product key to use for the installation, e.g.
 '12345-12345-12345-12345-12345'.
@@ -261,6 +284,8 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
+### When PassThru is specified the function will return the setup process exit
+### code as System.Int32. Otherwise, the function does not generate any output.
 ## NOTES
 
 ## RELATED LINKS
