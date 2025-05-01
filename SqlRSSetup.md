@@ -2,51 +2,32 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **InstanceName** | Key | String | Name of the _Microsoft SQL Server Reporting Service_ instance to installed. This can only be set to `'SSRS'`. | `SSRS` |
-| **IAcceptLicenseTerms** | Required | String | Accept licens terms. This must be set to `'Yes'`. | `Yes` |
-| **SourcePath** | Required | String | The path to the installation media file to be used for installation, e.g an UNC path to a shared resource. Environment variables can be used in the path. | |
-| **Action** | Write | String | The action to be performed. Default value is `'Install'` which performs either install or upgrade. | `Install`, `Uninstall` |
-| **Edition** | Write | String | Sets the custom free edition. This parameter is mutually exclusive with the parameter **ProductKey**. | `Development`, `Evaluation`, `ExpressAdvanced` |
-| **EditionUpgrade** | Write | Boolean | Upgrades the edition of the installed product. Requires that either the **ProductKey** or the **Edition** parameter is also assigned. By default no edition upgrade is performed. | |
-| **ForceRestart** | Write | Boolean | Forces a restart after installation is finished. If set to `$true` then it will override the parameter **SuppressRestart**. | |
-| **InstallFolder** | Write | String | Sets the install folder, e.g. `C:\Program Files\SSRS`. Default value is `C:\Program Files\Microsoft SQL Server Reporting Services`. | |
-| **LogPath** | Write | String | Specifies the setup log file location, e.g. `log.txt`. By default log files are created under `%TEMP%`. | |
-| **ProductKey** | Write | String | Sets the custom license key, e.g. `'12345-12345-12345-12345-12345'`. This parameter is mutually exclusive with the parameter **Edition**. | |
-| **SetupProcessTimeout** | Write | UInt32 | The timeout, in seconds, to wait for the setup process to finish. Default value is `7200` seconds (2 hours). If the setup process does not finish before this time an error will be thrown. | |
-| **SourceCredential** | Write | PSCredential | Credentials used to access the path set in the parameter **SourcePath**. | |
-| **SuppressRestart** | Write | Boolean | Suppresses any attempts to restart. | |
-| **VersionUpgrade** | Write | Boolean | Upgrades installed product version if the major product version of the source executable is higher than the currently installed major version. Requires that either the **ProductKey** or the **Edition** parameter is also assigned. Default is `$false`. | |
-| **CurrentVersion** | Read | String | Returns the current version of the installed _Microsoft SQL Server Reporting Service_ instance. | |
-| **ErrorDumpDirectory** | Read | String | Returns the path to error dump log files. | |
-| **ServiceName** | Read | String | Returns the current name of the _Microsoft SQL Server Reporting Service_ instance _Windows_ service. | |
+| **InstanceName** | Key | System.String | Specifies the instance name for the Reporting Services instance. This must be either `'SSRS'` for SQL Server Reporting Services or `'PBIRS'` for Power BI Report Server. | |
+| **AcceptLicensingTerms** | Required | System.Boolean | Required parameter for Install and Repair actions to be able to run unattended. By specifying this parameter you acknowledge the acceptance of all license terms and notices for the specified features, the terms and notices that the setup executable normally asks for. | |
+| **Action** | Required | InstallAction | Specifies the action to take for the Reporting Services instance. This can be 'Install', 'Repair', or 'Uninstall'. | `Install`, `Repair`, `Uninstall` |
+| **MediaPath** | Required | System.String | Specifies the path where to find the SQL Server installation media. On this path the SQL Server setup executable must be found. | |
+| **Edition** | Write | System.String | Specifies a free custom edition to use for the installation or repair. This parameter is mutually exclusive with the parameter ProductKey. | `Developer`, `Evaluation`, `ExpressAdvanced` |
+| **EditionUpgrade** | Write | System.Boolean | Upgrades the edition of the installed product. Requires that either the ProductKey or the Edition parameter is also assigned. By default no edition upgrade is performed. | |
+| **ForceRestart** | Write | System.Boolean | Forces a restart of the computer after the installation, repair, or uninstallation is finished, regardless of the operation's outcome. This parameter overrides SuppressRestart. | |
+| **InstallFolder** | Write | System.String | Specifies the folder where to install the product, e.g. 'C:\Program Files\SSRS'. By default the product is installed under the default installation folder. Reporting Services: %ProgramFiles%\Microsoft SQL Server Reporting Services Power BI Report Server: %ProgramFiles%\Microsoft Power BI Report Server | |
+| **LogPath** | Write | System.String | Specifies the file path where to write the log files, e.g. 'C:\Logs\Install.log'. By default log files are created under %TEMP%. | |
+| **ProductKey** | Write | System.String | Specifies the product key to use for the installation or repair, e.g. '12345-12345-12345-12345-12345'. This parameter is mutually exclusive with the parameter Edition. | |
+| **SuppressRestart** | Write | System.Boolean | Suppresses the restart of the computer after the installation, repair, or uninstallation is finished. By default the computer is restarted after the operation is finished. | |
+| **Timeout** | Write | System.UInt32 | Specifies how long to wait for the setup process to finish. Default value is `7200` seconds (2 hours). If the setup process does not finish before this time, an exception will be thrown. | |
+| **VersionUpgrade** | Write | System.Boolean | Specifies whether to upgrade the version of the installed product. By default, no version upgrade is performed. If this parameter is specified the installed product version will be compared against the product version of the setup executable. If the installed product version is lower than the product version of the setup executable, the setup will perform an upgrade. If the installed product version is equal to or higher than the product version of the setup executable, no upgrade will be performed. | |
 
 ## Description
 
-The `SqlRSSetup` DSC resource installs the standalone
-[Microsoft SQL Server Reporting Services](https://docs.microsoft.com/en-us/sql/reporting-services/create-deploy-and-manage-mobile-and-paginated-reports).
+The `SqlRSSetup` DSC resource is used to install, repair, or uninstall
+SQL Server Reporting Services (SSRS) or Power BI Report Server (PBIRS).
 
-If both `SourceCredential` and `PsDscRunAsCredential` is used then the
-credentials in `SourceCredential` will only be used to copy the
-installation media locally, and then the credentials in `PsDscRunAsCredential`
-will be used during installation. If `PsDscRunAsCredential` is not
-used, then the installation will run as SYSTEM.
+The built-in parameter **PSDscRunAsCredential** can be used to run the resource
+as another user. The resource will then install as that user, otherwise
+install as SYSTEM.
 
+>[!TIP]
 >To install Microsoft SQL Server Reporting Services 2016 (or older),
->please use the resource SqlSetup.
-
-## Requirements
-
-* Target machine must be running Windows Server 2012 or later.
-* If `PsDscRunAsCredential` common parameter is used to run the resource,
-  the specified credential must have permissions to connect to the location
-  where the Microsoft SQL Server Reporting Services media is placed.
-* The parameter IAcceptLicenseTerms must be set to 'Yes'.
-* The parameter InstanceName can only be set to 'SSRS' since there is
-  no way to change the instance name.
-* When using action 'Uninstall', the same version of the executable as the version
-  of the installed product must be used. If not, sometimes the uninstall
-  is successful (because the executable returns exit code 0) but the
-  Microsoft SQL Server Reporting Services instance was not actually removed.
+>please use the resource SqlSetup instead.
 
 > [!IMPORTANT]
 > When using the action 'Uninstall' and the target node to begin with
@@ -63,9 +44,26 @@ used, then the installation will run as SYSTEM.
 > reboot is required (0x8007015E)*". The log is default located in the
 > SSRS folder in `%TEMP%`, e.g. `C:\Users\<user>\AppData\Local\Temp\SSRS`.
 
+
+## Requirements
+
+* Target machine must be running Windows Server 2012 or later.
+* Target machine must have access to the SQL Server Reporting Services or
+  Power BI Report Server installation media.
+* SYSTEM account or the users passed in the credentials for the `PsDscRunAsCredential`
+  common parameter must have permissions to connect to the location
+  where the _Microsoft SQL Server Reporting Services_ or _Microsoft Power_
+  _BI Report Server_ media is placed.
+* The parameter `AcceptLicensingTerms` must be set to `$true`.
+* The parameter `InstanceName` can only be set to `SSRS` or `PBIRS` since there
+  is no way to change the instance name.
+
 ## Known issues
 
-* [SqlRSSetup: Will always make an edition upgrade](https://github.com/dsccommunity/SqlServerDsc/issues/1311)
+* When using action 'Uninstall', the same version of the executable as the
+  version of the installed product must be used. If not, sometimes the uninstall
+  is successful (because the executable returns exit code 0) but the instance
+  was not actually removed.
 
 All issues are not listed here, see [here for all open issues](https://github.com/dsccommunity/SqlServerDsc/issues?q=is%3Aissue+is%3Aopen+in%3Atitle+SqlRSSetup).
 
@@ -95,9 +93,10 @@ Configuration Example
         SqlRSSetup 'InstallDefaultInstance'
         {
             InstanceName         = 'SSRS'
-            IAcceptLicenseTerms   = 'Yes'
-            SourcePath           = 'C:\InstallMedia\SQLServerReportingServices.exe'
-            Edition              = 'Development'
+            Action               = 'Install'
+            AcceptLicensingTerms = $true
+            MediaPath            = 'C:\InstallMedia\SQLServerReportingServices.exe'
+            Edition              = 'Developer'
 
             PsDscRunAsCredential = $SqlInstallCredential
         }
@@ -129,17 +128,16 @@ Configuration Example
         SqlRSSetup 'InstallDefaultInstance'
         {
             InstanceName         = 'SSRS'
-            SourcePath           = 'C:\InstallMedia\SQLServerReportingServices.exe'
             Action               = 'Uninstall'
+            MediaPath            = 'C:\InstallMedia\SQLServerReportingServices.exe'
 
             # This needs to be set to although it is not used during uninstall.
-            IAcceptLicenseTerms   = 'Yes'
+            AcceptLicensingTerms = $true
 
             PsDscRunAsCredential = $SqlInstallCredential
         }
     }
 }
 ```
-
 
 

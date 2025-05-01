@@ -10,6 +10,7 @@
 - [ConvertFrom-SqlDscDatabasePermission](ConvertFrom‑SqlDscDatabasePermission)
 - [ConvertFrom-SqlDscServerPermission](ConvertFrom‑SqlDscServerPermission)
 - [ConvertTo-SqlDscDatabasePermission](ConvertTo‑SqlDscDatabasePermission)
+- [ConvertTo-SqlDscEditionName](ConvertTo‑SqlDscEditionName)
 - [ConvertTo-SqlDscServerPermission](ConvertTo‑SqlDscServerPermission)
 - [Disable-SqlDscAudit](Disable‑SqlDscAudit)
 - [Disconnect-SqlDscDatabaseEngine](Disconnect‑SqlDscDatabaseEngine)
