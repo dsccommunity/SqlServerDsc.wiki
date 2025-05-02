@@ -1,5 +1,5 @@
 ## SYNOPSIS
-Set permission for a login.
+Set permission for a server principal.
 
 ## SYNTAX
 
@@ -10,7 +10,7 @@ Set-SqlDscServerPermission [-ServerObject] <Server> [-Name] <String> [-State] <S
 ```
 
 ## DESCRIPTION
-This command sets the permissions for a existing login on a SQL Server
+This command sets the permissions for a existing principal on a SQL Server
 Database Engine instance.
 
 ## EXAMPLES
