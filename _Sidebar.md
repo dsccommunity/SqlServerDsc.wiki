@@ -4,6 +4,7 @@
 
 - [Add-SqlDscNode](Add‑SqlDscNode)
 - [Add-SqlDscTraceFlag](Add‑SqlDscTraceFlag)
+- [Assert-SqlDscLogin](Assert‑SqlDscLogin)
 - [Complete-SqlDscFailoverCluster](Complete‑SqlDscFailoverCluster)
 - [Complete-SqlDscImage](Complete‑SqlDscImage)
 - [Connect-SqlDscDatabaseEngine](Connect‑SqlDscDatabaseEngine)
