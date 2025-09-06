@@ -88,6 +88,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## OUTPUTS
 
 ### `[Microsoft.SqlServer.Management.Smo.ConfigProperty[]]`
+### Array of SMO ConfigProperty objects representing server configuration options.
 ## NOTES
 
 ## RELATED LINKS

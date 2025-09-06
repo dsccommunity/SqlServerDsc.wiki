@@ -81,7 +81,8 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
-### `[Microsoft.SqlServer.Management.Smo.Audit]`
+### `[Microsoft.SqlServer.Management.Smo.Audit[]]`
+### Array of SMO Audit objects from the target SQL Server instance.
 ## NOTES
 
 ## RELATED LINKS
