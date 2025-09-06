@@ -1,15 +1,34 @@
 ## SYNOPSIS
-Returns the current permissions for the principal.
+Returns the current permissions for a SQL Server login or server role.
 
 ## SYNTAX
 
+### ByName (Default)
 ```
-Get-SqlDscServerPermission [-ServerObject] <Server> [-Name] <String> 
+Get-SqlDscServerPermission -ServerObject <Server> -Name <String> [-PrincipalType <String[]>]
  [<CommonParameters>]
 ```
 
+### Login
+```
+Get-SqlDscServerPermission -Login <Login> [<CommonParameters>]
+```
+
+### ServerRole
+```
+Get-SqlDscServerPermission -ServerRole <ServerRole> [<CommonParameters>]
+```
+
 ## DESCRIPTION
-Returns the current permissions for the principal.
+Returns the current permissions for a SQL Server login or server role.
+The command can retrieve permissions for both user-defined and built-in
+server principals including SQL Server logins and server roles.
+
+The command supports two modes of operation:
+1.
+By name: Specify ServerObject, Name, and optionally PrincipalType
+2.
+By object: Pass Login or ServerRole objects via pipeline
 
 ## EXAMPLES
 
@@ -21,19 +40,111 @@ Get-SqlDscServerPermission -ServerObject $serverInstance -Name 'MyPrincipal'
 
 Get the permissions for the principal 'MyPrincipal'.
 
+### EXAMPLE 2
+```
+$serverInstance = Connect-SqlDscDatabaseEngine
+Get-SqlDscServerPermission -ServerObject $serverInstance -Name 'sysadmin'
+```
+
+Get the permissions for the server role 'sysadmin'.
+
+### EXAMPLE 3
+```
+$serverInstance = Connect-SqlDscDatabaseEngine
+Get-SqlDscServerPermission -ServerObject $serverInstance -Name 'MyLogin' -PrincipalType 'Login'
+```
+
+Get the permissions for the login 'MyLogin', only checking if it exists as a login.
+
+### EXAMPLE 4
+```
+$serverInstance = Connect-SqlDscDatabaseEngine
+Get-SqlDscServerPermission -ServerObject $serverInstance -Name 'MyRole' -PrincipalType 'Role'
+```
+
+Get the permissions for the server role 'MyRole', only checking if it exists as a role.
+
+### EXAMPLE 5
+```
+$serverInstance = Connect-SqlDscDatabaseEngine
+$login = $serverInstance | Get-SqlDscLogin -Name 'MyLogin'
+```
+
+Get-SqlDscServerPermission -Login $login
+
+Get the permissions for the login 'MyLogin' using a Login object.
+
+### EXAMPLE 6
+```
+$serverInstance = Connect-SqlDscDatabaseEngine
+$role = $serverInstance | Get-SqlDscRole -Name 'MyRole'
+```
+
+$role | Get-SqlDscServerPermission
+
+Get the permissions for the server role 'MyRole' using a ServerRole object from the pipeline.
+
+### EXAMPLE 7
+```
+$serverInstance = Connect-SqlDscDatabaseEngine
+```
+
+$serverInstance | Get-SqlDscLogin | Get-SqlDscServerPermission
+
+Get the permissions for all logins from the pipeline.
+
 ## PARAMETERS
 
-### -Name
-Specifies the name of the principal for which the permissions are
-returned.
+### -Login
+Specifies the Login object for which the permissions are returned.
+This parameter accepts pipeline input.
 
 ```yaml
-Type: String
-Parameter Sets: (All)
+Type: Login
+Parameter Sets: Login
 Aliases:
 
 Required: True
-Position: 2
+Position: Named
+Default value: None
+Accept pipeline input: True (ByValue)
+Accept wildcard characters: False
+```
+
+### -Name
+Specifies the name of the SQL Server login or server role for which
+the permissions are returned.
+This parameter is used in the default
+parameter set for backward compatibility.
+
+```yaml
+Type: String
+Parameter Sets: ByName
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -PrincipalType
+Specifies the type(s) of principal to check.
+Valid values are 'Login'
+and 'Role'.
+If not specified, both login and role checks will be performed.
+If specified, only the specified type(s) will be checked.
+This parameter
+is used in the default parameter set for backward compatibility.
+
+```yaml
+Type: String[]
+Parameter Sets: ByName
+Aliases:
+
+Required: False
+Position: Named
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
@@ -41,14 +152,32 @@ Accept wildcard characters: False
 
 ### -ServerObject
 Specifies current server connection object.
+This parameter is used in the
+default parameter set for backward compatibility.
 
 ```yaml
 Type: Server
-Parameter Sets: (All)
+Parameter Sets: ByName
 Aliases:
 
 Required: True
-Position: 1
+Position: Named
+Default value: None
+Accept pipeline input: True (ByValue)
+Accept wildcard characters: False
+```
+
+### -ServerRole
+Specifies the ServerRole object for which the permissions are returned.
+This parameter accepts pipeline input.
+
+```yaml
+Type: ServerRole
+Parameter Sets: ServerRole
+Aliases:
+
+Required: True
+Position: Named
 Default value: None
 Accept pipeline input: True (ByValue)
 Accept wildcard characters: False
@@ -69,6 +198,9 @@ In such case the
 command will return `$null`.
 If specifying `-ErrorAction 'Stop'` the command
 will throw an error if the principal is missing.
+
+The Login or ServerRole object must come from the same SQL Server instance
+where the permissions will be retrieved.
 
 ## RELATED LINKS
 

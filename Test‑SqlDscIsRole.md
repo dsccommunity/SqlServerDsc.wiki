@@ -1,5 +1,5 @@
 ## SYNOPSIS
-Returns whether the database principal exists and is a database role.
+Returns whether the server principal exists and is a server role.
 
 ## SYNTAX
 
@@ -9,7 +9,7 @@ Test-SqlDscIsRole [-ServerObject] <Server> [-Name] <String>
 ```
 
 ## DESCRIPTION
-Returns whether the database principal exist and is a database role.
+Returns whether the server principal exist and is a server role.
 
 ## EXAMPLES
 
@@ -19,12 +19,12 @@ $serverInstance = Connect-SqlDscDatabaseEngine
 Test-SqlDscIsRole -ServerObject $serverInstance -Name 'MyPrincipal'
 ```
 
-Returns $true if the principal exist as role, if not $false is returned.
+Returns $true if the principal exist as a server role, if not $false is returned.
 
 ## PARAMETERS
 
 ### -Name
-Specifies the name of the database principal.
+Specifies the name of the server principal.
 
 ```yaml
 Type: String
