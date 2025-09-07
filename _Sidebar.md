@@ -61,6 +61,7 @@
 - [Set-SqlDscAgentAlert](Set‑SqlDscAgentAlert)
 - [Set-SqlDscAudit](Set‑SqlDscAudit)
 - [Set-SqlDscDatabase](Set‑SqlDscDatabase)
+- [Set-SqlDscDatabaseDefault](Set‑SqlDscDatabaseDefault)
 - [Set-SqlDscDatabasePermission](Set‑SqlDscDatabasePermission)
 - [Set-SqlDscServerPermission](Set‑SqlDscServerPermission)
 - [Set-SqlDscStartupParameter](Set‑SqlDscStartupParameter)
