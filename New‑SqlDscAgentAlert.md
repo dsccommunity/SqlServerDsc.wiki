@@ -5,7 +5,7 @@ Creates a new SQL Agent Alert.
 
 ```
 New-SqlDscAgentAlert [-ServerObject] <Server> [-Name] <String> [[-Severity] <Int32>] [[-MessageId] <Int32>]
- [-PassThru] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-PassThru] [-Force] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -38,6 +38,21 @@ $alertObject = $serverObject | New-SqlDscAgentAlert -Name 'MyAlert' -Severity 16
 Creates a new SQL Agent Alert and returns the created object.
 
 ## PARAMETERS
+
+### -Force
+Forces the action without prompting for confirmation.
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
 
 ### -MessageId
 Specifies the message ID for the SQL Agent Alert.

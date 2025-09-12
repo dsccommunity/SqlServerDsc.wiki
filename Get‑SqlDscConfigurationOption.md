@@ -1,38 +1,66 @@
 ## SYNOPSIS
-Get server configuration option.
+Get server configuration option metadata or raw SMO objects.
 
 ## SYNTAX
 
+### Metadata (Default)
 ```
-Get-SqlDscConfigurationOption [-ServerObject] <Server> [[-Name] <String>] [-Refresh]
+Get-SqlDscConfigurationOption -ServerObject <Server> [-Name <String>] [-Refresh]
+ [<CommonParameters>]
+```
+
+### Raw
+```
+Get-SqlDscConfigurationOption -ServerObject <Server> [-Name <String>] [-Raw] [-Refresh]
  [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-This command gets the available configuration options from a SQL Server Database Engine instance.
+This command gets configuration options from a SQL Server Database Engine instance.
+By default, it returns user-friendly metadata objects with current values, ranges,
+and dynamic properties.
+Use the -Raw switch to get the original SMO ConfigProperty objects.
 
 ## EXAMPLES
 
 ### EXAMPLE 1
 ```
 $serverObject = Connect-SqlDscDatabaseEngine -InstanceName 'MyInstance'
-$sqlServerObject | Get-SqlDscConfigurationOption
+$serverObject | Get-SqlDscConfigurationOption
 ```
 
-Get all the available configuration options.
+Get metadata for all available configuration options.
 
 ### EXAMPLE 2
 ```
 $serverObject = Connect-SqlDscDatabaseEngine -InstanceName 'MyInstance'
-$sqlServerObject | Get-SqlDscConfigurationOption -Name '*threshold*'
+$serverObject | Get-SqlDscConfigurationOption -Name '*threshold*'
 ```
 
-Get the configuration options that contains the word **threshold**.
+Get metadata for configuration options that contain the word "threshold".
+
+### EXAMPLE 3
+```
+$serverObject = Connect-SqlDscDatabaseEngine -InstanceName 'MyInstance'
+$serverObject | Get-SqlDscConfigurationOption -Name "Agent XPs"
+```
+
+Get metadata for the specific "Agent XPs" configuration option.
+
+### EXAMPLE 4
+```
+$serverObject = Connect-SqlDscDatabaseEngine -InstanceName 'MyInstance'
+$serverObject | Get-SqlDscConfigurationOption -Raw
+```
+
+Get all configuration options as raw SMO ConfigProperty objects.
 
 ## PARAMETERS
 
 ### -Name
 Specifies the name of the configuration option to get.
+Supports wildcards.
+If not specified, all configuration options are returned.
 
 ```yaml
 Type: String
@@ -40,8 +68,24 @@ Parameter Sets: (All)
 Aliases:
 
 Required: False
-Position: 2
+Position: Named
 Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Raw
+Specifies that the original SMO ConfigProperty objects should be returned
+instead of the enhanced metadata objects.
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: Raw
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
@@ -74,7 +118,7 @@ Parameter Sets: (All)
 Aliases:
 
 Required: True
-Position: 1
+Position: Named
 Default value: None
 Accept pipeline input: True (ByValue)
 Accept wildcard characters: False
@@ -85,10 +129,14 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### Microsoft.SqlServer.Management.Smo.Server
+### SQL Server Management Objects (SMO) Server object representing a SQL Server instance.
 ## OUTPUTS
 
-### `[Microsoft.SqlServer.Management.Smo.ConfigProperty[]]`
-### Array of SMO ConfigProperty objects representing server configuration options.
+### PSCustomObject[]
+### Returns user-friendly metadata objects with configuration option details (default behavior).
+### Microsoft.SqlServer.Management.Smo.ConfigProperty[]
+### Returns raw SMO ConfigProperty objects when using the -Raw parameter.
 ## NOTES
 
 ## RELATED LINKS

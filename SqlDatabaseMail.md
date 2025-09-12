@@ -85,7 +85,6 @@ Configuration Example
         }
     }
 }
-
 ```
 
 ### Example 2
