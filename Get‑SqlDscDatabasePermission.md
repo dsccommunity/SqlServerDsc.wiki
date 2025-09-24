@@ -4,7 +4,7 @@ Returns the current permissions for the database principal.
 ## SYNTAX
 
 ```
-Get-SqlDscDatabasePermission [-ServerObject] <Server> [-DatabaseName] <String> [-Name] <String>
+Get-SqlDscDatabasePermission [-ServerObject] <Server> [-DatabaseName] <String> [-Name] <String> [-Refresh]
  [<CommonParameters>]
 ```
 
@@ -20,6 +20,16 @@ Get-SqlDscDatabasePermission -ServerObject $serverInstance -DatabaseName 'MyData
 ```
 
 Get the permissions for the principal 'MyPrincipal'.
+
+### EXAMPLE 2
+```
+$serverInstance = Connect-SqlDscDatabaseEngine
+Get-SqlDscDatabasePermission -ServerObject $serverInstance -DatabaseName 'MyDatabase' -Name 'MyPrincipal' -Refresh
+```
+
+Get the permissions for the principal 'MyPrincipal'.
+The database's principal
+collections are refreshed before testing if the principal exists.
 
 ## PARAMETERS
 
@@ -50,6 +60,27 @@ Aliases:
 Required: True
 Position: 3
 Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Refresh
+Specifies that the database's principal collections (Users, Roles, and
+ApplicationRoles) should be refreshed before testing if the principal exists.
+This is helpful when principals could have been modified outside of the
+**ServerObject**, for example through T-SQL.
+But on databases with a large
+amount of principals it might be better to make sure the **ServerObject**
+is recent enough.
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
