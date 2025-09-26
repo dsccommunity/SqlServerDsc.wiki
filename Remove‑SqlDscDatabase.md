@@ -5,14 +5,14 @@ Removes a database from a SQL Server Database Engine instance.
 
 ### ServerObject
 ```
-Remove-SqlDscDatabase -ServerObject <Server> -Name <String> [-Force] [-Refresh]
+Remove-SqlDscDatabase -ServerObject <Server> -Name <String> [-Force] [-Refresh] [-DropConnections]
  [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### DatabaseObject
 ```
-Remove-SqlDscDatabase -DatabaseObject <Database> [-Force] [-WhatIf]
- [-Confirm] [<CommonParameters>]
+Remove-SqlDscDatabase -DatabaseObject <Database> [-Force] [-DropConnections]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -45,6 +45,17 @@ $serverObject | Remove-SqlDscDatabase -Name 'MyDatabase' -Force
 
 Removes the database named **MyDatabase** without prompting for confirmation.
 
+### EXAMPLE 4
+```
+$serverObject = Connect-SqlDscDatabaseEngine -InstanceName 'MyInstance'
+$serverObject | Remove-SqlDscDatabase -Name 'MyDatabase' -DropConnections -Force
+```
+
+Drops all active connections to the database named **MyDatabase** and then removes it
+without prompting for confirmation.
+This is useful when the database has active
+connections that prevent removal.
+
 ## PARAMETERS
 
 ### -DatabaseObject
@@ -59,6 +70,26 @@ Required: True
 Position: Named
 Default value: None
 Accept pipeline input: True (ByValue)
+Accept wildcard characters: False
+```
+
+### -DropConnections
+Specifies that all active connections to the database should be dropped
+before removing the database.
+This sets the database to single-user mode
+with immediate rollback of active transactions, which forcibly disconnects
+all users and allows the database to be removed even when there are
+active connections.
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
 Accept wildcard characters: False
 ```
 

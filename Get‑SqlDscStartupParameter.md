@@ -56,7 +56,7 @@ the server where the command in run.
 ## PARAMETERS
 
 ### -InstanceName
-Specifies the instance name to return the trace flags for.
+Specifies the instance name to return the startup parameters for.
 
 ```yaml
 Type: String
@@ -71,7 +71,7 @@ Accept wildcard characters: False
 ```
 
 ### -ServerName
-Specifies the server name to return the trace flags from.
+Specifies the server name to return the startup parameters from.
 
 ```yaml
 Type: String
@@ -86,7 +86,7 @@ Accept wildcard characters: False
 ```
 
 ### -ServiceObject
-Specifies the Service object to return the trace flags from.
+Specifies the Service object to return the startup parameters from.
 
 ```yaml
 Type: Service
@@ -96,7 +96,7 @@ Aliases:
 Required: True
 Position: Named
 Default value: None
-Accept pipeline input: False
+Accept pipeline input: True (ByValue)
 Accept wildcard characters: False
 ```
 
@@ -105,9 +105,13 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### Microsoft.SqlServer.Management.Smo.Wmi.Service
+### A service object representing the Database Engine service.
 ## OUTPUTS
 
-### `[StartupParameters]`
+### StartupParameters
+### Returns a StartupParameters object containing the startup parameters
+### for the specified Database Engine instance.
 ## NOTES
 
 ## RELATED LINKS
