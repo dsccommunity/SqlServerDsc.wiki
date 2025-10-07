@@ -30,8 +30,7 @@ New-SqlDscAudit -ServerObject <Server> -Name <String> [-AuditFilter <String>] [-
 ```
 New-SqlDscAudit -ServerObject <Server> -Name <String> [-AuditFilter <String>] [-OnFailure <String>]
  [-QueueDelay <UInt32>] [-AuditGuid <String>] [-Force] [-Refresh] [-PassThru] -Path <String>
- -MaximumFiles <UInt32> [-ReserveDiskSpace] [-WhatIf] [-Confirm]
- [<CommonParameters>]
+ -MaximumFiles <UInt32> [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### FileWithSize
@@ -318,11 +317,11 @@ Accept wildcard characters: False
 ### -ReserveDiskSpace
 Specifies if the needed file space should be reserved.
 To use this parameter
-the parameter **MaximumFiles** must also be used.
+the parameters **MaximumFiles** and **MaximumFileSize** must also be used.
 
 ```yaml
 Type: SwitchParameter
-Parameter Sets: FileWithSizeAndMaxFiles, FileWithMaxFiles
+Parameter Sets: FileWithSizeAndMaxFiles
 Aliases:
 
 Required: False
