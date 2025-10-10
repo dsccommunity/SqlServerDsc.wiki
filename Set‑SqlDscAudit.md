@@ -6,95 +6,98 @@ Updates a server audit.
 ### ServerObjectWithSizeAndMaxRolloverFiles
 ```
 Set-SqlDscAudit -ServerObject <Server> -Name <String> [-AuditFilter <String>] [-OnFailure <String>]
- [-QueueDelay <UInt32>] [-AuditGuid <String>] [-Force] [-Refresh] [-PassThru] [-Path <String>]
- -MaximumFileSize <UInt32> -MaximumFileSizeUnit <String> -MaximumRolloverFiles <UInt32>
+ [-QueueDelay <UInt32>] [-AuditGuid <String>] [-AllowAuditGuidChange] [-Force] [-Refresh] [-PassThru]
+ [-Path <String>] -MaximumFileSize <UInt32> -MaximumFileSizeUnit <String> -MaximumRolloverFiles <UInt32>
  [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### ServerObjectWithSizeAndMaxFiles
 ```
 Set-SqlDscAudit -ServerObject <Server> -Name <String> [-AuditFilter <String>] [-OnFailure <String>]
- [-QueueDelay <UInt32>] [-AuditGuid <String>] [-Force] [-Refresh] [-PassThru] [-Path <String>]
- -MaximumFileSize <UInt32> -MaximumFileSizeUnit <String> -MaximumFiles <UInt32> [-ReserveDiskSpace]
- [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-QueueDelay <UInt32>] [-AuditGuid <String>] [-AllowAuditGuidChange] [-Force] [-Refresh] [-PassThru]
+ [-Path <String>] -MaximumFileSize <UInt32> -MaximumFileSizeUnit <String> -MaximumFiles <UInt32>
+ [-ReserveDiskSpace] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### ServerObjectWithMaxRolloverFiles
 ```
 Set-SqlDscAudit -ServerObject <Server> -Name <String> [-AuditFilter <String>] [-OnFailure <String>]
- [-QueueDelay <UInt32>] [-AuditGuid <String>] [-Force] [-Refresh] [-PassThru] [-Path <String>]
- -MaximumRolloverFiles <UInt32> [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-QueueDelay <UInt32>] [-AuditGuid <String>] [-AllowAuditGuidChange] [-Force] [-Refresh] [-PassThru]
+ [-Path <String>] -MaximumRolloverFiles <UInt32> [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ### ServerObjectWithMaxFiles
 ```
 Set-SqlDscAudit -ServerObject <Server> -Name <String> [-AuditFilter <String>] [-OnFailure <String>]
- [-QueueDelay <UInt32>] [-AuditGuid <String>] [-Force] [-Refresh] [-PassThru] [-Path <String>]
- -MaximumFiles <UInt32> [-ReserveDiskSpace] [-WhatIf] [-Confirm]
- [<CommonParameters>]
+ [-QueueDelay <UInt32>] [-AuditGuid <String>] [-AllowAuditGuidChange] [-Force] [-Refresh] [-PassThru]
+ [-Path <String>] -MaximumFiles <UInt32> [-ReserveDiskSpace] [-WhatIf]
+ [-Confirm] [<CommonParameters>]
 ```
 
 ### ServerObjectWithSize
 ```
 Set-SqlDscAudit -ServerObject <Server> -Name <String> [-AuditFilter <String>] [-OnFailure <String>]
- [-QueueDelay <UInt32>] [-AuditGuid <String>] [-Force] [-Refresh] [-PassThru] [-Path <String>]
- -MaximumFileSize <UInt32> -MaximumFileSizeUnit <String> [-WhatIf]
- [-Confirm] [<CommonParameters>]
+ [-QueueDelay <UInt32>] [-AuditGuid <String>] [-AllowAuditGuidChange] [-Force] [-Refresh] [-PassThru]
+ [-Path <String>] -MaximumFileSize <UInt32> -MaximumFileSizeUnit <String> 
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### ServerObject
 ```
 Set-SqlDscAudit -ServerObject <Server> -Name <String> [-AuditFilter <String>] [-OnFailure <String>]
- [-QueueDelay <UInt32>] [-AuditGuid <String>] [-Force] [-Refresh] [-PassThru] [-Path <String>]
- [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-QueueDelay <UInt32>] [-AuditGuid <String>] [-AllowAuditGuidChange] [-Force] [-Refresh] [-PassThru]
+ [-Path <String>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### AuditObjectWithSizeAndMaxRolloverFiles
 ```
 Set-SqlDscAudit -AuditObject <Audit> [-AuditFilter <String>] [-OnFailure <String>] [-QueueDelay <UInt32>]
- [-AuditGuid <String>] [-Force] [-Refresh] [-PassThru] [-Path <String>] -MaximumFileSize <UInt32>
- -MaximumFileSizeUnit <String> -MaximumRolloverFiles <UInt32> [-WhatIf]
- [-Confirm] [<CommonParameters>]
+ [-AuditGuid <String>] [-AllowAuditGuidChange] [-Force] [-Refresh] [-PassThru] [-Path <String>]
+ -MaximumFileSize <UInt32> -MaximumFileSizeUnit <String> -MaximumRolloverFiles <UInt32>
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### AuditObjectWithSizeAndMaxFiles
 ```
 Set-SqlDscAudit -AuditObject <Audit> [-AuditFilter <String>] [-OnFailure <String>] [-QueueDelay <UInt32>]
- [-AuditGuid <String>] [-Force] [-Refresh] [-PassThru] [-Path <String>] -MaximumFileSize <UInt32>
- -MaximumFileSizeUnit <String> -MaximumFiles <UInt32> [-ReserveDiskSpace] 
+ [-AuditGuid <String>] [-AllowAuditGuidChange] [-Force] [-Refresh] [-PassThru] [-Path <String>]
+ -MaximumFileSize <UInt32> -MaximumFileSizeUnit <String> -MaximumFiles <UInt32> [-ReserveDiskSpace]
  [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### AuditObjectWithMaxRolloverFiles
 ```
 Set-SqlDscAudit -AuditObject <Audit> [-AuditFilter <String>] [-OnFailure <String>] [-QueueDelay <UInt32>]
- [-AuditGuid <String>] [-Force] [-Refresh] [-PassThru] [-Path <String>] -MaximumRolloverFiles <UInt32>
- [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-AuditGuid <String>] [-AllowAuditGuidChange] [-Force] [-Refresh] [-PassThru] [-Path <String>]
+ -MaximumRolloverFiles <UInt32> [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### AuditObjectWithMaxFiles
 ```
 Set-SqlDscAudit -AuditObject <Audit> [-AuditFilter <String>] [-OnFailure <String>] [-QueueDelay <UInt32>]
- [-AuditGuid <String>] [-Force] [-Refresh] [-PassThru] [-Path <String>] -MaximumFiles <UInt32>
- [-ReserveDiskSpace] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-AuditGuid <String>] [-AllowAuditGuidChange] [-Force] [-Refresh] [-PassThru] [-Path <String>]
+ -MaximumFiles <UInt32> [-ReserveDiskSpace] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ### AuditObjectWithSize
 ```
 Set-SqlDscAudit -AuditObject <Audit> [-AuditFilter <String>] [-OnFailure <String>] [-QueueDelay <UInt32>]
- [-AuditGuid <String>] [-Force] [-Refresh] [-PassThru] [-Path <String>] -MaximumFileSize <UInt32>
- -MaximumFileSizeUnit <String> [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-AuditGuid <String>] [-AllowAuditGuidChange] [-Force] [-Refresh] [-PassThru] [-Path <String>]
+ -MaximumFileSize <UInt32> -MaximumFileSizeUnit <String> [-WhatIf]
+ [-Confirm] [<CommonParameters>]
 ```
 
 ### AuditObject
 ```
 Set-SqlDscAudit -AuditObject <Audit> [-AuditFilter <String>] [-OnFailure <String>] [-QueueDelay <UInt32>]
- [-AuditGuid <String>] [-Force] [-Refresh] [-PassThru] [-Path <String>] 
+ [-AuditGuid <String>] [-AllowAuditGuidChange] [-Force] [-Refresh] [-PassThru] [-Path <String>]
  [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-This command updates and existing server audit on a SQL Server Database Engine
+This command updates an existing server audit on a SQL Server Database Engine
 instance.
 
 ## EXAMPLES
@@ -102,16 +105,16 @@ instance.
 ### EXAMPLE 1
 ```
 $serverObject = Connect-SqlDscDatabaseEngine -InstanceName 'MyInstance'
-$sqlServerObject | Set-SqlDscAudit -Name 'MyFileAudit' -Path 'E:\auditFolder' -QueueDelay 1000
+$serverObject | Set-SqlDscAudit -Name 'MyFileAudit' -Path 'E:\auditFolder' -QueueDelay 1000
 ```
 
-Updates the file audit named **MyFileAudit** by setting the path to ''E:\auditFolder'
+Updates the file audit named **MyFileAudit** by setting the path to 'E:\auditFolder'
 and the queue delay to 1000.
 
 ### EXAMPLE 2
 ```
 $serverObject = Connect-SqlDscDatabaseEngine -InstanceName 'MyInstance'
-$sqlServerObject | New-SqlDscAudit -Name 'MyAppLogAudit' -QueueDelay 1000
+$serverObject | New-SqlDscAudit -Name 'MyAppLogAudit' -QueueDelay 1000
 ```
 
 Updates the application log audit named **MyAppLogAudit** by setting the
@@ -120,13 +123,43 @@ queue delay to 1000.
 ### EXAMPLE 3
 ```
 $serverObject = Connect-SqlDscDatabaseEngine -InstanceName 'MyInstance'
-$sqlServerObject | Set-SqlDscAudit -Name 'MyFileAudit' -Path 'E:\auditFolder' -QueueDelay 1000 -PassThru
+$serverObject | Set-SqlDscAudit -Name 'MyFileAudit' -Path 'E:\auditFolder' -QueueDelay 1000 -PassThru
 ```
 
 Updates the file audit named **MyFileAudit** by setting the path to ''E:\auditFolder'
 and the queue delay to 1000, and returns the Audit object.
 
+### EXAMPLE 4
+```
+$serverObject = Connect-SqlDscDatabaseEngine -InstanceName 'MyInstance'
+$serverObject | Set-SqlDscAudit -Name 'MyFileAudit' -AuditGuid '12345678-1234-1234-1234-123456789012' -AllowAuditGuidChange
+```
+
+Changes the audit GUID by dropping and recreating the audit with the specified GUID.
+
 ## PARAMETERS
+
+### -AllowAuditGuidChange
+Specifies that the audit GUID can be changed by dropping and recreating the
+audit.
+This parameter is required when modifying the AuditGuid property because
+SQL Server does not allow direct modification of the audit GUID.
+When specified,
+the audit will be dropped and recreated with all existing properties plus the
+new GUID value.
+This is a destructive operation that requires explicit opt-in.
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
 
 ### -AuditFilter
 Specifies the filter that should be used on the audit.
@@ -226,8 +259,9 @@ Accept wildcard characters: False
 ```
 
 ### -MaximumFileSizeUnit
-Specifies the unit that is used for the file size.
-this can be KB, MB or GB.
+Specifies the unit used for the file size.
+This can be Megabyte, Gigabyte,
+or Terabyte.
 
 ```yaml
 Type: String
@@ -305,7 +339,7 @@ Accept wildcard characters: False
 ```
 
 ### -Path
-Specifies the location where te log files wil be placed.
+Specifies the location where the log files will be placed.
 
 ```yaml
 Type: String

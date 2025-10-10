@@ -10,6 +10,7 @@
 | **ReportServerVirtualDirectory** | Write | String | _Report Server Web Service_ virtual directory. Optional. | |
 | **ReportsReservedUrl** | Write | StringArray[] | _Report Manager_ or _Report Web App_ URL reservations. Optional. If not specified, `'http://+:80'` URL reservation will be used. | |
 | **ReportsVirtualDirectory** | Write | String | _Report Manager_ or _Report Web App_ virtual directory name. Optional. | |
+| **RestartTimeout** | Write | UInt32 | The number of seconds to wait after restarting _Reporting Services_ before continuing with configuration. This is useful on resource-constrained systems where the service may take longer to fully initialize. If not specified, no additional wait time is applied after service restart. | |
 | **SuppressRestart** | Write | Boolean | _Reporting Services_ need to be restarted after initialization or settings change. If this parameter is set to `$true`, _Reporting Services_ will not be restarted, even after initialization. | |
 | **UseSsl** | Write | Boolean | If connections to the _Reporting Services_ must use SSL. If this parameter is not assigned a value, the default is that _Reporting Services_ does not use SSL. | |
 | **IsInitialized** | Read | Boolean | Returns if the _Reporting Services_ instance initialized or not. | |
