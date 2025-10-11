@@ -73,7 +73,7 @@ Accept wildcard characters: False
 ```
 
 ### -InstanceName
-Specifies the instance name on which to remove the trace flags.
+Specifies the instance name on which to add the trace flags.
 
 ```yaml
 Type: String
