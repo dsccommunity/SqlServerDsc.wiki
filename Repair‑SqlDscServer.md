@@ -4,9 +4,9 @@ Executes an setup action using Microsoft SQL Server setup executable.
 ## SYNTAX
 
 ```
-Repair-SqlDscServer [-MediaPath] <String> [-InstanceName] <String> [-Enu] [-Features] <String[]>
- [[-PBEngSvcAccount] <String>] [[-PBEngSvcPassword] <SecureString>] [[-PBEngSvcStartupType] <String>]
- [[-PBStartPortRange] <UInt16>] [[-PBEndPortRange] <UInt16>] [-PBScaleOut] [[-Timeout] <UInt32>] [-Force]
+Repair-SqlDscServer [-MediaPath] <String> [-InstanceName] <String> [-Enu] [[-PBEngSvcAccount] <String>]
+ [[-PBEngSvcPassword] <SecureString>] [[-PBEngSvcStartupType] <String>] [[-PBStartPortRange] <UInt16>]
+ [[-PBEndPortRange] <UInt16>] [-PBScaleOut] [[-Timeout] <UInt32>] [-Force] 
  [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
@@ -21,10 +21,10 @@ link points to SQL Server command line setup documentation.
 
 ### EXAMPLE 1
 ```
-Repair-SqlDscServer -InstanceName 'MyInstance' -Features 'SQLENGINE' -MediaPath 'E:\'
+Repair-SqlDscServer -InstanceName 'MyInstance' -MediaPath 'E:\'
 ```
 
-Repairs the database engine of the instance 'MyInstance'.
+Repairs all installed features of the instance 'MyInstance'.
 
 ## PARAMETERS
 
@@ -39,21 +39,6 @@ Aliases:
 Required: False
 Position: Named
 Default value: False
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -Features
-See the notes section for more information.
-
-```yaml
-Type: String[]
-Parameter Sets: (All)
-Aliases:
-
-Required: True
-Position: 3
-Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
@@ -116,7 +101,7 @@ Parameter Sets: (All)
 Aliases:
 
 Required: False
-Position: 8
+Position: 7
 Default value: 0
 Accept pipeline input: False
 Accept wildcard characters: False
@@ -131,7 +116,7 @@ Parameter Sets: (All)
 Aliases:
 
 Required: False
-Position: 4
+Position: 3
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
@@ -146,7 +131,7 @@ Parameter Sets: (All)
 Aliases:
 
 Required: False
-Position: 5
+Position: 4
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
@@ -161,7 +146,7 @@ Parameter Sets: (All)
 Aliases:
 
 Required: False
-Position: 6
+Position: 5
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
@@ -191,7 +176,7 @@ Parameter Sets: (All)
 Aliases:
 
 Required: False
-Position: 7
+Position: 6
 Default value: 0
 Accept pipeline input: False
 Accept wildcard characters: False
@@ -210,7 +195,7 @@ Parameter Sets: (All)
 Aliases:
 
 Required: False
-Position: 9
+Position: 8
 Default value: 7200
 Accept pipeline input: False
 Accept wildcard characters: False
@@ -260,6 +245,15 @@ The parameters are intentionally not described since it would take a lot
 of effort to keep them up to date.
 Instead there is a link that points to
 the SQL Server command line setup documentation which will stay relevant.
+
+SQL Server Repair action does not accept the FEATURES parameter.
+Although
+Microsoft's documentation lists /FEATURES as required for the Repair action,
+the actual SQL Server setup executable (tested with SQL Server 2017 and
+SQL Server 2022) rejects this parameter with the error: "The setting
+'FEATURES' is not allowed when the value of setting 'ACTION' is 'Repair'."
+SQL Server automatically repairs all installed features during a repair
+operation.
 
 ## RELATED LINKS
 
