@@ -76,9 +76,10 @@ Install-SqlDscServer [-Install] [-AcceptLicensingTerms] [-SuppressPrivacyStateme
 ```
 Install-SqlDscServer [-PrepareImage] [-AcceptLicensingTerms] [-IAcknowledgeEntCalLimits] -MediaPath <String>
  [-Enu] [-UpdateEnabled] [-UpdateSource <String>] -Features <String[]> [-InstallSharedDir <String>]
- [-InstanceDir <String>] -InstanceId <String> [-PBEngSvcAccount <String>] [-PBEngSvcPassword <SecureString>]
- [-PBEngSvcStartupType <String>] [-PBStartPortRange <UInt16>] [-PBEndPortRange <UInt16>] [-PBScaleOut]
- [-Timeout <UInt32>] [-Force] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-InstallSharedWowDir <String>] [-InstanceDir <String>] [-InstanceId <String>] [-PBEngSvcAccount <String>]
+ [-PBEngSvcPassword <SecureString>] [-PBEngSvcStartupType <String>] [-PBStartPortRange <UInt16>]
+ [-PBEndPortRange <UInt16>] [-PBScaleOut] [-Timeout <UInt32>] [-Force] 
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### Upgrade
@@ -1024,7 +1025,7 @@ See the notes section for more information.
 
 ```yaml
 Type: String
-Parameter Sets: InstallRole, Install, InstallFailoverCluster, PrepareFailoverCluster
+Parameter Sets: InstallRole, Install, PrepareImage, InstallFailoverCluster, PrepareFailoverCluster
 Aliases:
 
 Required: False
@@ -1081,22 +1082,10 @@ See the notes section for more information.
 
 ```yaml
 Type: String
-Parameter Sets: InstallRole, Install, Upgrade, InstallFailoverCluster, PrepareFailoverCluster
+Parameter Sets: InstallRole, Install, PrepareImage, Upgrade, InstallFailoverCluster, PrepareFailoverCluster
 Aliases:
 
 Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-```yaml
-Type: String
-Parameter Sets: PrepareImage
-Aliases:
-
-Required: True
 Position: Named
 Default value: None
 Accept pipeline input: False

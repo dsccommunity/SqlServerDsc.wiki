@@ -33,7 +33,7 @@ link points to SQL Server command line setup documentation.
 
 ### EXAMPLE 1
 ```
-Complete-SqlDscImage -AcceptLicensingTerms -MediaPath 'E:\'
+Complete-SqlDscImage -AcceptLicensingTerms -MediaPath 'E:\' -InstanceId 'MSSQLSERVER' -SqlSvcAccount 'NT Service\MSSQLSERVER' -AgtSvcAccount 'NT Service\MSSQLSERVER'
 ```
 
 Completes the image installation of the SQL Server default instance that
