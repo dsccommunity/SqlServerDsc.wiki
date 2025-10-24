@@ -39,6 +39,7 @@
 - [Get-SqlDscServerPermission](Get‑SqlDscServerPermission)
 - [Get-SqlDscServerProtocol](Get‑SqlDscServerProtocol)
 - [Get-SqlDscServerProtocolName](Get‑SqlDscServerProtocolName)
+- [Get-SqlDscSetupLog](Get‑SqlDscSetupLog)
 - [Get-SqlDscStartupParameter](Get‑SqlDscStartupParameter)
 - [Get-SqlDscTraceFlag](Get‑SqlDscTraceFlag)
 - [Grant-SqlDscServerPermission](Grant‑SqlDscServerPermission)
