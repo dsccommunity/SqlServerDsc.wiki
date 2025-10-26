@@ -46,8 +46,8 @@ Uninstalls SQL Server Reporting Services and returns the setup exit code.
 ## PARAMETERS
 
 ### -Force
-If specified the command will not ask for confirmation.
-Same as if Confirm:$false
+Specifies whether the command will not ask for confirmation.
+Same as if '-Confirm:$false'
 is used.
 
 ```yaml
@@ -97,7 +97,7 @@ Accept wildcard characters: False
 ```
 
 ### -PassThru
-If specified the command will return the setup process exit code.
+Specifies whether the command will return the setup process exit code.
 
 ```yaml
 Type: SwitchParameter
@@ -112,7 +112,7 @@ Accept wildcard characters: False
 ```
 
 ### -SuppressRestart
-Suppresses the restart of the computer after the uninstallation is finished.
+Specifies whether to suppress the restart of the computer after the uninstallation is finished.
 By default the computer is restarted after the uninstallation is finished.
 
 ```yaml

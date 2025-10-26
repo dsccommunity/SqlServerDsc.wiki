@@ -157,7 +157,7 @@ Accept wildcard characters: False
 ```
 
 ### -PassThru
-If specified, the created operator object will be returned.
+Specifies whether the created operator object will be returned.
 
 ```yaml
 Type: SwitchParameter

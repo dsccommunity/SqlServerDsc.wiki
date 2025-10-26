@@ -119,7 +119,7 @@ Accept wildcard characters: False
 ```
 
 ### -PassThru
-If specified, the updated alert object will be returned.
+Specifies whether the updated alert object will be returned.
 
 ```yaml
 Type: SwitchParameter

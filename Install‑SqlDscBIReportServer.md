@@ -54,7 +54,8 @@ Installs Power BI Report Server with default settings and returns the setup exit
 ## PARAMETERS
 
 ### -AcceptLicensingTerms
-Required parameter to be able to run unattended install.
+Specifies that the acceptance of all license terms and notices for the
+specified features is required to be able to run unattended install.
 By specifying this
 parameter you acknowledge the acceptance of all license terms and notices for
 the specified features, the terms and notices that the setup executable
@@ -90,7 +91,7 @@ Accept wildcard characters: False
 ```
 
 ### -EditionUpgrade
-Upgrades the edition of the installed product.
+Specifies whether to upgrade the edition of the installed product.
 Requires that either the
 ProductKey or the Edition parameter is also assigned.
 By default no edition
@@ -109,7 +110,7 @@ Accept wildcard characters: False
 ```
 
 ### -Force
-If specified the command will not ask for confirmation.
+Specifies whether the command will not ask for confirmation.
 Same as if Confirm:$false
 is used.
 
@@ -180,7 +181,7 @@ Accept wildcard characters: False
 ```
 
 ### -PassThru
-If specified the command will return the setup process exit code.
+Specifies whether the command will return the setup process exit code.
 
 ```yaml
 Type: SwitchParameter
@@ -212,7 +213,7 @@ Accept wildcard characters: False
 ```
 
 ### -SuppressRestart
-Suppresses the restart of the computer after the installation is finished.
+Specifies whether to suppress the restart of the computer after the installation is finished.
 By default the computer is restarted after the installation is finished.
 
 ```yaml

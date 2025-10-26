@@ -81,6 +81,7 @@
 - [Test-SqlDscAgentAlertProperty](Test‑SqlDscAgentAlertProperty)
 - [Test-SqlDscConfigurationOption](Test‑SqlDscConfigurationOption)
 - [Test-SqlDscDatabase](Test‑SqlDscDatabase)
+- [Test-SqlDscDatabaseProperty](Test‑SqlDscDatabaseProperty)
 - [Test-SqlDscIsAgentAlert](Test‑SqlDscIsAgentAlert)
 - [Test-SqlDscIsAgentOperator](Test‑SqlDscIsAgentOperator)
 - [Test-SqlDscIsDatabasePrincipal](Test‑SqlDscIsDatabasePrincipal)

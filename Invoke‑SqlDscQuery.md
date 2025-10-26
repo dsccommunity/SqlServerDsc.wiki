@@ -105,7 +105,7 @@ Accept wildcard characters: False
 ```
 
 ### -Encrypt
-Specifies if encryption should be used.
+Specifies whether encryption should be used.
 
 ```yaml
 Type: SwitchParameter
@@ -171,7 +171,7 @@ Accept wildcard characters: False
 ```
 
 ### -PassThru
-Specifies if the command should return any result the query might return.
+Specifies whether the command should return any result the query might return.
 
 ```yaml
 Type: SwitchParameter
@@ -186,7 +186,7 @@ Accept wildcard characters: False
 ```
 
 ### -Query
-The query string to execute.
+Specifies the query string to execute.
 
 ```yaml
 Type: String
@@ -201,7 +201,7 @@ Accept wildcard characters: False
 ```
 
 ### -RedactText
-One or more text strings to redact from the query when verbose messages
+Specifies one or more text strings to redact from the query when verbose messages
 are written to the console.
 Strings will be escaped so they will not
 be interpreted as regular expressions (RegEx).
@@ -219,7 +219,7 @@ Accept wildcard characters: False
 ```
 
 ### -ServerName
-Specifies the server name where the instance exist.
+Specifies the server name where the instance exists.
 
 ```yaml
 Type: String
@@ -249,7 +249,7 @@ Accept wildcard characters: False
 ```
 
 ### -StatementTimeout
-Set the query StatementTimeout in seconds.
+Specifies the query StatementTimeout in seconds.
 Default 600 seconds (10 minutes).
 
 ```yaml
