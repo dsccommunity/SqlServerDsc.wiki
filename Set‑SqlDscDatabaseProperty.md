@@ -26,12 +26,12 @@ Set-SqlDscDatabaseProperty -ServerObject <Server> -Name <String> [-Refresh]
  [-TransformNoiseWords <Boolean>] [-Trustworthy <Boolean>] [-ChangeTrackingRetentionPeriod <Int32>]
  [-DefaultFullTextLanguage <Int32>] [-DefaultLanguage <Int32>] [-MaxDop <Int32>] [-MaxDopForSecondary <Int32>]
  [-MirroringRedoQueueMaxSize <Int32>] [-MirroringTimeout <Int32>] [-TargetRecoveryTime <Int32>]
- [-TwoDigitYearCutoff <Int32>] [-MaxSizeInBytes <Double>] [-AzureServiceObjective <String>]
- [-Collation <String>] [-DatabaseSnapshotBaseName <String>] [-DefaultSchema <String>]
- [-FilestreamDirectoryName <String>] [-MirroringPartner <String>] [-MirroringPartnerInstance <String>]
- [-MirroringWitness <String>] [-PersistentVersionStoreFileGroup <String>] [-PrimaryFilePath <String>]
+ [-TwoDigitYearCutoff <Int32>] [-MaxSizeInBytes <Double>] [-Collation <String>]
+ [-DatabaseSnapshotBaseName <String>] [-DefaultSchema <String>] [-FilestreamDirectoryName <String>]
+ [-MirroringPartner <String>] [-MirroringPartnerInstance <String>] [-MirroringWitness <String>]
+ [-PersistentVersionStoreFileGroup <String>] [-PrimaryFilePath <String>]
  [-RemoteDataArchiveCredential <String>] [-RemoteDataArchiveEndpoint <String>]
- [-RemoteDataArchiveLinkedServer <String>] [-RemoteDatabaseName <String>] [-AzureEdition <String>]
+ [-RemoteDataArchiveLinkedServer <String>] [-RemoteDatabaseName <String>]
  [-ChangeTrackingRetentionPeriodUnits <RetentionPeriodUnits>] [-CompatibilityLevel <CompatibilityLevel>]
  [-ContainmentType <ContainmentType>] [-DelayedDurability <DelayedDurability>]
  [-FilestreamNonTransactedAccess <FilestreamNonTransactedAccessType>]
@@ -62,12 +62,12 @@ Set-SqlDscDatabaseProperty -DatabaseObject <Database> [-AcceleratedRecoveryEnabl
  [-TransformNoiseWords <Boolean>] [-Trustworthy <Boolean>] [-ChangeTrackingRetentionPeriod <Int32>]
  [-DefaultFullTextLanguage <Int32>] [-DefaultLanguage <Int32>] [-MaxDop <Int32>] [-MaxDopForSecondary <Int32>]
  [-MirroringRedoQueueMaxSize <Int32>] [-MirroringTimeout <Int32>] [-TargetRecoveryTime <Int32>]
- [-TwoDigitYearCutoff <Int32>] [-MaxSizeInBytes <Double>] [-AzureServiceObjective <String>]
- [-Collation <String>] [-DatabaseSnapshotBaseName <String>] [-DefaultSchema <String>]
- [-FilestreamDirectoryName <String>] [-MirroringPartner <String>] [-MirroringPartnerInstance <String>]
- [-MirroringWitness <String>] [-PersistentVersionStoreFileGroup <String>] [-PrimaryFilePath <String>]
+ [-TwoDigitYearCutoff <Int32>] [-MaxSizeInBytes <Double>] [-Collation <String>]
+ [-DatabaseSnapshotBaseName <String>] [-DefaultSchema <String>] [-FilestreamDirectoryName <String>]
+ [-MirroringPartner <String>] [-MirroringPartnerInstance <String>] [-MirroringWitness <String>]
+ [-PersistentVersionStoreFileGroup <String>] [-PrimaryFilePath <String>]
  [-RemoteDataArchiveCredential <String>] [-RemoteDataArchiveEndpoint <String>]
- [-RemoteDataArchiveLinkedServer <String>] [-RemoteDatabaseName <String>] [-AzureEdition <String>]
+ [-RemoteDataArchiveLinkedServer <String>] [-RemoteDatabaseName <String>]
  [-ChangeTrackingRetentionPeriodUnits <RetentionPeriodUnits>] [-CompatibilityLevel <CompatibilityLevel>]
  [-ContainmentType <ContainmentType>] [-DelayedDurability <DelayedDurability>]
  [-FilestreamNonTransactedAccess <FilestreamNonTransactedAccessType>]
@@ -293,36 +293,6 @@ Aliases:
 Required: False
 Position: Named
 Default value: False
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -AzureEdition
-Specifies the Azure SQL Database edition (e.g., Basic/Standard/Premium/GeneralPurpose/BusinessCritical).
-
-```yaml
-Type: String
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -AzureServiceObjective
-Specifies the Azure SQL Database service objective (e.g., S3, P1, GP_Gen5_4).
-
-```yaml
-Type: String
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: Named
-Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
@@ -1467,6 +1437,10 @@ This property is marked as ReadOnlyAfterCreation in the SMO Database
 There are some database properties that require method calls instead of direct
 property assignment and will be supported through separate commands, e.g.
 `Set-SqlDscDatabaseDefaultFileGroup`.
+
+Azure SQL Database service tier and service objective changes should be managed
+using Azure management cmdlets (e.g., `Set-AzSqlDatabase` with `-Edition` and
+`-RequestedServiceObjectiveName` parameters) rather than through SMO.
 
 ## RELATED LINKS
 
