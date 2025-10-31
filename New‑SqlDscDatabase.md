@@ -5,8 +5,9 @@ Creates a new database in a SQL Server Database Engine instance.
 
 ```
 New-SqlDscDatabase [-ServerObject] <Server> [-Name] <String> [[-Collation] <String>]
- [[-CompatibilityLevel] <String>] [[-RecoveryModel] <String>] [[-OwnerName] <String>] [-Force] [-Refresh]
- [-WhatIf] [-Confirm] [<CommonParameters>]
+ [[-CatalogCollation] <CatalogCollationType>] [[-CompatibilityLevel] <String>] [[-RecoveryModel] <String>]
+ [[-OwnerName] <String>] [-Force] [-Refresh] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -32,6 +33,27 @@ Creates a new database named **MyDatabase** with the specified collation and rec
 without prompting for confirmation.
 
 ## PARAMETERS
+
+### -CatalogCollation
+Specifies the collation type for the system catalog.
+Valid values are
+DATABASE_DEFAULT and SQL_Latin1_General_CP1_CI_AS.
+This property can
+only be set during database creation and cannot be modified afterward.
+This parameter requires SQL Server 2019 (version 15) or later.
+
+```yaml
+Type: CatalogCollationType
+Parameter Sets: (All)
+Aliases:
+Accepted values: DatabaseDefault, ContainedDatabaseFixedCollation, SQLLatin1GeneralCP1CIAS
+
+Required: False
+Position: 4
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
 
 ### -Collation
 The name of the SQL collation to use for the new database.
@@ -59,7 +81,7 @@ Parameter Sets: (All)
 Aliases:
 
 Required: False
-Position: 4
+Position: 5
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
@@ -104,7 +126,7 @@ Parameter Sets: (All)
 Aliases:
 
 Required: False
-Position: 6
+Position: 7
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
@@ -120,7 +142,7 @@ Parameter Sets: (All)
 Aliases:
 
 Required: False
-Position: 5
+Position: 6
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False

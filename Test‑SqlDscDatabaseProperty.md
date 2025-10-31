@@ -6,10 +6,10 @@ in the desired state.
 
 ### ServerObjectSet (Default)
 ```
-Test-SqlDscDatabaseProperty -ServerObject <Server> -Name <String> [-AcceleratedRecoveryEnabled <Boolean>]
- [-ActiveDirectory <Boolean>] [-AnsiNullDefault <Boolean>] [-AnsiNullsEnabled <Boolean>]
- [-AnsiPaddingEnabled <Boolean>] [-AnsiWarningsEnabled <Boolean>] [-ArithmeticAbortEnabled <Boolean>]
- [-AutoClose <Boolean>] [-AutoCreateIncrementalStatisticsEnabled <Boolean>]
+Test-SqlDscDatabaseProperty -ServerObject <Server> -Name <String> [-Refresh]
+ [-AcceleratedRecoveryEnabled <Boolean>] [-ActiveDirectory <Boolean>] [-AnsiNullDefault <Boolean>]
+ [-AnsiNullsEnabled <Boolean>] [-AnsiPaddingEnabled <Boolean>] [-AnsiWarningsEnabled <Boolean>]
+ [-ArithmeticAbortEnabled <Boolean>] [-AutoClose <Boolean>] [-AutoCreateIncrementalStatisticsEnabled <Boolean>]
  [-AutoCreateStatisticsEnabled <Boolean>] [-AutoShrink <Boolean>] [-AutoUpdateStatisticsAsync <Boolean>]
  [-AutoUpdateStatisticsEnabled <Boolean>] [-BrokerEnabled <Boolean>] [-CaseSensitive <Boolean>]
  [-ChangeTrackingAutoCleanUp <Boolean>] [-ChangeTrackingEnabled <Boolean>]
@@ -2047,6 +2047,30 @@ Specifies whether a trigger is allowed to fire itself recursively.
 ```yaml
 Type: Boolean
 Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Refresh
+Specifies that the **ServerObject**'s databases should be refreshed before
+trying to get the database object.
+This is helpful when databases could have been
+modified outside of the **ServerObject**, for example through T-SQL.
+But
+on instances with a large amount of databases it might be better to make
+sure the **ServerObject** is recent enough.
+
+This parameter is only used when testing properties using **ServerObject** and
+**Name** parameters.
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: ServerObjectSet
 Aliases:
 
 Required: False
