@@ -3,15 +3,23 @@ Creates a new database in a SQL Server Database Engine instance.
 
 ## SYNTAX
 
+### Database (Default)
 ```
-New-SqlDscDatabase [-ServerObject] <Server> [-Name] <String> [[-Collation] <String>]
- [[-CatalogCollation] <CatalogCollationType>] [[-CompatibilityLevel] <String>] [[-RecoveryModel] <String>]
- [[-OwnerName] <String>] [-Force] [-Refresh] [-WhatIf] [-Confirm]
+New-SqlDscDatabase -ServerObject <Server> -Name <String> [-Collation <String>]
+ [-CatalogCollation <CatalogCollationType>] [-CompatibilityLevel <String>] [-RecoveryModel <String>]
+ [-OwnerName <String>] [-Force] [-Refresh] [-WhatIf] [-Confirm]
  [<CommonParameters>]
+```
+
+### Snapshot
+```
+New-SqlDscDatabase -ServerObject <Server> -Name <String> -DatabaseSnapshotBaseName <String> [-Force] [-Refresh]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
 This command creates a new database in a SQL Server Database Engine instance.
+It supports creating both regular databases and database snapshots.
 
 ## EXAMPLES
 
@@ -32,6 +40,15 @@ $serverObject | New-SqlDscDatabase -Name 'MyDatabase' -Collation 'SQL_Latin1_Gen
 Creates a new database named **MyDatabase** with the specified collation and recovery model
 without prompting for confirmation.
 
+### EXAMPLE 3
+```
+$serverObject = Connect-SqlDscDatabaseEngine -InstanceName 'MyInstance'
+$serverObject | New-SqlDscDatabase -Name 'MyDatabaseSnapshot' -DatabaseSnapshotBaseName 'MyDatabase' -Force
+```
+
+Creates a database snapshot named **MyDatabaseSnapshot** from the source database **MyDatabase**
+without prompting for confirmation.
+
 ## PARAMETERS
 
 ### -CatalogCollation
@@ -44,12 +61,12 @@ This parameter requires SQL Server 2019 (version 15) or later.
 
 ```yaml
 Type: CatalogCollationType
-Parameter Sets: (All)
+Parameter Sets: Database
 Aliases:
 Accepted values: DatabaseDefault, ContainedDatabaseFixedCollation, SQLLatin1GeneralCP1CIAS
 
 Required: False
-Position: 4
+Position: Named
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
@@ -61,11 +78,11 @@ Default value is server collation.
 
 ```yaml
 Type: String
-Parameter Sets: (All)
+Parameter Sets: Database
 Aliases:
 
 Required: False
-Position: 3
+Position: Named
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
@@ -77,11 +94,29 @@ Default value is server version.
 
 ```yaml
 Type: String
-Parameter Sets: (All)
+Parameter Sets: Database
 Aliases:
 
 Required: False
-Position: 5
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -DatabaseSnapshotBaseName
+Specifies the name of the source database from which to create a snapshot.
+When this parameter is specified, a database snapshot will be created instead
+of a regular database.
+The snapshot name is specified in the Name parameter.
+
+```yaml
+Type: String
+Parameter Sets: Snapshot
+Aliases:
+
+Required: True
+Position: Named
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
@@ -111,7 +146,7 @@ Parameter Sets: (All)
 Aliases:
 
 Required: True
-Position: 2
+Position: Named
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
@@ -122,11 +157,11 @@ Specifies the name of the login that should be the owner of the database.
 
 ```yaml
 Type: String
-Parameter Sets: (All)
+Parameter Sets: Database
 Aliases:
 
 Required: False
-Position: 7
+Position: Named
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
@@ -138,11 +173,11 @@ Default value is Full.
 
 ```yaml
 Type: String
-Parameter Sets: (All)
+Parameter Sets: Database
 Aliases:
 
 Required: False
-Position: 6
+Position: Named
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
@@ -178,7 +213,7 @@ Parameter Sets: (All)
 Aliases:
 
 Required: True
-Position: 1
+Position: Named
 Default value: None
 Accept pipeline input: True (ByValue)
 Accept wildcard characters: False

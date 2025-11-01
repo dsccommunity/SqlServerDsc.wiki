@@ -26,10 +26,9 @@ Set-SqlDscDatabaseProperty -ServerObject <Server> -Name <String> [-Refresh]
  [-TransformNoiseWords <Boolean>] [-Trustworthy <Boolean>] [-ChangeTrackingRetentionPeriod <Int32>]
  [-DefaultFullTextLanguage <Int32>] [-DefaultLanguage <Int32>] [-MaxDop <Int32>] [-MaxDopForSecondary <Int32>]
  [-MirroringRedoQueueMaxSize <Int32>] [-MirroringTimeout <Int32>] [-TargetRecoveryTime <Int32>]
- [-TwoDigitYearCutoff <Int32>] [-MaxSizeInBytes <Double>] [-Collation <String>]
- [-DatabaseSnapshotBaseName <String>] [-DefaultSchema <String>] [-FilestreamDirectoryName <String>]
- [-MirroringPartner <String>] [-MirroringPartnerInstance <String>] [-MirroringWitness <String>]
- [-PersistentVersionStoreFileGroup <String>] [-PrimaryFilePath <String>]
+ [-TwoDigitYearCutoff <Int32>] [-MaxSizeInBytes <Double>] [-Collation <String>] [-DefaultSchema <String>]
+ [-FilestreamDirectoryName <String>] [-MirroringPartner <String>] [-MirroringPartnerInstance <String>]
+ [-MirroringWitness <String>] [-PersistentVersionStoreFileGroup <String>] [-PrimaryFilePath <String>]
  [-RemoteDataArchiveCredential <String>] [-RemoteDataArchiveEndpoint <String>]
  [-RemoteDataArchiveLinkedServer <String>] [-RemoteDatabaseName <String>]
  [-ChangeTrackingRetentionPeriodUnits <RetentionPeriodUnits>] [-CompatibilityLevel <CompatibilityLevel>]
@@ -62,10 +61,9 @@ Set-SqlDscDatabaseProperty -DatabaseObject <Database> [-AcceleratedRecoveryEnabl
  [-TransformNoiseWords <Boolean>] [-Trustworthy <Boolean>] [-ChangeTrackingRetentionPeriod <Int32>]
  [-DefaultFullTextLanguage <Int32>] [-DefaultLanguage <Int32>] [-MaxDop <Int32>] [-MaxDopForSecondary <Int32>]
  [-MirroringRedoQueueMaxSize <Int32>] [-MirroringTimeout <Int32>] [-TargetRecoveryTime <Int32>]
- [-TwoDigitYearCutoff <Int32>] [-MaxSizeInBytes <Double>] [-Collation <String>]
- [-DatabaseSnapshotBaseName <String>] [-DefaultSchema <String>] [-FilestreamDirectoryName <String>]
- [-MirroringPartner <String>] [-MirroringPartnerInstance <String>] [-MirroringWitness <String>]
- [-PersistentVersionStoreFileGroup <String>] [-PrimaryFilePath <String>]
+ [-TwoDigitYearCutoff <Int32>] [-MaxSizeInBytes <Double>] [-Collation <String>] [-DefaultSchema <String>]
+ [-FilestreamDirectoryName <String>] [-MirroringPartner <String>] [-MirroringPartnerInstance <String>]
+ [-MirroringWitness <String>] [-PersistentVersionStoreFileGroup <String>] [-PrimaryFilePath <String>]
  [-RemoteDataArchiveCredential <String>] [-RemoteDataArchiveEndpoint <String>]
  [-RemoteDataArchiveLinkedServer <String>] [-RemoteDatabaseName <String>]
  [-ChangeTrackingRetentionPeriodUnits <RetentionPeriodUnits>] [-CompatibilityLevel <CompatibilityLevel>]
@@ -476,21 +474,6 @@ Aliases:
 Required: False
 Position: Named
 Default value: False
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -DatabaseSnapshotBaseName
-Specifies the base name of the source database from which this database snapshot was created.
-
-```yaml
-Type: String
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: Named
-Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
@@ -1433,6 +1416,13 @@ using this command:
 This property is marked as ReadOnlyAfterCreation in the SMO Database
   class and can only be set during database creation (e.g., using `New-SqlDscDatabase`
   or CREATE DATABASE statements).
+
+- **DatabaseSnapshotBaseName**: The base name of the source database for a database
+  snapshot.
+This property is marked as ReadOnlyAfterCreation in the SMO Database
+  class.
+To create database snapshots, use the `New-SqlDscDatabaseSnapshot` or
+  `New-SqlDscDatabase` command with the `-DatabaseSnapshotBaseName` parameter.
 
 There are some database properties that require method calls instead of direct
 property assignment and will be supported through separate commands, e.g.
