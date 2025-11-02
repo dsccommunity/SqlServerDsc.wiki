@@ -26,7 +26,7 @@ Set-SqlDscDatabaseProperty -ServerObject <Server> -Name <String> [-Refresh]
  [-TransformNoiseWords <Boolean>] [-Trustworthy <Boolean>] [-ChangeTrackingRetentionPeriod <Int32>]
  [-DefaultFullTextLanguage <Int32>] [-DefaultLanguage <Int32>] [-MaxDop <Int32>] [-MaxDopForSecondary <Int32>]
  [-MirroringRedoQueueMaxSize <Int32>] [-MirroringTimeout <Int32>] [-TargetRecoveryTime <Int32>]
- [-TwoDigitYearCutoff <Int32>] [-MaxSizeInBytes <Double>] [-Collation <String>] [-DefaultSchema <String>]
+ [-TwoDigitYearCutoff <Int32>] [-MaxSizeInBytes <Double>] [-Collation <String>]
  [-FilestreamDirectoryName <String>] [-MirroringPartner <String>] [-MirroringPartnerInstance <String>]
  [-MirroringWitness <String>] [-PersistentVersionStoreFileGroup <String>] [-PrimaryFilePath <String>]
  [-RemoteDataArchiveCredential <String>] [-RemoteDataArchiveEndpoint <String>]
@@ -61,7 +61,7 @@ Set-SqlDscDatabaseProperty -DatabaseObject <Database> [-AcceleratedRecoveryEnabl
  [-TransformNoiseWords <Boolean>] [-Trustworthy <Boolean>] [-ChangeTrackingRetentionPeriod <Int32>]
  [-DefaultFullTextLanguage <Int32>] [-DefaultLanguage <Int32>] [-MaxDop <Int32>] [-MaxDopForSecondary <Int32>]
  [-MirroringRedoQueueMaxSize <Int32>] [-MirroringTimeout <Int32>] [-TargetRecoveryTime <Int32>]
- [-TwoDigitYearCutoff <Int32>] [-MaxSizeInBytes <Double>] [-Collation <String>] [-DefaultSchema <String>]
+ [-TwoDigitYearCutoff <Int32>] [-MaxSizeInBytes <Double>] [-Collation <String>]
  [-FilestreamDirectoryName <String>] [-MirroringPartner <String>] [-MirroringPartnerInstance <String>]
  [-MirroringWitness <String>] [-PersistentVersionStoreFileGroup <String>] [-PrimaryFilePath <String>]
  [-RemoteDataArchiveCredential <String>] [-RemoteDataArchiveEndpoint <String>]
@@ -534,21 +534,6 @@ Aliases:
 Required: False
 Position: Named
 Default value: 0
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -DefaultSchema
-Specifies the default schema name for users without an explicit default schema.
-
-```yaml
-Type: String
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: Named
-Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
