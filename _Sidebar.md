@@ -2,6 +2,7 @@
 
 ### Commands
 
+- [Add-SqlDscFileGroup](Add‑SqlDscFileGroup)
 - [Add-SqlDscNode](Add‑SqlDscNode)
 - [Add-SqlDscTraceFlag](Add‑SqlDscTraceFlag)
 - [Assert-SqlDscAgentOperator](Assert‑SqlDscAgentOperator)
@@ -12,7 +13,9 @@
 - [ConvertFrom-SqlDscDatabasePermission](ConvertFrom‑SqlDscDatabasePermission)
 - [ConvertFrom-SqlDscServerPermission](ConvertFrom‑SqlDscServerPermission)
 - [ConvertTo-SqlDscDatabasePermission](ConvertTo‑SqlDscDatabasePermission)
+- [ConvertTo-SqlDscDataFile](ConvertTo‑SqlDscDataFile)
 - [ConvertTo-SqlDscEditionName](ConvertTo‑SqlDscEditionName)
+- [ConvertTo-SqlDscFileGroup](ConvertTo‑SqlDscFileGroup)
 - [ConvertTo-SqlDscServerPermission](ConvertTo‑SqlDscServerPermission)
 - [Deny-SqlDscServerPermission](Deny‑SqlDscServerPermission)
 - [Disable-SqlDscAgentOperator](Disable‑SqlDscAgentOperator)
@@ -54,6 +57,9 @@
 - [New-SqlDscAgentOperator](New‑SqlDscAgentOperator)
 - [New-SqlDscAudit](New‑SqlDscAudit)
 - [New-SqlDscDatabase](New‑SqlDscDatabase)
+- [New-SqlDscDatabaseSnapshot](New‑SqlDscDatabaseSnapshot)
+- [New-SqlDscDataFile](New‑SqlDscDataFile)
+- [New-SqlDscFileGroup](New‑SqlDscFileGroup)
 - [New-SqlDscLogin](New‑SqlDscLogin)
 - [New-SqlDscRole](New‑SqlDscRole)
 - [Remove-SqlDscAgentAlert](Remove‑SqlDscAgentAlert)

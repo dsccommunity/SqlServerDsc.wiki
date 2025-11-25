@@ -7,14 +7,15 @@ Creates a new database in a SQL Server Database Engine instance.
 ```
 New-SqlDscDatabase -ServerObject <Server> -Name <String> [-Collation <String>]
  [-CatalogCollation <CatalogCollationType>] [-CompatibilityLevel <String>] [-RecoveryModel <String>]
- [-OwnerName <String>] [-Force] [-Refresh] [-WhatIf] [-Confirm]
- [<CommonParameters>]
+ [-OwnerName <String>] [-FileGroup <DatabaseFileGroupSpec[]>] [-Force] [-Refresh]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### Snapshot
 ```
-New-SqlDscDatabase -ServerObject <Server> -Name <String> -DatabaseSnapshotBaseName <String> [-Force] [-Refresh]
- [-WhatIf] [-Confirm] [<CommonParameters>]
+New-SqlDscDatabase -ServerObject <Server> -Name <String> -DatabaseSnapshotBaseName <String>
+ [-FileGroup <DatabaseFileGroupSpec[]>] [-Force] [-Refresh] [-WhatIf]
+ [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -48,6 +49,24 @@ $serverObject | New-SqlDscDatabase -Name 'MyDatabaseSnapshot' -DatabaseSnapshotB
 
 Creates a database snapshot named **MyDatabaseSnapshot** from the source database **MyDatabase**
 without prompting for confirmation.
+
+### EXAMPLE 4
+```
+$serverObject = Connect-SqlDscDatabaseEngine -InstanceName 'MyInstance'
+```
+
+$primaryFile = New-SqlDscDataFile -Name 'MyDatabase_Primary' -FileName 'D:\SQLData\MyDatabase.mdf' -Size 102400 -Growth 10240 -GrowthType 'KB' -IsPrimaryFile -AsSpec
+$primaryFileGroup = New-SqlDscFileGroup -Name 'PRIMARY' -Files @($primaryFile) -IsDefault $true -AsSpec
+
+$secondaryFile = New-SqlDscDataFile -Name 'MyDatabase_Secondary' -FileName 'E:\SQLData\MyDatabase.ndf' -Size 204800 -AsSpec
+$secondaryFileGroup = New-SqlDscFileGroup -Name 'SECONDARY' -Files @($secondaryFile) -AsSpec
+
+$serverObject | New-SqlDscDatabase -Name 'MyDatabase' -FileGroup @($primaryFileGroup, $secondaryFileGroup) -Force
+
+Creates a new database named **MyDatabase** with custom PRIMARY and SECONDARY file groups
+using specification objects created with the -AsSpec parameter.
+All properties are set
+directly via parameters without prompting for confirmation.
 
 ## PARAMETERS
 
@@ -116,6 +135,33 @@ Parameter Sets: Snapshot
 Aliases:
 
 Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -FileGroup
+Specifies an array of DatabaseFileGroupSpec objects that define the file groups
+and data files for the database.
+Each DatabaseFileGroupSpec contains the file group
+name and an array of DatabaseFileSpec objects for the data files.
+
+This parameter allows you to specify custom file and filegroup configurations
+before the database is created, avoiding the SMO limitation where DataFile objects
+require an existing database context.
+
+For database snapshots, the FileName in each DatabaseFileSpec must point to sparse
+file locations.
+For regular databases, this allows full control over PRIMARY and
+secondary file group configurations.
+
+```yaml
+Type: DatabaseFileGroupSpec[]
+Parameter Sets: (All)
+Aliases:
+
+Required: False
 Position: Named
 Default value: None
 Accept pipeline input: False
