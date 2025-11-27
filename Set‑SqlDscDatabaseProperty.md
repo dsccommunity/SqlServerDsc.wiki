@@ -14,12 +14,11 @@ Set-SqlDscDatabaseProperty -ServerObject <Server> -Name <String> [-Refresh]
  [-ChangeTrackingEnabled <Boolean>] [-CloseCursorsOnCommitEnabled <Boolean>]
  [-ConcatenateNullYieldsNull <Boolean>] [-DatabaseOwnershipChaining <Boolean>]
  [-DataRetentionEnabled <Boolean>] [-DateCorrelationOptimization <Boolean>] [-EncryptionEnabled <Boolean>]
- [-HonorBrokerPriority <Boolean>] [-IsFullTextEnabled <Boolean>] [-IsLedger <Boolean>]
- [-IsParameterizationForced <Boolean>] [-IsReadCommittedSnapshotOn <Boolean>] [-IsSqlDw <Boolean>]
- [-IsVarDecimalStorageFormatEnabled <Boolean>] [-LegacyCardinalityEstimation <Boolean>]
- [-LegacyCardinalityEstimationForSecondary <Boolean>] [-LocalCursorsDefault <Boolean>]
- [-NestedTriggersEnabled <Boolean>] [-NumericRoundAbortEnabled <Boolean>] [-ParameterSniffing <Boolean>]
- [-ParameterSniffingForSecondary <Boolean>] [-QueryOptimizerHotfixes <Boolean>]
+ [-HonorBrokerPriority <Boolean>] [-IsFullTextEnabled <Boolean>] [-IsParameterizationForced <Boolean>]
+ [-IsReadCommittedSnapshotOn <Boolean>] [-IsSqlDw <Boolean>] [-IsVarDecimalStorageFormatEnabled <Boolean>]
+ [-LegacyCardinalityEstimation <Boolean>] [-LegacyCardinalityEstimationForSecondary <Boolean>]
+ [-LocalCursorsDefault <Boolean>] [-NestedTriggersEnabled <Boolean>] [-NumericRoundAbortEnabled <Boolean>]
+ [-ParameterSniffing <Boolean>] [-ParameterSniffingForSecondary <Boolean>] [-QueryOptimizerHotfixes <Boolean>]
  [-QueryOptimizerHotfixesForSecondary <Boolean>] [-QuotedIdentifiersEnabled <Boolean>] [-ReadOnly <Boolean>]
  [-RecursiveTriggersEnabled <Boolean>] [-RemoteDataArchiveEnabled <Boolean>]
  [-RemoteDataArchiveUseFederatedServiceAccount <Boolean>] [-TemporalHistoryRetentionEnabled <Boolean>]
@@ -50,11 +49,11 @@ Set-SqlDscDatabaseProperty -DatabaseObject <Database> [-AcceleratedRecoveryEnabl
  [-CloseCursorsOnCommitEnabled <Boolean>] [-ConcatenateNullYieldsNull <Boolean>]
  [-DatabaseOwnershipChaining <Boolean>] [-DataRetentionEnabled <Boolean>]
  [-DateCorrelationOptimization <Boolean>] [-EncryptionEnabled <Boolean>] [-HonorBrokerPriority <Boolean>]
- [-IsFullTextEnabled <Boolean>] [-IsLedger <Boolean>] [-IsParameterizationForced <Boolean>]
- [-IsReadCommittedSnapshotOn <Boolean>] [-IsSqlDw <Boolean>] [-IsVarDecimalStorageFormatEnabled <Boolean>]
- [-LegacyCardinalityEstimation <Boolean>] [-LegacyCardinalityEstimationForSecondary <Boolean>]
- [-LocalCursorsDefault <Boolean>] [-NestedTriggersEnabled <Boolean>] [-NumericRoundAbortEnabled <Boolean>]
- [-ParameterSniffing <Boolean>] [-ParameterSniffingForSecondary <Boolean>] [-QueryOptimizerHotfixes <Boolean>]
+ [-IsFullTextEnabled <Boolean>] [-IsParameterizationForced <Boolean>] [-IsReadCommittedSnapshotOn <Boolean>]
+ [-IsSqlDw <Boolean>] [-IsVarDecimalStorageFormatEnabled <Boolean>] [-LegacyCardinalityEstimation <Boolean>]
+ [-LegacyCardinalityEstimationForSecondary <Boolean>] [-LocalCursorsDefault <Boolean>]
+ [-NestedTriggersEnabled <Boolean>] [-NumericRoundAbortEnabled <Boolean>] [-ParameterSniffing <Boolean>]
+ [-ParameterSniffingForSecondary <Boolean>] [-QueryOptimizerHotfixes <Boolean>]
  [-QueryOptimizerHotfixesForSecondary <Boolean>] [-QuotedIdentifiersEnabled <Boolean>] [-ReadOnly <Boolean>]
  [-RecursiveTriggersEnabled <Boolean>] [-RemoteDataArchiveEnabled <Boolean>]
  [-RemoteDataArchiveUseFederatedServiceAccount <Boolean>] [-TemporalHistoryRetentionEnabled <Boolean>]
@@ -632,21 +631,6 @@ Accept wildcard characters: False
 
 ### -IsFullTextEnabled
 Specifies whether full-text search is enabled.
-
-```yaml
-Type: Boolean
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: Named
-Default value: False
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -IsLedger
-Specifies whether the database is a ledger database.
 
 ```yaml
 Type: Boolean
@@ -1408,6 +1392,13 @@ This property is marked as ReadOnlyAfterCreation in the SMO Database
   class.
 To create database snapshots, use the `New-SqlDscDatabaseSnapshot` or
   `New-SqlDscDatabase` command with the `-DatabaseSnapshotBaseName` parameter.
+
+- **IsLedger**: Specifies whether the database is a ledger database.
+Ledger
+  status can only be set during database creation using the `New-SqlDscDatabase`
+  command with the `-IsLedger` parameter.
+Once a database is created, its ledger
+  status cannot be changed.
 
 There are some database properties that require method calls instead of direct
 property assignment and will be supported through separate commands, e.g.

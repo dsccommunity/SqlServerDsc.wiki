@@ -7,7 +7,7 @@ Creates a new database in a SQL Server Database Engine instance.
 ```
 New-SqlDscDatabase -ServerObject <Server> -Name <String> [-Collation <String>]
  [-CatalogCollation <CatalogCollationType>] [-CompatibilityLevel <String>] [-RecoveryModel <String>]
- [-OwnerName <String>] [-FileGroup <DatabaseFileGroupSpec[]>] [-Force] [-Refresh]
+ [-OwnerName <String>] [-IsLedger <Boolean>] [-FileGroup <DatabaseFileGroupSpec[]>] [-Force] [-Refresh]
  [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
@@ -174,6 +174,28 @@ Specifies that the database should be created without any confirmation.
 ```yaml
 Type: SwitchParameter
 Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -IsLedger
+Specifies whether to create a ledger database.
+Ledger databases provide
+tamper-evidence capabilities and are immutable once created.
+This parameter
+can only be set during database creation - ledger status cannot be changed
+after the database is created.
+This parameter requires SQL Server 2022
+(version 16) or later, or Azure SQL Database.
+
+```yaml
+Type: Boolean
+Parameter Sets: Database
 Aliases:
 
 Required: False
