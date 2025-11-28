@@ -10,6 +10,7 @@
 | **OwnerName** | Write | String | Specifies the name of the login that should be the owner of the database. | |
 | **RecoveryModel** | Write | String | The recovery model for the specified database. | `Simple`, `Full`, `BulkLogged` |
 | **ServerName** | Write | String | The host name of the _SQL Server_ to be configured. Default value is the current computer name. | |
+| **SnapshotIsolation** | Write | Boolean | Specifies whether snapshot isolation is enabled for the specified database. | |
 
 ## Description
 
