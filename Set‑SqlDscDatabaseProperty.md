@@ -5,25 +5,24 @@ Sets properties of a database in a SQL Server Database Engine instance.
 
 ### ServerObjectSet (Default)
 ```
-Set-SqlDscDatabaseProperty -ServerObject <Server> -Name <String> [-Refresh]
- [-AcceleratedRecoveryEnabled <Boolean>] [-AnsiNullDefault <Boolean>] [-AnsiNullsEnabled <Boolean>]
- [-AnsiPaddingEnabled <Boolean>] [-AnsiWarningsEnabled <Boolean>] [-ArithmeticAbortEnabled <Boolean>]
- [-AutoClose <Boolean>] [-AutoCreateIncrementalStatisticsEnabled <Boolean>]
- [-AutoCreateStatisticsEnabled <Boolean>] [-AutoShrink <Boolean>] [-AutoUpdateStatisticsAsync <Boolean>]
- [-AutoUpdateStatisticsEnabled <Boolean>] [-BrokerEnabled <Boolean>] [-ChangeTrackingAutoCleanUp <Boolean>]
- [-ChangeTrackingEnabled <Boolean>] [-CloseCursorsOnCommitEnabled <Boolean>]
- [-ConcatenateNullYieldsNull <Boolean>] [-DatabaseOwnershipChaining <Boolean>]
- [-DataRetentionEnabled <Boolean>] [-DateCorrelationOptimization <Boolean>] [-EncryptionEnabled <Boolean>]
- [-HonorBrokerPriority <Boolean>] [-IsFullTextEnabled <Boolean>] [-IsParameterizationForced <Boolean>]
- [-IsReadCommittedSnapshotOn <Boolean>] [-IsSqlDw <Boolean>] [-IsVarDecimalStorageFormatEnabled <Boolean>]
- [-LegacyCardinalityEstimation <Boolean>] [-LegacyCardinalityEstimationForSecondary <Boolean>]
- [-LocalCursorsDefault <Boolean>] [-NestedTriggersEnabled <Boolean>] [-NumericRoundAbortEnabled <Boolean>]
- [-ParameterSniffing <Boolean>] [-ParameterSniffingForSecondary <Boolean>] [-QueryOptimizerHotfixes <Boolean>]
- [-QueryOptimizerHotfixesForSecondary <Boolean>] [-QuotedIdentifiersEnabled <Boolean>] [-ReadOnly <Boolean>]
- [-RecursiveTriggersEnabled <Boolean>] [-RemoteDataArchiveEnabled <Boolean>]
- [-RemoteDataArchiveUseFederatedServiceAccount <Boolean>] [-TemporalHistoryRetentionEnabled <Boolean>]
- [-TransformNoiseWords <Boolean>] [-Trustworthy <Boolean>] [-ChangeTrackingRetentionPeriod <Int32>]
- [-DefaultFullTextLanguage <Int32>] [-DefaultLanguage <Int32>] [-MaxDop <Int32>] [-MaxDopForSecondary <Int32>]
+Set-SqlDscDatabaseProperty -ServerObject <Server> -Name <String> [-Refresh] [-AcceleratedRecoveryEnabled]
+ [-AnsiNullDefault] [-AnsiNullsEnabled] [-AnsiPaddingEnabled] [-AnsiWarningsEnabled] [-ArithmeticAbortEnabled]
+ [-AutoClose] [-AutoCreateIncrementalStatisticsEnabled] [-AutoCreateStatisticsEnabled] [-AutoShrink]
+ [-AutoUpdateStatisticsAsync] [-AutoUpdateStatisticsEnabled] [-BrokerEnabled] [-ChangeTrackingAutoCleanUp]
+ [-ChangeTrackingEnabled] [-CloseCursorsOnCommitEnabled] [-ConcatenateNullYieldsNull]
+ [-DatabaseOwnershipChaining] [-DataRetentionEnabled] [-DateCorrelationOptimization] [-EncryptionEnabled]
+ [-HonorBrokerPriority] [-IsFullTextEnabled] [-IsParameterizationForced] [-IsReadCommittedSnapshotOn]
+ [-IsSqlDw] [-IsVarDecimalStorageFormatEnabled]
+ [-LegacyCardinalityEstimation <DatabaseScopedConfigurationOnOff>]
+ [-LegacyCardinalityEstimationForSecondary <DatabaseScopedConfigurationOnOff>] [-LocalCursorsDefault]
+ [-NestedTriggersEnabled] [-NumericRoundAbortEnabled] [-ParameterSniffing <DatabaseScopedConfigurationOnOff>]
+ [-ParameterSniffingForSecondary <DatabaseScopedConfigurationOnOff>]
+ [-QueryOptimizerHotfixes <DatabaseScopedConfigurationOnOff>]
+ [-QueryOptimizerHotfixesForSecondary <DatabaseScopedConfigurationOnOff>] [-QuotedIdentifiersEnabled]
+ [-ReadOnly] [-RecursiveTriggersEnabled] [-RemoteDataArchiveEnabled]
+ [-RemoteDataArchiveUseFederatedServiceAccount] [-TemporalHistoryRetentionEnabled] [-TransformNoiseWords]
+ [-Trustworthy] [-ChangeTrackingRetentionPeriod <Int32>] [-DefaultFullTextLanguage <Int32>]
+ [-DefaultLanguage <Int32>] [-MaxDop <Int32>] [-MaxDopForSecondary <Int32>]
  [-MirroringRedoQueueMaxSize <Int32>] [-MirroringTimeout <Int32>] [-TargetRecoveryTime <Int32>]
  [-TwoDigitYearCutoff <Int32>] [-MaxSizeInBytes <Double>] [-Collation <String>]
  [-FilestreamDirectoryName <String>] [-MirroringPartner <String>] [-MirroringPartnerInstance <String>]
@@ -40,25 +39,24 @@ Set-SqlDscDatabaseProperty -ServerObject <Server> -Name <String> [-Refresh]
 
 ### DatabaseObjectSet
 ```
-Set-SqlDscDatabaseProperty -DatabaseObject <Database> [-AcceleratedRecoveryEnabled <Boolean>]
- [-AnsiNullDefault <Boolean>] [-AnsiNullsEnabled <Boolean>] [-AnsiPaddingEnabled <Boolean>]
- [-AnsiWarningsEnabled <Boolean>] [-ArithmeticAbortEnabled <Boolean>] [-AutoClose <Boolean>]
- [-AutoCreateIncrementalStatisticsEnabled <Boolean>] [-AutoCreateStatisticsEnabled <Boolean>]
- [-AutoShrink <Boolean>] [-AutoUpdateStatisticsAsync <Boolean>] [-AutoUpdateStatisticsEnabled <Boolean>]
- [-BrokerEnabled <Boolean>] [-ChangeTrackingAutoCleanUp <Boolean>] [-ChangeTrackingEnabled <Boolean>]
- [-CloseCursorsOnCommitEnabled <Boolean>] [-ConcatenateNullYieldsNull <Boolean>]
- [-DatabaseOwnershipChaining <Boolean>] [-DataRetentionEnabled <Boolean>]
- [-DateCorrelationOptimization <Boolean>] [-EncryptionEnabled <Boolean>] [-HonorBrokerPriority <Boolean>]
- [-IsFullTextEnabled <Boolean>] [-IsParameterizationForced <Boolean>] [-IsReadCommittedSnapshotOn <Boolean>]
- [-IsSqlDw <Boolean>] [-IsVarDecimalStorageFormatEnabled <Boolean>] [-LegacyCardinalityEstimation <Boolean>]
- [-LegacyCardinalityEstimationForSecondary <Boolean>] [-LocalCursorsDefault <Boolean>]
- [-NestedTriggersEnabled <Boolean>] [-NumericRoundAbortEnabled <Boolean>] [-ParameterSniffing <Boolean>]
- [-ParameterSniffingForSecondary <Boolean>] [-QueryOptimizerHotfixes <Boolean>]
- [-QueryOptimizerHotfixesForSecondary <Boolean>] [-QuotedIdentifiersEnabled <Boolean>] [-ReadOnly <Boolean>]
- [-RecursiveTriggersEnabled <Boolean>] [-RemoteDataArchiveEnabled <Boolean>]
- [-RemoteDataArchiveUseFederatedServiceAccount <Boolean>] [-TemporalHistoryRetentionEnabled <Boolean>]
- [-TransformNoiseWords <Boolean>] [-Trustworthy <Boolean>] [-ChangeTrackingRetentionPeriod <Int32>]
- [-DefaultFullTextLanguage <Int32>] [-DefaultLanguage <Int32>] [-MaxDop <Int32>] [-MaxDopForSecondary <Int32>]
+Set-SqlDscDatabaseProperty -DatabaseObject <Database> [-AcceleratedRecoveryEnabled] [-AnsiNullDefault]
+ [-AnsiNullsEnabled] [-AnsiPaddingEnabled] [-AnsiWarningsEnabled] [-ArithmeticAbortEnabled] [-AutoClose]
+ [-AutoCreateIncrementalStatisticsEnabled] [-AutoCreateStatisticsEnabled] [-AutoShrink]
+ [-AutoUpdateStatisticsAsync] [-AutoUpdateStatisticsEnabled] [-BrokerEnabled] [-ChangeTrackingAutoCleanUp]
+ [-ChangeTrackingEnabled] [-CloseCursorsOnCommitEnabled] [-ConcatenateNullYieldsNull]
+ [-DatabaseOwnershipChaining] [-DataRetentionEnabled] [-DateCorrelationOptimization] [-EncryptionEnabled]
+ [-HonorBrokerPriority] [-IsFullTextEnabled] [-IsParameterizationForced] [-IsReadCommittedSnapshotOn]
+ [-IsSqlDw] [-IsVarDecimalStorageFormatEnabled]
+ [-LegacyCardinalityEstimation <DatabaseScopedConfigurationOnOff>]
+ [-LegacyCardinalityEstimationForSecondary <DatabaseScopedConfigurationOnOff>] [-LocalCursorsDefault]
+ [-NestedTriggersEnabled] [-NumericRoundAbortEnabled] [-ParameterSniffing <DatabaseScopedConfigurationOnOff>]
+ [-ParameterSniffingForSecondary <DatabaseScopedConfigurationOnOff>]
+ [-QueryOptimizerHotfixes <DatabaseScopedConfigurationOnOff>]
+ [-QueryOptimizerHotfixesForSecondary <DatabaseScopedConfigurationOnOff>] [-QuotedIdentifiersEnabled]
+ [-ReadOnly] [-RecursiveTriggersEnabled] [-RemoteDataArchiveEnabled]
+ [-RemoteDataArchiveUseFederatedServiceAccount] [-TemporalHistoryRetentionEnabled] [-TransformNoiseWords]
+ [-Trustworthy] [-ChangeTrackingRetentionPeriod <Int32>] [-DefaultFullTextLanguage <Int32>]
+ [-DefaultLanguage <Int32>] [-MaxDop <Int32>] [-MaxDopForSecondary <Int32>]
  [-MirroringRedoQueueMaxSize <Int32>] [-MirroringTimeout <Int32>] [-TargetRecoveryTime <Int32>]
  [-TwoDigitYearCutoff <Int32>] [-MaxSizeInBytes <Double>] [-Collation <String>]
  [-FilestreamDirectoryName <String>] [-MirroringPartner <String>] [-MirroringPartnerInstance <String>]
@@ -99,7 +97,7 @@ Sets the recovery model of the database named **MyDatabase** to **Simple**.
 ```
 $serverObject = Connect-SqlDscDatabaseEngine -InstanceName 'MyInstance'
 $databaseObject = $serverObject | Get-SqlDscDatabase -Name 'MyDatabase'
-Set-SqlDscDatabaseProperty -DatabaseObject $databaseObject -ReadOnly $false -AutoClose $false
+Set-SqlDscDatabaseProperty -DatabaseObject $databaseObject -ReadOnly:$false -AutoClose:$false
 ```
 
 Sets multiple database properties at once using a database object.
@@ -107,7 +105,7 @@ Sets multiple database properties at once using a database object.
 ### EXAMPLE 3
 ```
 $serverObject = Connect-SqlDscDatabaseEngine -InstanceName 'MyInstance'
-Set-SqlDscDatabaseProperty -ServerObject $serverObject -Name 'MyDatabase' -CompatibilityLevel 'Version160' -Trustworthy $false -Force
+Set-SqlDscDatabaseProperty -ServerObject $serverObject -Name 'MyDatabase' -CompatibilityLevel 'Version160' -Trustworthy:$false -Force
 ```
 
 Sets the compatibility level and trustworthy property of the database without prompting for confirmation.
@@ -116,9 +114,10 @@ Sets the compatibility level and trustworthy property of the database without pr
 
 ### -AcceleratedRecoveryEnabled
 Specifies whether Accelerated Database Recovery (ADR) is enabled for the database.
+This parameter requires SQL Server 2019 (version 15) or later.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -133,7 +132,7 @@ Accept wildcard characters: False
 Specifies whether new columns allow NULL by default unless explicitly specified (when ON).
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -148,7 +147,7 @@ Accept wildcard characters: False
 Specifies whether comparisons to NULL follow ANSI SQL behavior (when ON, x = NULL yields UNKNOWN).
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -163,7 +162,7 @@ Accept wildcard characters: False
 Specifies whether padding for variable-length columns (e.g., CHAR/VARCHAR) follows ANSI rules.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -178,7 +177,7 @@ Accept wildcard characters: False
 Specifies whether ANSI warnings are generated for certain conditions (when ON, e.g., divide by zero).
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -193,7 +192,7 @@ Accept wildcard characters: False
 Specifies whether a query is terminated when an overflow or divide-by-zero error occurs.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -208,7 +207,7 @@ Accept wildcard characters: False
 Specifies whether the database closes after the last user exits.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -223,7 +222,7 @@ Accept wildcard characters: False
 Specifies whether creation of incremental statistics on partitioned tables is allowed.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -238,7 +237,7 @@ Accept wildcard characters: False
 Specifies whether single-column statistics are automatically created for query optimization.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -253,7 +252,7 @@ Accept wildcard characters: False
 Specifies whether the database automatically shrinks files when free space is detected.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -268,7 +267,7 @@ Accept wildcard characters: False
 Specifies whether statistics are updated asynchronously, allowing queries to proceed with old stats.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -283,7 +282,7 @@ Accept wildcard characters: False
 Specifies whether statistics are automatically updated when they are out-of-date.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -298,7 +297,7 @@ Accept wildcard characters: False
 Specifies whether Service Broker is enabled for the database.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -313,7 +312,7 @@ Accept wildcard characters: False
 Specifies whether automatic cleanup of change tracking information is enabled.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -328,7 +327,7 @@ Accept wildcard characters: False
 Specifies whether change tracking is enabled for the database.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -374,7 +373,7 @@ Accept wildcard characters: False
 Specifies whether open cursors are closed when a transaction is committed.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -420,7 +419,7 @@ Accept wildcard characters: False
 Specifies whether concatenation with NULL results in NULL (when ON).
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -466,7 +465,7 @@ Accept wildcard characters: False
 Specifies whether ownership chaining across objects within the database is enabled.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -479,9 +478,10 @@ Accept wildcard characters: False
 
 ### -DataRetentionEnabled
 Specifies whether SQL Server data retention policy is enabled at the database level.
+This parameter requires SQL Server 2017 (version 14) or later.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -496,7 +496,7 @@ Accept wildcard characters: False
 Specifies whether date correlation optimization is enabled to speed up temporal joins.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -557,7 +557,7 @@ Accept wildcard characters: False
 Specifies whether Transparent Data Encryption (TDE) is enabled.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -618,7 +618,7 @@ Accept wildcard characters: False
 Specifies whether honoring Service Broker conversation priority is enabled.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -633,7 +633,7 @@ Accept wildcard characters: False
 Specifies whether full-text search is enabled.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -648,7 +648,7 @@ Accept wildcard characters: False
 Specifies whether forced parameterization is enabled for the database.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -663,7 +663,7 @@ Accept wildcard characters: False
 Specifies whether READ_COMMITTED_SNAPSHOT isolation is ON.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -678,7 +678,7 @@ Accept wildcard characters: False
 Specifies whether the database is a SQL Data Warehouse database.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -693,7 +693,7 @@ Accept wildcard characters: False
 Specifies whether vardecimal compression is enabled.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -705,31 +705,35 @@ Accept wildcard characters: False
 ```
 
 ### -LegacyCardinalityEstimation
-Specifies whether the legacy cardinality estimator is enabled for the primary.
+Specifies the legacy cardinality estimator setting for the primary.
+Valid values are Off, On, or Primary (for secondary replicas to use primary's setting).
 
 ```yaml
-Type: Boolean
+Type: DatabaseScopedConfigurationOnOff
 Parameter Sets: (All)
 Aliases:
+Accepted values: Off, On, Primary
 
 Required: False
 Position: Named
-Default value: False
+Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
 ### -LegacyCardinalityEstimationForSecondary
-Specifies whether the legacy cardinality estimator is enabled for secondary replicas.
+Specifies the legacy cardinality estimator setting for secondary replicas.
+Valid values are Off, On, or Primary (to use primary's setting).
 
 ```yaml
-Type: Boolean
+Type: DatabaseScopedConfigurationOnOff
 Parameter Sets: (All)
 Aliases:
+Accepted values: Off, On, Primary
 
 Required: False
 Position: Named
-Default value: False
+Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
@@ -738,7 +742,7 @@ Accept wildcard characters: False
 Specifies whether cursors are local by default instead of global (when ON).
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -904,7 +908,7 @@ Accept wildcard characters: False
 Specifies whether triggers are allowed to fire other triggers (nested triggers).
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -919,7 +923,7 @@ Accept wildcard characters: False
 Specifies whether an error is raised on loss of precision due to rounding (when ON).
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -947,31 +951,35 @@ Accept wildcard characters: False
 ```
 
 ### -ParameterSniffing
-Specifies whether parameter sniffing behavior is enabled on the primary.
+Specifies the parameter sniffing setting for the primary.
+Valid values are Off, On, or Primary (for secondary replicas to use primary's setting).
 
 ```yaml
-Type: Boolean
+Type: DatabaseScopedConfigurationOnOff
 Parameter Sets: (All)
 Aliases:
+Accepted values: Off, On, Primary
 
 Required: False
 Position: Named
-Default value: False
+Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
 ### -ParameterSniffingForSecondary
-Specifies whether parameter sniffing is enabled on secondary replicas.
+Specifies the parameter sniffing setting for secondary replicas.
+Valid values are Off, On, or Primary (to use primary's setting).
 
 ```yaml
-Type: Boolean
+Type: DatabaseScopedConfigurationOnOff
 Parameter Sets: (All)
 Aliases:
+Accepted values: Off, On, Primary
 
 Required: False
 Position: Named
-Default value: False
+Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
@@ -993,6 +1001,7 @@ Accept wildcard characters: False
 
 ### -PersistentVersionStoreFileGroup
 Specifies the filegroup used for the Persistent Version Store (PVS).
+This parameter requires SQL Server 2019 (version 15) or later.
 
 ```yaml
 Type: String
@@ -1022,31 +1031,35 @@ Accept wildcard characters: False
 ```
 
 ### -QueryOptimizerHotfixes
-Specifies whether query optimizer hotfixes are enabled on the primary.
+Specifies the query optimizer hotfixes setting for the primary.
+Valid values are Off, On, or Primary (for secondary replicas to use primary's setting).
 
 ```yaml
-Type: Boolean
+Type: DatabaseScopedConfigurationOnOff
 Parameter Sets: (All)
 Aliases:
+Accepted values: Off, On, Primary
 
 Required: False
 Position: Named
-Default value: False
+Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
 ### -QueryOptimizerHotfixesForSecondary
-Specifies whether query optimizer hotfixes are enabled on secondary replicas.
+Specifies the query optimizer hotfixes setting for secondary replicas.
+Valid values are Off, On, or Primary (to use primary's setting).
 
 ```yaml
-Type: Boolean
+Type: DatabaseScopedConfigurationOnOff
 Parameter Sets: (All)
 Aliases:
+Accepted values: Off, On, Primary
 
 Required: False
 Position: Named
-Default value: False
+Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
@@ -1055,7 +1068,7 @@ Accept wildcard characters: False
 Specifies whether identifiers can be delimited by double quotes (when ON).
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1070,7 +1083,7 @@ Accept wildcard characters: False
 Specifies whether the database is in read-only mode.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1101,7 +1114,7 @@ Accept wildcard characters: False
 Specifies whether a trigger is allowed to fire itself recursively.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1155,7 +1168,7 @@ Accept wildcard characters: False
 Specifies whether Stretch Database (remote data archive) is enabled.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1200,7 +1213,7 @@ Accept wildcard characters: False
 Specifies whether to use federated service account for remote data archive.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1258,9 +1271,10 @@ Accept wildcard characters: False
 
 ### -TemporalHistoryRetentionEnabled
 Specifies whether automatic cleanup of system-versioned temporal history is enabled.
+This parameter requires SQL Server 2017 (version 14) or later.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1275,7 +1289,7 @@ Accept wildcard characters: False
 Specifies how full-text noise word behavior is controlled during queries.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1290,7 +1304,7 @@ Accept wildcard characters: False
 Specifies whether implicit access to external resources by modules is allowed (use with caution).
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1317,7 +1331,8 @@ Accept wildcard characters: False
 ```
 
 ### -UserAccess
-Specifies the database user access mode (MULTI_USER, RESTRICTED_USER, SINGLE_USER).
+Specifies the database user access mode.
+Valid values are Multiple, Restricted, and Single.
 
 ```yaml
 Type: DatabaseUserAccess

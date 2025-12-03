@@ -6,47 +6,41 @@ in the desired state.
 
 ### ServerObjectSet (Default)
 ```
-Test-SqlDscDatabaseProperty -ServerObject <Server> -Name <String> [-Refresh]
- [-AcceleratedRecoveryEnabled <Boolean>] [-ActiveDirectory <Boolean>] [-AnsiNullDefault <Boolean>]
- [-AnsiNullsEnabled <Boolean>] [-AnsiPaddingEnabled <Boolean>] [-AnsiWarningsEnabled <Boolean>]
- [-ArithmeticAbortEnabled <Boolean>] [-AutoClose <Boolean>] [-AutoCreateIncrementalStatisticsEnabled <Boolean>]
- [-AutoCreateStatisticsEnabled <Boolean>] [-AutoShrink <Boolean>] [-AutoUpdateStatisticsAsync <Boolean>]
- [-AutoUpdateStatisticsEnabled <Boolean>] [-BrokerEnabled <Boolean>] [-CaseSensitive <Boolean>]
- [-ChangeTrackingAutoCleanUp <Boolean>] [-ChangeTrackingEnabled <Boolean>]
- [-CloseCursorsOnCommitEnabled <Boolean>] [-ConcatenateNullYieldsNull <Boolean>]
- [-DatabaseOwnershipChaining <Boolean>] [-DataRetentionEnabled <Boolean>]
- [-DateCorrelationOptimization <Boolean>] [-DelayedDurability <Boolean>] [-EncryptionEnabled <Boolean>]
- [-HasDatabaseEncryptionKey <Boolean>] [-HasFileInCloud <Boolean>] [-HasMemoryOptimizedObjects <Boolean>]
- [-HonorBrokerPriority <Boolean>] [-IsAccessible <Boolean>] [-IsDatabaseSnapshot <Boolean>]
- [-IsDatabaseSnapshotBase <Boolean>] [-IsDbAccessAdmin <Boolean>] [-IsDbBackupOperator <Boolean>]
- [-IsDbDataReader <Boolean>] [-IsDbDataWriter <Boolean>] [-IsDbDdlAdmin <Boolean>]
- [-IsDbDenyDataReader <Boolean>] [-IsDbDenyDataWriter <Boolean>] [-IsDbManager <Boolean>]
- [-IsDbOwner <Boolean>] [-IsDbSecurityAdmin <Boolean>] [-IsFabricDatabase <Boolean>]
- [-IsFullTextEnabled <Boolean>] [-IsLedger <Boolean>] [-IsLoginManager <Boolean>] [-IsMailHost <Boolean>]
- [-IsManagementDataWarehouse <Boolean>] [-IsMaxSizeApplicable <Boolean>] [-IsMirroringEnabled <Boolean>]
- [-IsParameterizationForced <Boolean>] [-IsReadCommittedSnapshotOn <Boolean>] [-IsSqlDw <Boolean>]
- [-IsSqlDwEdition <Boolean>] [-IsSystemObject <Boolean>] [-IsVarDecimalStorageFormatEnabled <Boolean>]
- [-IsVarDecimalStorageFormatSupported <Boolean>] [-LegacyCardinalityEstimation <Boolean>]
- [-LegacyCardinalityEstimationForSecondary <Boolean>] [-LocalCursorsDefault <Boolean>]
- [-NestedTriggersEnabled <Boolean>] [-NumericRoundAbortEnabled <Boolean>] [-ParameterSniffing <Boolean>]
- [-ParameterSniffingForSecondary <Boolean>] [-QueryOptimizerHotfixes <Boolean>]
- [-QueryOptimizerHotfixesForSecondary <Boolean>] [-QuotedIdentifiersEnabled <Boolean>] [-ReadOnly <Boolean>]
- [-RecursiveTriggersEnabled <Boolean>] [-RemoteDataArchiveEnabled <Boolean>]
- [-RemoteDataArchiveUseFederatedServiceAccount <Boolean>] [-TemporalHistoryRetentionEnabled <Boolean>]
- [-TransformNoiseWords <Boolean>] [-Trustworthy <Boolean>] [-WarnOnRename <Boolean>]
- [-ActiveConnections <Int32>] [-ChangeTrackingRetentionPeriod <Int32>] [-DefaultFullTextLanguage <Int32>]
- [-DefaultLanguage <Int32>] [-ID <Int32>] [-MaxDop <Int32>] [-MaxDopForSecondary <Int32>]
- [-MirroringRedoQueueMaxSize <Int32>] [-MirroringRoleSequence <Int32>] [-MirroringSafetySequence <Int32>]
- [-MirroringTimeout <Int32>] [-TargetRecoveryTime <Int32>] [-TwoDigitYearCutoff <Int32>] [-Version <Int32>]
- [-IndexSpaceUsage <Int64>] [-MaxSizeInBytes <Int64>] [-MemoryAllocatedToMemoryOptimizedObjectsInKB <Int64>]
- [-MemoryUsedByMemoryOptimizedObjectsInKB <Int64>] [-MirroringFailoverLogSequenceNumber <Int64>]
- [-PersistentVersionStoreSizeKB <Int64>] [-SpaceAvailable <Int64>] [-Size <Double>]
- [-AvailabilityGroupName <String>] [-AzureServiceObjective <String>] [-CatalogCollation <String>]
- [-Collation <String>] [-DboLogin <String>] [-DefaultFileGroup <String>] [-DefaultFileStreamFileGroup <String>]
- [-DefaultFullTextCatalog <String>] [-DefaultSchema <String>] [-FilestreamDirectoryName <String>]
- [-MirroringPartner <String>] [-MirroringPartnerInstance <String>] [-MirroringWitness <String>]
- [-Owner <String>] [-PersistentVersionStoreFileGroup <String>] [-PrimaryFilePath <String>]
- [-RemoteDataArchiveCredential <String>] [-RemoteDataArchiveEndpoint <String>]
+Test-SqlDscDatabaseProperty -ServerObject <Server> -Name <String> [-Refresh] [-AcceleratedRecoveryEnabled]
+ [-ActiveDirectory] [-AnsiNullDefault] [-AnsiNullsEnabled] [-AnsiPaddingEnabled] [-AnsiWarningsEnabled]
+ [-ArithmeticAbortEnabled] [-AutoClose] [-AutoCreateIncrementalStatisticsEnabled]
+ [-AutoCreateStatisticsEnabled] [-AutoShrink] [-AutoUpdateStatisticsAsync] [-AutoUpdateStatisticsEnabled]
+ [-BrokerEnabled] [-CaseSensitive] [-ChangeTrackingAutoCleanUp] [-ChangeTrackingEnabled]
+ [-CloseCursorsOnCommitEnabled] [-ConcatenateNullYieldsNull] [-DatabaseOwnershipChaining]
+ [-DataRetentionEnabled] [-DateCorrelationOptimization] [-DelayedDurability <DelayedDurability>]
+ [-EncryptionEnabled] [-HasDatabaseEncryptionKey] [-HasFileInCloud] [-HasMemoryOptimizedObjects]
+ [-HonorBrokerPriority] [-IsAccessible] [-IsDatabaseSnapshot] [-IsDatabaseSnapshotBase] [-IsDbAccessAdmin]
+ [-IsDbBackupOperator] [-IsDbDataReader] [-IsDbDataWriter] [-IsDbDdlAdmin] [-IsDbDenyDataReader]
+ [-IsDbDenyDataWriter] [-IsDbManager] [-IsDbOwner] [-IsDbSecurityAdmin] [-IsFabricDatabase]
+ [-IsFullTextEnabled] [-IsLedger] [-IsLoginManager] [-IsMailHost] [-IsManagementDataWarehouse]
+ [-IsMaxSizeApplicable] [-IsMirroringEnabled] [-IsParameterizationForced] [-IsReadCommittedSnapshotOn]
+ [-IsSqlDw] [-IsSqlDwEdition] [-IsSystemObject] [-IsVarDecimalStorageFormatEnabled]
+ [-IsVarDecimalStorageFormatSupported] [-LegacyCardinalityEstimation <DatabaseScopedConfigurationOnOff>]
+ [-LegacyCardinalityEstimationForSecondary <DatabaseScopedConfigurationOnOff>] [-LocalCursorsDefault]
+ [-NestedTriggersEnabled] [-NumericRoundAbortEnabled] [-ParameterSniffing <DatabaseScopedConfigurationOnOff>]
+ [-ParameterSniffingForSecondary <DatabaseScopedConfigurationOnOff>]
+ [-QueryOptimizerHotfixes <DatabaseScopedConfigurationOnOff>]
+ [-QueryOptimizerHotfixesForSecondary <DatabaseScopedConfigurationOnOff>] [-QuotedIdentifiersEnabled]
+ [-ReadOnly] [-RecursiveTriggersEnabled] [-RemoteDataArchiveEnabled]
+ [-RemoteDataArchiveUseFederatedServiceAccount] [-TemporalHistoryRetentionEnabled] [-TransformNoiseWords]
+ [-Trustworthy] [-WarnOnRename] [-ActiveConnections <Int32>] [-ChangeTrackingRetentionPeriod <Int32>]
+ [-DefaultFullTextLanguage <Int32>] [-DefaultLanguage <Int32>] [-ID <Int32>] [-MaxDop <Int32>]
+ [-MaxDopForSecondary <Int32>] [-MirroringRedoQueueMaxSize <Int32>] [-MirroringRoleSequence <Int32>]
+ [-MirroringSafetySequence <Int32>] [-MirroringTimeout <Int32>] [-TargetRecoveryTime <Int32>]
+ [-TwoDigitYearCutoff <Int32>] [-Version <Int32>] [-IndexSpaceUsage <Int64>] [-MaxSizeInBytes <Int64>]
+ [-MemoryAllocatedToMemoryOptimizedObjectsInKB <Int64>] [-MemoryUsedByMemoryOptimizedObjectsInKB <Int64>]
+ [-MirroringFailoverLogSequenceNumber <Int64>] [-PersistentVersionStoreSizeKB <Int64>]
+ [-SpaceAvailable <Int64>] [-Size <Double>] [-AvailabilityGroupName <String>] [-AzureServiceObjective <String>]
+ [-CatalogCollation <String>] [-Collation <String>] [-DboLogin <String>] [-DefaultFileGroup <String>]
+ [-DefaultFileStreamFileGroup <String>] [-DefaultFullTextCatalog <String>] [-DefaultSchema <String>]
+ [-FilestreamDirectoryName <String>] [-MirroringPartner <String>] [-MirroringPartnerInstance <String>]
+ [-MirroringWitness <String>] [-Owner <String>] [-PersistentVersionStoreFileGroup <String>]
+ [-PrimaryFilePath <String>] [-RemoteDataArchiveCredential <String>] [-RemoteDataArchiveEndpoint <String>]
  [-RemoteDataArchiveLinkedServer <String>] [-RemoteDatabaseName <String>] [-UserName <String>]
  [-AzureEdition <String>] [-CreateDate <DateTime>] [-LastBackupDate <DateTime>]
  [-LastDifferentialBackupDate <DateTime>] [-LastGoodCheckDbTime <DateTime>] [-LastLogBackupDate <DateTime>]
@@ -65,47 +59,41 @@ Test-SqlDscDatabaseProperty -ServerObject <Server> -Name <String> [-Refresh]
 
 ### DatabaseObjectSet
 ```
-Test-SqlDscDatabaseProperty -DatabaseObject <Database> [-AcceleratedRecoveryEnabled <Boolean>]
- [-ActiveDirectory <Boolean>] [-AnsiNullDefault <Boolean>] [-AnsiNullsEnabled <Boolean>]
- [-AnsiPaddingEnabled <Boolean>] [-AnsiWarningsEnabled <Boolean>] [-ArithmeticAbortEnabled <Boolean>]
- [-AutoClose <Boolean>] [-AutoCreateIncrementalStatisticsEnabled <Boolean>]
- [-AutoCreateStatisticsEnabled <Boolean>] [-AutoShrink <Boolean>] [-AutoUpdateStatisticsAsync <Boolean>]
- [-AutoUpdateStatisticsEnabled <Boolean>] [-BrokerEnabled <Boolean>] [-CaseSensitive <Boolean>]
- [-ChangeTrackingAutoCleanUp <Boolean>] [-ChangeTrackingEnabled <Boolean>]
- [-CloseCursorsOnCommitEnabled <Boolean>] [-ConcatenateNullYieldsNull <Boolean>]
- [-DatabaseOwnershipChaining <Boolean>] [-DataRetentionEnabled <Boolean>]
- [-DateCorrelationOptimization <Boolean>] [-DelayedDurability <Boolean>] [-EncryptionEnabled <Boolean>]
- [-HasDatabaseEncryptionKey <Boolean>] [-HasFileInCloud <Boolean>] [-HasMemoryOptimizedObjects <Boolean>]
- [-HonorBrokerPriority <Boolean>] [-IsAccessible <Boolean>] [-IsDatabaseSnapshot <Boolean>]
- [-IsDatabaseSnapshotBase <Boolean>] [-IsDbAccessAdmin <Boolean>] [-IsDbBackupOperator <Boolean>]
- [-IsDbDataReader <Boolean>] [-IsDbDataWriter <Boolean>] [-IsDbDdlAdmin <Boolean>]
- [-IsDbDenyDataReader <Boolean>] [-IsDbDenyDataWriter <Boolean>] [-IsDbManager <Boolean>]
- [-IsDbOwner <Boolean>] [-IsDbSecurityAdmin <Boolean>] [-IsFabricDatabase <Boolean>]
- [-IsFullTextEnabled <Boolean>] [-IsLedger <Boolean>] [-IsLoginManager <Boolean>] [-IsMailHost <Boolean>]
- [-IsManagementDataWarehouse <Boolean>] [-IsMaxSizeApplicable <Boolean>] [-IsMirroringEnabled <Boolean>]
- [-IsParameterizationForced <Boolean>] [-IsReadCommittedSnapshotOn <Boolean>] [-IsSqlDw <Boolean>]
- [-IsSqlDwEdition <Boolean>] [-IsSystemObject <Boolean>] [-IsVarDecimalStorageFormatEnabled <Boolean>]
- [-IsVarDecimalStorageFormatSupported <Boolean>] [-LegacyCardinalityEstimation <Boolean>]
- [-LegacyCardinalityEstimationForSecondary <Boolean>] [-LocalCursorsDefault <Boolean>]
- [-NestedTriggersEnabled <Boolean>] [-NumericRoundAbortEnabled <Boolean>] [-ParameterSniffing <Boolean>]
- [-ParameterSniffingForSecondary <Boolean>] [-QueryOptimizerHotfixes <Boolean>]
- [-QueryOptimizerHotfixesForSecondary <Boolean>] [-QuotedIdentifiersEnabled <Boolean>] [-ReadOnly <Boolean>]
- [-RecursiveTriggersEnabled <Boolean>] [-RemoteDataArchiveEnabled <Boolean>]
- [-RemoteDataArchiveUseFederatedServiceAccount <Boolean>] [-TemporalHistoryRetentionEnabled <Boolean>]
- [-TransformNoiseWords <Boolean>] [-Trustworthy <Boolean>] [-WarnOnRename <Boolean>]
- [-ActiveConnections <Int32>] [-ChangeTrackingRetentionPeriod <Int32>] [-DefaultFullTextLanguage <Int32>]
- [-DefaultLanguage <Int32>] [-ID <Int32>] [-MaxDop <Int32>] [-MaxDopForSecondary <Int32>]
- [-MirroringRedoQueueMaxSize <Int32>] [-MirroringRoleSequence <Int32>] [-MirroringSafetySequence <Int32>]
- [-MirroringTimeout <Int32>] [-TargetRecoveryTime <Int32>] [-TwoDigitYearCutoff <Int32>] [-Version <Int32>]
- [-IndexSpaceUsage <Int64>] [-MaxSizeInBytes <Int64>] [-MemoryAllocatedToMemoryOptimizedObjectsInKB <Int64>]
- [-MemoryUsedByMemoryOptimizedObjectsInKB <Int64>] [-MirroringFailoverLogSequenceNumber <Int64>]
- [-PersistentVersionStoreSizeKB <Int64>] [-SpaceAvailable <Int64>] [-Size <Double>]
- [-AvailabilityGroupName <String>] [-AzureServiceObjective <String>] [-CatalogCollation <String>]
- [-Collation <String>] [-DboLogin <String>] [-DefaultFileGroup <String>] [-DefaultFileStreamFileGroup <String>]
- [-DefaultFullTextCatalog <String>] [-DefaultSchema <String>] [-FilestreamDirectoryName <String>]
- [-MirroringPartner <String>] [-MirroringPartnerInstance <String>] [-MirroringWitness <String>]
- [-Owner <String>] [-PersistentVersionStoreFileGroup <String>] [-PrimaryFilePath <String>]
- [-RemoteDataArchiveCredential <String>] [-RemoteDataArchiveEndpoint <String>]
+Test-SqlDscDatabaseProperty -DatabaseObject <Database> [-AcceleratedRecoveryEnabled] [-ActiveDirectory]
+ [-AnsiNullDefault] [-AnsiNullsEnabled] [-AnsiPaddingEnabled] [-AnsiWarningsEnabled] [-ArithmeticAbortEnabled]
+ [-AutoClose] [-AutoCreateIncrementalStatisticsEnabled] [-AutoCreateStatisticsEnabled] [-AutoShrink]
+ [-AutoUpdateStatisticsAsync] [-AutoUpdateStatisticsEnabled] [-BrokerEnabled] [-CaseSensitive]
+ [-ChangeTrackingAutoCleanUp] [-ChangeTrackingEnabled] [-CloseCursorsOnCommitEnabled]
+ [-ConcatenateNullYieldsNull] [-DatabaseOwnershipChaining] [-DataRetentionEnabled]
+ [-DateCorrelationOptimization] [-DelayedDurability <DelayedDurability>] [-EncryptionEnabled]
+ [-HasDatabaseEncryptionKey] [-HasFileInCloud] [-HasMemoryOptimizedObjects] [-HonorBrokerPriority]
+ [-IsAccessible] [-IsDatabaseSnapshot] [-IsDatabaseSnapshotBase] [-IsDbAccessAdmin] [-IsDbBackupOperator]
+ [-IsDbDataReader] [-IsDbDataWriter] [-IsDbDdlAdmin] [-IsDbDenyDataReader] [-IsDbDenyDataWriter] [-IsDbManager]
+ [-IsDbOwner] [-IsDbSecurityAdmin] [-IsFabricDatabase] [-IsFullTextEnabled] [-IsLedger] [-IsLoginManager]
+ [-IsMailHost] [-IsManagementDataWarehouse] [-IsMaxSizeApplicable] [-IsMirroringEnabled]
+ [-IsParameterizationForced] [-IsReadCommittedSnapshotOn] [-IsSqlDw] [-IsSqlDwEdition] [-IsSystemObject]
+ [-IsVarDecimalStorageFormatEnabled] [-IsVarDecimalStorageFormatSupported]
+ [-LegacyCardinalityEstimation <DatabaseScopedConfigurationOnOff>]
+ [-LegacyCardinalityEstimationForSecondary <DatabaseScopedConfigurationOnOff>] [-LocalCursorsDefault]
+ [-NestedTriggersEnabled] [-NumericRoundAbortEnabled] [-ParameterSniffing <DatabaseScopedConfigurationOnOff>]
+ [-ParameterSniffingForSecondary <DatabaseScopedConfigurationOnOff>]
+ [-QueryOptimizerHotfixes <DatabaseScopedConfigurationOnOff>]
+ [-QueryOptimizerHotfixesForSecondary <DatabaseScopedConfigurationOnOff>] [-QuotedIdentifiersEnabled]
+ [-ReadOnly] [-RecursiveTriggersEnabled] [-RemoteDataArchiveEnabled]
+ [-RemoteDataArchiveUseFederatedServiceAccount] [-TemporalHistoryRetentionEnabled] [-TransformNoiseWords]
+ [-Trustworthy] [-WarnOnRename] [-ActiveConnections <Int32>] [-ChangeTrackingRetentionPeriod <Int32>]
+ [-DefaultFullTextLanguage <Int32>] [-DefaultLanguage <Int32>] [-ID <Int32>] [-MaxDop <Int32>]
+ [-MaxDopForSecondary <Int32>] [-MirroringRedoQueueMaxSize <Int32>] [-MirroringRoleSequence <Int32>]
+ [-MirroringSafetySequence <Int32>] [-MirroringTimeout <Int32>] [-TargetRecoveryTime <Int32>]
+ [-TwoDigitYearCutoff <Int32>] [-Version <Int32>] [-IndexSpaceUsage <Int64>] [-MaxSizeInBytes <Int64>]
+ [-MemoryAllocatedToMemoryOptimizedObjectsInKB <Int64>] [-MemoryUsedByMemoryOptimizedObjectsInKB <Int64>]
+ [-MirroringFailoverLogSequenceNumber <Int64>] [-PersistentVersionStoreSizeKB <Int64>]
+ [-SpaceAvailable <Int64>] [-Size <Double>] [-AvailabilityGroupName <String>] [-AzureServiceObjective <String>]
+ [-CatalogCollation <String>] [-Collation <String>] [-DboLogin <String>] [-DefaultFileGroup <String>]
+ [-DefaultFileStreamFileGroup <String>] [-DefaultFullTextCatalog <String>] [-DefaultSchema <String>]
+ [-FilestreamDirectoryName <String>] [-MirroringPartner <String>] [-MirroringPartnerInstance <String>]
+ [-MirroringWitness <String>] [-Owner <String>] [-PersistentVersionStoreFileGroup <String>]
+ [-PrimaryFilePath <String>] [-RemoteDataArchiveCredential <String>] [-RemoteDataArchiveEndpoint <String>]
  [-RemoteDataArchiveLinkedServer <String>] [-RemoteDatabaseName <String>] [-UserName <String>]
  [-AzureEdition <String>] [-CreateDate <DateTime>] [-LastBackupDate <DateTime>]
  [-LastDifferentialBackupDate <DateTime>] [-LastGoodCheckDbTime <DateTime>] [-LastLogBackupDate <DateTime>]
@@ -158,10 +146,11 @@ Tests if the database has the specified recovery model and compatibility level u
 ### EXAMPLE 3
 ```
 $serverObject = Connect-SqlDscDatabaseEngine -InstanceName 'MyInstance'
-Test-SqlDscDatabaseProperty -ServerObject $serverObject -Name 'MyDatabase' -Owner 'sa' -AutoClose $false -Trustworthy $false
+Test-SqlDscDatabaseProperty -ServerObject $serverObject -Name 'MyDatabase' -Owner 'sa' -AutoClose:$false -Trustworthy:$false
 ```
 
 Tests multiple database properties at once.
+Switch parameters can be explicitly set to $false using the colon syntax.
 
 ## PARAMETERS
 
@@ -169,7 +158,7 @@ Tests multiple database properties at once.
 Specifies whether Accelerated Database Recovery (ADR) is enabled for the database.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -199,7 +188,7 @@ Accept wildcard characters: False
 Specifies whether the database participates in Active Directory integration features.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -214,7 +203,7 @@ Accept wildcard characters: False
 Specifies whether new columns allow NULL by default unless explicitly specified (when ON).
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -229,7 +218,7 @@ Accept wildcard characters: False
 Specifies whether comparisons to NULL follow ANSI SQL behavior (when ON, x = NULL yields UNKNOWN).
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -244,7 +233,7 @@ Accept wildcard characters: False
 Specifies whether padding for variable-length columns (e.g., CHAR/VARCHAR) follows ANSI rules.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -259,7 +248,7 @@ Accept wildcard characters: False
 Specifies whether ANSI warnings are generated for certain conditions (when ON, e.g., divide by zero).
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -274,7 +263,7 @@ Accept wildcard characters: False
 Specifies whether a query is terminated when an overflow or divide-by-zero error occurs.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -289,7 +278,7 @@ Accept wildcard characters: False
 Specifies whether the database closes after the last user exits.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -304,7 +293,7 @@ Accept wildcard characters: False
 Specifies whether creation of incremental statistics on partitioned tables is allowed.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -319,7 +308,7 @@ Accept wildcard characters: False
 Specifies whether single-column statistics are automatically created for query optimization.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -334,7 +323,7 @@ Accept wildcard characters: False
 Specifies whether the database automatically shrinks files when free space is detected.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -349,7 +338,7 @@ Accept wildcard characters: False
 Specifies whether statistics are updated asynchronously, allowing queries to proceed with old stats.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -364,7 +353,7 @@ Accept wildcard characters: False
 Specifies whether statistics are automatically updated when they are out-of-date.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -440,7 +429,7 @@ Accept wildcard characters: False
 Specifies whether Service Broker is enabled for the database.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -455,7 +444,7 @@ Accept wildcard characters: False
 Specifies whether the database collation is case-sensitive.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -485,7 +474,7 @@ Accept wildcard characters: False
 Specifies whether automatic cleanup of change tracking information is enabled.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -500,7 +489,7 @@ Accept wildcard characters: False
 Specifies whether change tracking is enabled for the database.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -546,7 +535,7 @@ Accept wildcard characters: False
 Specifies whether open cursors are closed when a transaction is committed.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -592,7 +581,7 @@ Accept wildcard characters: False
 Specifies whether concatenation with NULL results in NULL (when ON).
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -700,7 +689,7 @@ Accept wildcard characters: False
 Specifies whether ownership chaining across objects within the database is enabled.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -715,7 +704,7 @@ Accept wildcard characters: False
 Specifies whether SQL Server data retention policy is enabled at the database level.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -730,7 +719,7 @@ Accept wildcard characters: False
 Specifies whether date correlation optimization is enabled to speed up temporal joins.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -850,13 +839,14 @@ Accept wildcard characters: False
 Specifies whether delayed transaction log flushes are enabled to improve throughput.
 
 ```yaml
-Type: Boolean
+Type: DelayedDurability
 Parameter Sets: (All)
 Aliases:
+Accepted values: Disabled, Allowed, Forced
 
 Required: False
 Position: Named
-Default value: False
+Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
@@ -865,7 +855,7 @@ Accept wildcard characters: False
 Specifies whether Transparent Data Encryption (TDE) is enabled.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -911,7 +901,7 @@ Accept wildcard characters: False
 Specifies whether the database has a database encryption key (TDE).
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -926,7 +916,7 @@ Accept wildcard characters: False
 Specifies whether the database has one or more files in Azure Storage.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -941,7 +931,7 @@ Accept wildcard characters: False
 Specifies whether the database contains memory-optimized (In-Memory OLTP) objects.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -956,7 +946,7 @@ Accept wildcard characters: False
 Specifies whether honoring Service Broker conversation priority is enabled.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1002,7 +992,7 @@ Accept wildcard characters: False
 Specifies whether the database is accessible to the current connection.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1017,7 +1007,7 @@ Accept wildcard characters: False
 Specifies whether the database is a database snapshot.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1032,7 +1022,7 @@ Accept wildcard characters: False
 Specifies whether the database is the source (base) of one or more snapshots.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1047,7 +1037,7 @@ Accept wildcard characters: False
 Specifies whether the caller is member of db_accessadmin for this database.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1062,7 +1052,7 @@ Accept wildcard characters: False
 Specifies whether the caller is member of db_backupoperator.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1077,7 +1067,7 @@ Accept wildcard characters: False
 Specifies whether the caller is member of db_datareader.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1092,7 +1082,7 @@ Accept wildcard characters: False
 Specifies whether the caller is member of db_datawriter.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1107,7 +1097,7 @@ Accept wildcard characters: False
 Specifies whether the caller is member of db_ddladmin.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1122,7 +1112,7 @@ Accept wildcard characters: False
 Specifies whether the caller is member of db_denydatareader.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1137,7 +1127,7 @@ Accept wildcard characters: False
 Specifies whether the caller is member of db_denydatawriter.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1152,7 +1142,7 @@ Accept wildcard characters: False
 Specifies whether the caller is member of db_manager (Azure role).
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1167,7 +1157,7 @@ Accept wildcard characters: False
 Specifies whether the caller is member of db_owner.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1182,7 +1172,7 @@ Accept wildcard characters: False
 Specifies whether the caller is member of db_securityadmin.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1197,7 +1187,7 @@ Accept wildcard characters: False
 Specifies whether the database is a Microsoft Fabric SQL database.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1212,7 +1202,7 @@ Accept wildcard characters: False
 Specifies whether full-text search is enabled.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1227,7 +1217,7 @@ Accept wildcard characters: False
 Specifies whether the database is enabled for SQL Ledger features.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1242,7 +1232,7 @@ Accept wildcard characters: False
 Specifies whether the caller is member of the login manager role (Azure).
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1257,7 +1247,7 @@ Accept wildcard characters: False
 Specifies whether Database Mail host features are configured on this database.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1272,7 +1262,7 @@ Accept wildcard characters: False
 Specifies whether the database is configured as the Management Data Warehouse.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1287,7 +1277,7 @@ Accept wildcard characters: False
 Specifies whether MaxSizeInBytes is enforced for the database.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1302,7 +1292,7 @@ Accept wildcard characters: False
 Specifies whether database mirroring is configured.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1317,7 +1307,7 @@ Accept wildcard characters: False
 Specifies whether parameterization of queries is forced by default (when ON).
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1332,7 +1322,7 @@ Accept wildcard characters: False
 Specifies whether READ_COMMITTED_SNAPSHOT isolation is ON.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1347,7 +1337,7 @@ Accept wildcard characters: False
 Specifies whether the database is an Azure Synapse (SQL DW) database.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1362,7 +1352,7 @@ Accept wildcard characters: False
 Specifies whether the edition corresponds to Azure Synapse (DW).
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1377,7 +1367,7 @@ Accept wildcard characters: False
 Specifies whether the database is a system database (master, model, msdb, tempdb).
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1392,7 +1382,7 @@ Accept wildcard characters: False
 Specifies whether vardecimal storage format is enabled.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1407,7 +1397,7 @@ Accept wildcard characters: False
 Specifies whether vardecimal storage format is supported by the server.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1482,13 +1472,14 @@ Accept wildcard characters: False
 Specifies whether the legacy cardinality estimator is enabled for the primary.
 
 ```yaml
-Type: Boolean
+Type: DatabaseScopedConfigurationOnOff
 Parameter Sets: (All)
 Aliases:
+Accepted values: Off, On, Primary
 
 Required: False
 Position: Named
-Default value: False
+Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
@@ -1497,13 +1488,14 @@ Accept wildcard characters: False
 Specifies whether the legacy cardinality estimator is enabled for secondary replicas.
 
 ```yaml
-Type: Boolean
+Type: DatabaseScopedConfigurationOnOff
 Parameter Sets: (All)
 Aliases:
+Accepted values: Off, On, Primary
 
 Required: False
 Position: Named
-Default value: False
+Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
@@ -1512,7 +1504,7 @@ Accept wildcard characters: False
 Specifies whether cursors are local by default instead of global (when ON).
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1818,7 +1810,7 @@ Accept wildcard characters: False
 Specifies whether triggers are allowed to fire other triggers (nested triggers).
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1833,7 +1825,7 @@ Accept wildcard characters: False
 Specifies whether an error is raised on loss of precision due to rounding (when ON).
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1879,13 +1871,14 @@ Accept wildcard characters: False
 Specifies whether parameter sniffing behavior is enabled on the primary.
 
 ```yaml
-Type: Boolean
+Type: DatabaseScopedConfigurationOnOff
 Parameter Sets: (All)
 Aliases:
+Accepted values: Off, On, Primary
 
 Required: False
 Position: Named
-Default value: False
+Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
@@ -1894,13 +1887,14 @@ Accept wildcard characters: False
 Specifies whether parameter sniffing is enabled on secondary replicas.
 
 ```yaml
-Type: Boolean
+Type: DatabaseScopedConfigurationOnOff
 Parameter Sets: (All)
 Aliases:
+Accepted values: Off, On, Primary
 
 Required: False
 Position: Named
-Default value: False
+Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
@@ -1954,13 +1948,14 @@ Accept wildcard characters: False
 Specifies whether query optimizer hotfixes are enabled on the primary.
 
 ```yaml
-Type: Boolean
+Type: DatabaseScopedConfigurationOnOff
 Parameter Sets: (All)
 Aliases:
+Accepted values: Off, On, Primary
 
 Required: False
 Position: Named
-Default value: False
+Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
@@ -1969,13 +1964,14 @@ Accept wildcard characters: False
 Specifies whether query optimizer hotfixes are enabled on secondary replicas.
 
 ```yaml
-Type: Boolean
+Type: DatabaseScopedConfigurationOnOff
 Parameter Sets: (All)
 Aliases:
+Accepted values: Off, On, Primary
 
 Required: False
 Position: Named
-Default value: False
+Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
@@ -1984,7 +1980,7 @@ Accept wildcard characters: False
 Specifies whether identifiers can be delimited by double quotes (when ON).
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -1999,7 +1995,7 @@ Accept wildcard characters: False
 Specifies whether the database is in read-only mode.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -2045,7 +2041,7 @@ Accept wildcard characters: False
 Specifies whether a trigger is allowed to fire itself recursively.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -2099,7 +2095,7 @@ Accept wildcard characters: False
 Specifies whether Stretch Database (remote data archive) is enabled.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -2144,7 +2140,7 @@ Accept wildcard characters: False
 Specifies whether to use federated service account for remote data archive.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -2313,7 +2309,7 @@ Accept wildcard characters: False
 Specifies whether automatic cleanup of system-versioned temporal history is enabled.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -2328,7 +2324,7 @@ Accept wildcard characters: False
 Specifies how full-text noise word behavior is controlled during queries.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -2343,7 +2339,7 @@ Accept wildcard characters: False
 Specifies whether implicit access to external resources by modules is allowed (use with caution).
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -2370,7 +2366,7 @@ Accept wildcard characters: False
 ```
 
 ### -UserAccess
-Specifies the database user access mode (MULTI_USER, RESTRICTED_USER, SINGLE_USER).
+Specifies the database user access mode (Multiple, Restricted, Single).
 
 ```yaml
 Type: DatabaseUserAccess
@@ -2419,7 +2415,7 @@ Accept wildcard characters: False
 Specifies whether a warning is emitted when objects are renamed.
 
 ```yaml
-Type: Boolean
+Type: SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
