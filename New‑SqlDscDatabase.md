@@ -1449,9 +1449,12 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### `Microsoft.SqlServer.Management.Smo.Server`
+### Accepts input via the pipeline.
 ## OUTPUTS
 
-### `[Microsoft.SqlServer.Management.Smo.Database]`
+### `Microsoft.SqlServer.Management.Smo.Database`
+### The newly created database object.
 ## NOTES
 
 ## RELATED LINKS

@@ -48,9 +48,12 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### `Microsoft.SqlServer.Management.Smo.DatabasePermissionInfo[]`
+### Accepts database permission info objects via the pipeline.
 ## OUTPUTS
 
-### [DatabasePermission[]]
+### `DatabasePermission[]`
+### Returns an array of DatabasePermission objects.
 ## NOTES
 
 ## RELATED LINKS

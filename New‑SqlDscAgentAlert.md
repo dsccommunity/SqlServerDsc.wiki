@@ -169,12 +169,14 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### Microsoft.SqlServer.Management.Smo.Server
+### `Microsoft.SqlServer.Management.Smo.Server`
 ### SQL Server Database Engine instance object.
 ## OUTPUTS
 
-### `[Microsoft.SqlServer.Management.Smo.Agent.Alert]` if passing parameter **PassThru**,
-###  otherwise none.
+### `Microsoft.SqlServer.Management.Smo.Agent.Alert`
+### Returns the created alert object when using the **PassThru** parameter.
+### None.
+### No output when the **PassThru** parameter is not specified.
 ## NOTES
 Either -Severity or -MessageId must be specified (mutually exclusive).
 

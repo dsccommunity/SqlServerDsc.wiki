@@ -332,12 +332,12 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### Microsoft.SqlServer.Management.Smo.Server
+### `Microsoft.SqlServer.Management.Smo.Server`
 ### SQL Server Database Engine instance object.
 ## OUTPUTS
 
-### `[Microsoft.SqlServer.Management.Smo.Agent.Operator]` if passing parameter **PassThru**,
-###  otherwise none.
+### `Microsoft.SqlServer.Management.Smo.Agent.Operator`
+### if passing parameter **PassThru**.
 ## NOTES
 
 ## RELATED LINKS

@@ -314,9 +314,9 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### Microsoft.SqlServer.Management.Smo.Server
+### `Microsoft.SqlServer.Management.Smo.Server`
 ### SQL Server Database Engine instance object.
-### Microsoft.SqlServer.Management.Smo.Agent.Operator
+### `Microsoft.SqlServer.Management.Smo.Agent.Operator`
 ### SQL Agent Operator object.
 ## OUTPUTS
 

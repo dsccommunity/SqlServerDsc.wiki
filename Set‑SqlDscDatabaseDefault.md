@@ -232,13 +232,15 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### Microsoft.SqlServer.Management.Smo.Server
+### `Microsoft.SqlServer.Management.Smo.Server`
 ### Server object accepted from the pipeline (ServerObject parameter set).
-### Microsoft.SqlServer.Management.Smo.Database
+### `Microsoft.SqlServer.Management.Smo.Database`
 ### Database object accepted from the pipeline (DatabaseObject parameter set).
 ## OUTPUTS
 
-### None. But when **PassThru** is specified the output is `[Microsoft.SqlServer.Management.Smo.Database]`.
+### None.
+### `Microsoft.SqlServer.Management.Smo.Database`
+### When **PassThru** is specified.
 ## NOTES
 
 ## RELATED LINKS

@@ -105,9 +105,11 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### None.
 ## OUTPUTS
 
-### `[System.UInt32[]]`
+### `System.UInt32[]`
+### Returns an array of trace flags as unsigned 32-bit integer values.
 ## NOTES
 
 ## RELATED LINKS

@@ -188,9 +188,16 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### `Microsoft.SqlServer.Management.Smo.Server`
+### Server object accepted from the pipeline.
+### `Microsoft.SqlServer.Management.Smo.Login`
+### Login object accepted from the pipeline.
+### `Microsoft.SqlServer.Management.Smo.ServerRole`
+### ServerRole object accepted from the pipeline.
 ## OUTPUTS
 
-### [Microsoft.SqlServer.Management.Smo.ServerPermissionInfo[]]
+### `Microsoft.SqlServer.Management.Smo.ServerPermissionInfo[]`
+### Returns server permissions for the specified principal.
 ## NOTES
 If specifying `-ErrorAction 'SilentlyContinue'` then the command will silently
 ignore if the principal (parameter **Name**) is not present.

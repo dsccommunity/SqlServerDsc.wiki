@@ -130,13 +130,13 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### Microsoft.SqlServer.Management.Smo.FileGroup
+### `Microsoft.SqlServer.Management.Smo.FileGroup`
 ### FileGroup objects that will be added to the Database.
 ## OUTPUTS
 
-### None
+### None.
 ### This cmdlet does not generate output by default.
-### Microsoft.SqlServer.Management.Smo.FileGroup[]
+### `Microsoft.SqlServer.Management.Smo.FileGroup[]`
 ### When the PassThru parameter is specified, returns the FileGroup objects that were added.
 ## NOTES
 

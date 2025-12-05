@@ -125,9 +125,12 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### `Microsoft.SqlServer.Management.Smo.Wmi.ManagedComputer`
+### Accepts input via the pipeline.
 ## OUTPUTS
 
-### `[Microsoft.SqlServer.Management.Smo.Wmi.Service[]]`
+### `Microsoft.SqlServer.Management.Smo.Wmi.Service[]`
+### An array of managed computer service objects.
 ## NOTES
 
 ## RELATED LINKS

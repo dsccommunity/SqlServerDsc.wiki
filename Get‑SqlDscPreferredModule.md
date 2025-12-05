@@ -90,9 +90,11 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### None.
 ## OUTPUTS
 
-### System.Management.Automation.PSModuleInfo
+### `PSModuleInfo`
+### Returns a PSModuleInfo object for the preferred module, or $null if not found.
 ## NOTES
 
 ## RELATED LINKS

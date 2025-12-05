@@ -490,12 +490,13 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### `[Microsoft.SqlServer.Management.Smo.Server]` Accepted from the pipeline. This cmdlet accepts a SMO Server
+### `Microsoft.SqlServer.Management.Smo.Server`
+### Accepted from the pipeline. This cmdlet accepts a SMO Server
 ### object (for example, the output of `Connect-SqlDscDatabaseEngine`) via the pipeline.
 ## OUTPUTS
 
-### `[Microsoft.SqlServer.Management.Smo.Login]` when passing parameter **PassThru**,
-###  otherwise none.
+### `Microsoft.SqlServer.Management.Smo.Login`
+### When passing parameter **PassThru**.
 ## NOTES
 This command has the confirm impact level set to medium since a login is
 created but by default it does not have any special permissions.

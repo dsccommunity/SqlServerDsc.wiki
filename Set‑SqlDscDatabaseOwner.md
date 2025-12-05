@@ -229,12 +229,13 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### Microsoft.SqlServer.Management.Smo.Database
+### `Microsoft.SqlServer.Management.Smo.Database`
 ### The database object to modify (from Get-SqlDscDatabase).
 ## OUTPUTS
 
 ### None.
-### When PassThru is specified the output is [Microsoft.SqlServer.Management.Smo.Database].
+### `Microsoft.SqlServer.Management.Smo.Database`
+### When PassThru is specified.
 ## NOTES
 
 ## RELATED LINKS

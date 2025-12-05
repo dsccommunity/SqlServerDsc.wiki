@@ -327,15 +327,15 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### None
+### None.
 ### This cmdlet does not accept input from the pipeline.
 ## OUTPUTS
 
-### None
+### None.
 ### This cmdlet does not generate output by default when using Standard or FromSpec parameter sets without PassThru.
-### Microsoft.SqlServer.Management.Smo.DataFile
+### `Microsoft.SqlServer.Management.Smo.DataFile`
 ### When using the Standard or FromSpec parameter sets with the PassThru parameter.
-### DatabaseFileSpec
+### `DatabaseFileSpec`
 ### When using the AsSpec parameter to create a specification object.
 ## NOTES
 

@@ -146,6 +146,10 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### `Microsoft.SqlServer.Management.Smo.Login`
+### Accepts a SQL Server login object via the pipeline.
+### `Microsoft.SqlServer.Management.Smo.ServerRole`
+### Accepts a SQL Server server role object via the pipeline.
 ## OUTPUTS
 
 ### None.

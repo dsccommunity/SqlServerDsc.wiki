@@ -63,9 +63,11 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### None.
 ## OUTPUTS
 
-### Microsoft.SqlServer.Management.Smo.FileGroup
+### `Microsoft.SqlServer.Management.Smo.FileGroup`
+### Returns a FileGroup object configured with the specified properties and data files.
 ## NOTES
 
 ## RELATED LINKS

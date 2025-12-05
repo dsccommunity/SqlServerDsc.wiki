@@ -129,11 +129,11 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### Microsoft.SqlServer.Management.Smo.Server
+### `Microsoft.SqlServer.Management.Smo.Server`
 ### SQL Server Management Objects (SMO) Server object representing a SQL Server instance.
 ## OUTPUTS
 
-### PSCustomObject[]
+### `PSCustomObject[]`
 ### Returns user-friendly metadata objects with configuration option details (default behavior).
 ### Microsoft.SqlServer.Management.Smo.ConfigProperty[]
 ### Returns raw SMO ConfigProperty objects when using the -Raw parameter.

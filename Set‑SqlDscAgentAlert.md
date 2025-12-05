@@ -219,16 +219,15 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### Microsoft.SqlServer.Management.Smo.Server
+### `Microsoft.SqlServer.Management.Smo.Server`
 ### SQL Server Database Engine instance object.
-### Microsoft.SqlServer.Management.Smo.Agent.Alert
+### `Microsoft.SqlServer.Management.Smo.Agent.Alert`
 ### SQL Agent Alert object to update.
 ## OUTPUTS
 
-### Microsoft.SqlServer.Management.Smo.Agent.Alert
-###     Returned when parameter **PassThru** is specified.
-### None
-###     No output is returned unless **PassThru** is specified.
+### `Microsoft.SqlServer.Management.Smo.Agent.Alert`
+### Returned when parameter **PassThru** is specified.
+### None.
 ## NOTES
 
 ## RELATED LINKS

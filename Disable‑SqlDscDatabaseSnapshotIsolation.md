@@ -188,13 +188,13 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### Microsoft.SqlServer.Management.Smo.Database
+### `Microsoft.SqlServer.Management.Smo.Database`
 ### The database object to modify (from Get-SqlDscDatabase).
 ## OUTPUTS
 
 ### None.
 ### By default, no output is returned.
-### Microsoft.SqlServer.Management.Smo.Database
+### `Microsoft.SqlServer.Management.Smo.Database`
 ### When PassThru is specified, the updated database object is returned.
 ## NOTES
 

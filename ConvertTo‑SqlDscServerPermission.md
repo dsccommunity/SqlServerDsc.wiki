@@ -48,9 +48,12 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### `Microsoft.SqlServer.Management.Smo.ServerPermissionInfo[]`
+### Accepts server permission info objects via the pipeline.
 ## OUTPUTS
 
-### [ServerPermission[]]
+### `ServerPermission[]`
+### Returns an array of ServerPermission objects.
 ## NOTES
 
 ## RELATED LINKS

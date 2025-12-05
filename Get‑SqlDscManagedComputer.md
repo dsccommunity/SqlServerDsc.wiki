@@ -49,9 +49,11 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### None.
 ## OUTPUTS
 
-### `[Microsoft.SqlServer.Management.Smo.Wmi.ManagedComputer]`
+### `Microsoft.SqlServer.Management.Smo.Wmi.ManagedComputer`
+### A managed computer object representing the SQL Server instance.
 ## NOTES
 
 ## RELATED LINKS

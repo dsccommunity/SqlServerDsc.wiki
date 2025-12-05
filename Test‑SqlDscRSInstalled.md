@@ -56,9 +56,10 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### None.
 ## OUTPUTS
 
-### System.Boolean
+### `System.Boolean`
 ### Returns $true if the specified instance exists and $false if it does not.
 ## NOTES
 

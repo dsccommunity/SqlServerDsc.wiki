@@ -210,9 +210,11 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### None.
 ## OUTPUTS
 
-### System.IO.FileInfo
+### `System.IO.FileInfo`
+### Returns a FileInfo object representing the downloaded media file.
 ## NOTES
 
 ## RELATED LINKS

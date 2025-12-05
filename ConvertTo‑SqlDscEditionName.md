@@ -52,11 +52,12 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### None.
 ## OUTPUTS
 
-### System.Management.Automation.PSCustomObject
+### `System.Management.Automation.PSCustomObject`
+### Returns a custom object with EditionId, Edition, and EditionName properties.
 ## NOTES
-Author: SqlServerDsc
 
 ## RELATED LINKS
 

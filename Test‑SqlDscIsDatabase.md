@@ -88,11 +88,11 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### `[Microsoft.SqlServer.Management.Smo.Server]`
+### `Microsoft.SqlServer.Management.Smo.Server`
 ### The server object can be provided via the pipeline to **ServerObject**.
 ## OUTPUTS
 
-### `[System.Boolean]`
+### `System.Boolean`
 ### Returns `$true` if the target object is a database; otherwise, `$false`.
 ## NOTES
 

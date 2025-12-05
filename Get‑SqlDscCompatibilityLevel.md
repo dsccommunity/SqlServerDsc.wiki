@@ -83,11 +83,11 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### Microsoft.SqlServer.Management.Smo.Server
+### `Microsoft.SqlServer.Management.Smo.Server`
 ### The server object to get supported compatibility levels for.
 ## OUTPUTS
 
-### System.String[]
+### `System.String[]`
 ### Returns an array of supported compatibility level names (e.g., 'Version160', 'Version150').
 ## NOTES
 

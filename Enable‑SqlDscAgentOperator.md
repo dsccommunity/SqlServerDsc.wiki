@@ -155,9 +155,9 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### Microsoft.SqlServer.Management.Smo.Server
+### `Microsoft.SqlServer.Management.Smo.Server`
 ### When using the ServerObject parameter set, a Server object can be piped in.
-### Microsoft.SqlServer.Management.Smo.Agent.Operator
+### `Microsoft.SqlServer.Management.Smo.Agent.Operator`
 ### When using the OperatorObject parameter set, an Operator object can be piped in.
 ## OUTPUTS
 

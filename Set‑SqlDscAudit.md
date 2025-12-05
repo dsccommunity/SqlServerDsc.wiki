@@ -458,10 +458,16 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### `Microsoft.SqlServer.Management.Smo.Server`
+### Accepts a SQL Server server object via the pipeline.
+### `Microsoft.SqlServer.Management.Smo.Audit`
+### Accepts a SQL Server audit object via the pipeline.
 ## OUTPUTS
 
-### `[Microsoft.SqlServer.Management.Smo.Audit]` is passing parameter **PassThru**,
-###  otherwise none.
+### `Microsoft.SqlServer.Management.Smo.Audit`
+### Returns the updated audit object when using the **PassThru** parameter.
+### None.
+### No output when the **PassThru** parameter is not specified.
 ## NOTES
 This command has the confirm impact level set to high since an audit is
 unknown to be enable at the point when the command is issued.

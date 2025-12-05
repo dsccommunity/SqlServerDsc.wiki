@@ -202,9 +202,12 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### `Microsoft.SqlServer.Management.Smo.Server`
+### Accepts input via the pipeline.
 ## OUTPUTS
 
-### [System.Boolean]
+### `System.Boolean`
+### Returns the output object.
 ## NOTES
 
 ## RELATED LINKS

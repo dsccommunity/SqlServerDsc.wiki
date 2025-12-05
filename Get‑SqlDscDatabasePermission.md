@@ -105,9 +105,12 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### `Microsoft.SqlServer.Management.Smo.Server`
+### Accepts input via the pipeline.
 ## OUTPUTS
 
-### [Microsoft.SqlServer.Management.Smo.DatabasePermissionInfo[]]
+### `Microsoft.SqlServer.Management.Smo.DatabasePermissionInfo[]`
+### Returns an array of database permission information objects.
 ## NOTES
 This command excludes fixed roles like _db_datareader_ by default, and will
 always return `$null` if a fixed role is specified as **Name**.

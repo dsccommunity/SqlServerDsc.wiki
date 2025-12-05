@@ -382,10 +382,12 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### `Microsoft.SqlServer.Management.Smo.Server`
+### Specifies the SQL Server instance for audit creation.
 ## OUTPUTS
 
-### `[Microsoft.SqlServer.Management.Smo.Audit]` is passing parameter **PassThru**,
-###  otherwise none.
+### `Microsoft.SqlServer.Management.Smo.Audit`
+### When passing parameter **PassThru**.
 ## NOTES
 This command has the confirm impact level set to medium since an audit is
 created but by default is is not enabled.

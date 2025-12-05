@@ -130,14 +130,14 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### [Microsoft.SqlServer.Management.Smo.Server]
+### `Microsoft.SqlServer.Management.Smo.Server`
 ### Server object accepted from the pipeline.
-### [Microsoft.SqlServer.Management.Smo.Login]
+### `Microsoft.SqlServer.Management.Smo.Login`
 ### Login object accepted from the pipeline.
 ## OUTPUTS
 
-### [System.Boolean]
-### Returns $true if the login is enabled, $false if the login is disabled.
+### `System.Boolean`
+### Returns $true if the login is enabled; otherwise $false.
 ## NOTES
 
 ## RELATED LINKS

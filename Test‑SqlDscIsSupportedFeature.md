@@ -59,9 +59,12 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### `System.String`
+### Accepts input via the pipeline.
 ## OUTPUTS
 
-### [System.Boolean]
+### `System.Boolean`
+### Returns the output object.
 ## NOTES
 
 ## RELATED LINKS

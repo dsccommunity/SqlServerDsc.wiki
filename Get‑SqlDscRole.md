@@ -90,9 +90,12 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### `Microsoft.SqlServer.Management.Smo.Server`
+### Accepts input via the pipeline.
 ## OUTPUTS
 
-### `[Microsoft.SqlServer.Management.Smo.ServerRole[]]`
+### `Microsoft.SqlServer.Management.Smo.ServerRole[]`
+### Returns the server role objects from the instance.
 ## NOTES
 
 ## RELATED LINKS

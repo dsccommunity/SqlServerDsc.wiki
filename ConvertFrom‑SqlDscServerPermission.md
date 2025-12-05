@@ -23,7 +23,7 @@ Microsoft.SqlServer.Management.Smo.ServerPermissionSet.
 } | ConvertFrom-SqlDscServerPermission
 ```
 
-Returns an object of `[Microsoft.SqlServer.Management.Smo.ServerPermissionSet]`
+Returns an object of type `[Microsoft.SqlServer.Management.Smo.ServerPermissionSet]`
 with all the permissions set to $true that was part of the `[ServerPermission]`.
 
 ## PARAMETERS
@@ -48,9 +48,12 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### `ServerPermission`
+### Accepts a ServerPermission object via the pipeline.
 ## OUTPUTS
 
-### [Microsoft.SqlServer.Management.Smo.ServerPermissionSet]
+### `Microsoft.SqlServer.Management.Smo.ServerPermissionSet`
+### Returns a server permission set object.
 ## NOTES
 
 ## RELATED LINKS

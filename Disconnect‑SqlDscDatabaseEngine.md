@@ -96,6 +96,8 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### `Microsoft.SqlServer.Management.Smo.Server`
+### Accepts a SQL Server server object via the pipeline.
 ## OUTPUTS
 
 ### None.

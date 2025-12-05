@@ -168,6 +168,8 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### `Microsoft.SqlServer.Management.Smo.Wmi.Service`
+### Accepts input via the pipeline.
 ## OUTPUTS
 
 ### None.

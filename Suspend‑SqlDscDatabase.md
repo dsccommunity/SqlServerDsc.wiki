@@ -197,15 +197,15 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### Microsoft.SqlServer.Management.Smo.Server
+### `Microsoft.SqlServer.Management.Smo.Server`
 ### The server object from Connect-SqlDscDatabaseEngine.
-### Microsoft.SqlServer.Management.Smo.Database
+### `Microsoft.SqlServer.Management.Smo.Database`
 ### The database object to take offline (from Get-SqlDscDatabase).
 ## OUTPUTS
 
 ### None.
 ### By default, no output is returned.
-### Microsoft.SqlServer.Management.Smo.Database
+### `Microsoft.SqlServer.Management.Smo.Database`
 ### When PassThru is specified, the updated database object is returned.
 ## NOTES
 

@@ -2431,11 +2431,12 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### `[Microsoft.SqlServer.Management.Smo.Database]`
+### `Microsoft.SqlServer.Management.Smo.Database`
 ### The database object to test properties for (from Get-SqlDscDatabase).
 ## OUTPUTS
 
-### `[System.Boolean]`
+### `System.Boolean`
+### Returns `$true` if the database properties are in the desired state; otherwise `$false`.
 ## NOTES
 
 ## RELATED LINKS

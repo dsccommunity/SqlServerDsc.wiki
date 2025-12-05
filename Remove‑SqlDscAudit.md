@@ -155,6 +155,10 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### `Microsoft.SqlServer.Management.Smo.Server`
+### Accepts server objects via the pipeline.
+### `Microsoft.SqlServer.Management.Smo.Audit`
+### Accepts audit objects via the pipeline.
 ## OUTPUTS
 
 ### None.

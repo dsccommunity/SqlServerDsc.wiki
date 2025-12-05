@@ -283,10 +283,13 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### None.
 ## OUTPUTS
 
-### When PassThru is specified the function will return the setup process exit
-### code as System.Int32. Otherwise, the function does not generate any output.
+### `System.Int32`
+### The exit code from the setup process when PassThru is specified.
+### None.
+### No output is generated when PassThru is not specified.
 ## NOTES
 
 ## RELATED LINKS

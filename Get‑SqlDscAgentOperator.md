@@ -82,16 +82,14 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### Microsoft.SqlServer.Management.Smo.Server
+### `Microsoft.SqlServer.Management.Smo.Server`
 ### SQL Server Database Engine instance object.
 ## OUTPUTS
 
-### Microsoft.SqlServer.Management.Smo.Agent.Operator
-### When using the ByName parameter set, returns a single SQL Agent Operator object.
-### Microsoft.SqlServer.Management.Smo.Agent.Operator[]
-### When using the All parameter set, returns an array of SQL Agent Operator objects.
-### None
-### Returns nothing when no operators are found for the specified criteria.
+### `Microsoft.SqlServer.Management.Smo.Agent.Operator`
+### Returns a single SQL Agent Operator object when using the ByName parameter set.
+### `Microsoft.SqlServer.Management.Smo.Agent.Operator[]`
+### Returns an array of SQL Agent Operator objects when using the All parameter set.
 ## NOTES
 
 ## RELATED LINKS

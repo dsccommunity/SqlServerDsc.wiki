@@ -168,9 +168,11 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### None.
 ## OUTPUTS
 
-### `[Microsoft.SqlServer.Management.Smo.Server]`
+### `Microsoft.SqlServer.Management.Smo.Server`
+### Returns the SQL Server server object.
 ## NOTES
 
 ## RELATED LINKS

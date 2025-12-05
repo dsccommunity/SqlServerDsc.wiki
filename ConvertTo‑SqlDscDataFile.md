@@ -62,11 +62,11 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### None
+### None.
 ### This command does not accept pipeline input.
 ## OUTPUTS
 
-### Microsoft.SqlServer.Management.Smo.DataFile
+### `Microsoft.SqlServer.Management.Smo.DataFile`
 ### Returns a SMO DataFile object bound to the provided FileGroup.
 ## NOTES
 

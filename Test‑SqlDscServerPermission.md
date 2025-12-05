@@ -193,9 +193,14 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### `Microsoft.SqlServer.Management.Smo.Login`
+### Accepts input via the pipeline.
+### `Microsoft.SqlServer.Management.Smo.ServerRole`
+### Accepts input via the pipeline.
 ## OUTPUTS
 
-### [System.Boolean]
+### `System.Boolean`
+### Returns $true if the permissions are in the desired state; otherwise $false.
 ## NOTES
 The Login or ServerRole object must come from the same SQL Server instance
 where the permissions will be tested.

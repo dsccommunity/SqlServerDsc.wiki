@@ -161,9 +161,9 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### Microsoft.SqlServer.Management.Smo.Server
+### `Microsoft.SqlServer.Management.Smo.Server`
 ### SQL Server Database Engine instance object.
-### Microsoft.SqlServer.Management.Smo.Agent.Alert
+### `Microsoft.SqlServer.Management.Smo.Agent.Alert`
 ### SQL Agent Alert object to remove.
 ## OUTPUTS
 

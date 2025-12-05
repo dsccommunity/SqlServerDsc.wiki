@@ -300,10 +300,12 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### `Microsoft.SqlServer.Management.Smo.Server`
+### Accepts input via the pipeline.
 ## OUTPUTS
 
-### `[System.Data.DataSet]` when passing parameter **PassThru**, otherwise
-### outputs none.
+### `System.Data.DataSet`
+### When passing parameter **PassThru**.
 ## NOTES
 
 ## RELATED LINKS

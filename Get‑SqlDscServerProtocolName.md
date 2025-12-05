@@ -129,10 +129,10 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### None
+### None.
 ## OUTPUTS
 
-### System.Management.Automation.PSCustomObject
+### `System.Management.Automation.PSCustomObject`
 ### Returns a PSCustomObject with the properties Name, DisplayName, and ShortName.
 ## NOTES
 This command replaces the deprecated Get-ProtocolNameProperties function.

@@ -151,9 +151,12 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### `Microsoft.SqlServer.Management.Smo.Server`
+### Accepts input via the pipeline.
 ## OUTPUTS
 
-### `[Microsoft.SqlServer.Management.Smo.ServerRole]`
+### `Microsoft.SqlServer.Management.Smo.ServerRole`
+### Returns the newly created server role.
 ## NOTES
 
 ## RELATED LINKS

@@ -155,9 +155,9 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### Microsoft.SqlServer.Management.Smo.Server
+### `Microsoft.SqlServer.Management.Smo.Server`
 ### Specifies a server connection object.
-### Microsoft.SqlServer.Management.Smo.Login
+### `Microsoft.SqlServer.Management.Smo.Login`
 ### Specifies a login object.
 ## OUTPUTS
 

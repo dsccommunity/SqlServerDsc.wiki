@@ -35,7 +35,7 @@ $serverObject = Connect-SqlDscDatabaseEngine -InstanceName 'MyInstance'
 $sqlServerObject | Enable-SqlDscAudit -Name 'MyFileAudit'
 ```
 
-Enables the audit named **MyFileAudit**.
+Enables the audit named 'MyFileAudit'.
 
 ## PARAMETERS
 
@@ -155,6 +155,10 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### `Microsoft.SqlServer.Management.Smo.Server`
+### Accepts a SQL Server server object via the pipeline.
+### `Microsoft.SqlServer.Management.Smo.Audit`
+### Accepts an audit object via the pipeline.
 ## OUTPUTS
 
 ### None.

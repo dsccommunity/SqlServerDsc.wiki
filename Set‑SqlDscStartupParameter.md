@@ -32,7 +32,7 @@ on the server where the command in run.
 ### EXAMPLE 2
 ```
 $serviceObject = Get-SqlDscManagedComputerService -ServiceType 'DatabaseEngine'
-Set-SqlDscTraceFlag -ServiceObject $serviceObject -TraceFlag 4199
+Set-SqlDscStartupParameter -ServiceObject $serviceObject -TraceFlag 4199
 ```
 
 Replaces the trace flags with 4199 on the Database Engine default instance
@@ -40,7 +40,7 @@ on the server where the command in run.
 
 ### EXAMPLE 3
 ```
-Set-SqlDscTraceFlag -InstanceName 'SQL2022' -TraceFlag @()
+Set-SqlDscStartupParameter -InstanceName 'SQL2022' -TraceFlag @()
 ```
 
 Removes all the trace flags from the Database Engine instance 'SQL2022'
@@ -178,9 +178,12 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### `Microsoft.SqlServer.Management.Smo.Wmi.Service`
+### Accepts input via the pipeline.
 ## OUTPUTS
 
 ### None.
+### This command does not generate any output.
 ## NOTES
 This command should support setting the values according to this documentation:
 https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/database-engine-service-startup-options

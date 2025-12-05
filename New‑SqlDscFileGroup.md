@@ -249,13 +249,13 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### None
+### None.
 ### This cmdlet does not accept input from the pipeline.
 ## OUTPUTS
 
-### Microsoft.SqlServer.Management.Smo.FileGroup
+### `Microsoft.SqlServer.Management.Smo.FileGroup`
 ### When creating a FileGroup with or without an associated Database (not using -AsSpec).
-### DatabaseFileGroupSpec
+### `DatabaseFileGroupSpec`
 ### When using the -AsSpec parameter to create a specification object.
 ## NOTES
 

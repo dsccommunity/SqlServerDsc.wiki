@@ -171,9 +171,9 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### [Microsoft.SqlServer.Management.Smo.Server]
+### `Microsoft.SqlServer.Management.Smo.Server`
 ### Server object accepted from the pipeline (ServerObject parameter set).
-### [Microsoft.SqlServer.Management.Smo.Login]
+### `Microsoft.SqlServer.Management.Smo.Login`
 ### Login object accepted from the pipeline (LoginObject parameter set).
 ## OUTPUTS
 

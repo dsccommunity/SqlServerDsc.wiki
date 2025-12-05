@@ -178,6 +178,8 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### `Microsoft.SqlServer.Management.Smo.Server`
+### The SQL Server instance connection object to configure.
 ## OUTPUTS
 
 ### None.
