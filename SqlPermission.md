@@ -3,7 +3,7 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **InstanceName** | Key | System.String | The name of the _SQL Server_ instance to be configured. Default value is `'MSSQLSERVER'`. | |
-| **Name** | Key | System.String | The name of the user that should be granted or denied the permission. | |
+| **Name** | Key | System.String | The name of the principal (login or server role) that should be granted or denied the permission. | |
 | **Credential** | Write | System.Management.Automation.PSCredential | Specifies the credential to use to connect to the _SQL Server_ instance. If parameter **Credential'* is not provided then the resource instance is run using the credential that runs the configuration. | |
 | **Permission** | Write | ServerPermission[] | An array of server permissions to enforce. Any permission that is not part of the desired state will be revoked. Must provide all permission states (`Grant`, `Deny`, `GrantWithGrant`) with at least an empty string array for the advanced type `ServerPermission`'s property `Permission`. Valid permission names can be found in the article [ServerPermissionSet Class properties](https://docs.microsoft.com/en-us/dotnet/api/microsoft.sqlserver.management.smo.serverpermissionset#properties). This is an array of CIM instances of advanced type `ServerPermission` from the namespace `root/Microsoft/Windows/DesiredStateConfiguration`. | |
 | **PermissionToExclude** | Write | ServerPermission[] | An array of server permissions to exclude (revoke) from the current state. Valid permission names can be found in the article [ServerPermissionSet Class properties](https://docs.microsoft.com/en-us/dotnet/api/microsoft.sqlserver.management.smo.serverpermissionset#properties). This is an array of CIM instances of advanced type `ServerPermission` from the namespace `root/Microsoft/Windows/DesiredStateConfiguration`. | |
@@ -14,13 +14,19 @@
 ## Description
 
 The `SqlPermission` DSC resource is used to grant, deny or revoke
-Server permissions for a login. For more information about permissions,
-please read the article [Permissions (Database Engine)](https://docs.microsoft.com/en-us/sql/relational-databases/security/permissions-database-engine).
+server permissions for a login or server role. For more information about
+permissions, please read the article [Permissions (Database Engine)](https://docs.microsoft.com/en-us/sql/relational-databases/security/permissions-database-engine).
 
 > [!CAUTION]
 > When revoking permission with PermissionState 'GrantWithGrant', both the
 > grantee and _all the other users the grantee has granted the same permission_
 > _to_, will also get their permission revoked.
+
+> [!NOTE]
+> The parameter **Name** can specify either a login or a server role. If
+> a name exists as both a login and a server role, the login will take
+> precedence. To avoid ambiguity, use unique names for logins and server
+> roles.
 
 ## Requirements
 
