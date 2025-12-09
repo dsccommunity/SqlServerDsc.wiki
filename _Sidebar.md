@@ -7,6 +7,7 @@
 - [Add-SqlDscTraceFlag](Add‑SqlDscTraceFlag)
 - [Assert-SqlDscAgentOperator](Assert‑SqlDscAgentOperator)
 - [Assert-SqlDscLogin](Assert‑SqlDscLogin)
+- [Backup-SqlDscDatabase](Backup‑SqlDscDatabase)
 - [Complete-SqlDscFailoverCluster](Complete‑SqlDscFailoverCluster)
 - [Complete-SqlDscImage](Complete‑SqlDscImage)
 - [Connect-SqlDscDatabaseEngine](Connect‑SqlDscDatabaseEngine)
