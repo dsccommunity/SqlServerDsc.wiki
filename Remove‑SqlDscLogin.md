@@ -5,14 +5,14 @@ Removes a SQL Server login.
 
 ### ServerObject
 ```
-Remove-SqlDscLogin -ServerObject <Server> -Name <String> [-Force] [-Refresh]
+Remove-SqlDscLogin -ServerObject <Server> -Name <String> [-KillActiveSessions] [-Force] [-Refresh]
  [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### LoginObject
 ```
-Remove-SqlDscLogin -LoginObject <Login> [-Force] [-WhatIf] [-Confirm]
- [<CommonParameters>]
+Remove-SqlDscLogin -LoginObject <Login> [-KillActiveSessions] [-Force] 
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -37,10 +37,37 @@ $serverObject | Remove-SqlDscLogin -Name 'MyLogin'
 
 Removes the login named **MyLogin**.
 
+### EXAMPLE 3
+```
+$serverObject = Connect-SqlDscDatabaseEngine -InstanceName 'MyInstance'
+$serverObject | Remove-SqlDscLogin -Name 'MyLogin' -KillActiveSessions -Force
+```
+
+Removes the login named **MyLogin** after terminating any active sessions
+for the login.
+
 ## PARAMETERS
 
 ### -Force
 Specifies that the login should be removed without any confirmation.
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -KillActiveSessions
+Specifies that any active sessions for the login should be terminated
+before attempting to drop the login.
+This is useful when the login has
+active connections that would otherwise prevent the drop operation.
 
 ```yaml
 Type: SwitchParameter
