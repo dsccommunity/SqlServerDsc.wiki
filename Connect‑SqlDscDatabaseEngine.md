@@ -5,14 +5,15 @@ Connect to a SQL Server Database Engine and return the server object.
 
 ### SqlServer (Default)
 ```
-Connect-SqlDscDatabaseEngine [-ServerName <String>] [-InstanceName <String>] [-StatementTimeout <Int32>]
- [-Encrypt] [<CommonParameters>]
+Connect-SqlDscDatabaseEngine [-ServerName <String>] [-InstanceName <String>] [-Protocol <String>]
+ [-Port <UInt16>] [-StatementTimeout <Int32>] [-Encrypt] 
+ [<CommonParameters>]
 ```
 
 ### SqlServerWithCredential
 ```
 Connect-SqlDscDatabaseEngine [-ServerName <String>] [-InstanceName <String>] -Credential <PSCredential>
- [-LoginType <String>] [-StatementTimeout <Int32>] [-Encrypt] 
+ [-LoginType <String>] [-Protocol <String>] [-Port <UInt16>] [-StatementTimeout <Int32>] [-Encrypt]
  [<CommonParameters>]
 ```
 
@@ -56,6 +57,24 @@ Connect-SqlDscDatabaseEngine -LoginType 'SqlLogin' -Credential ([System.Manageme
 ```
 
 Connects to the default instance on the local server using the SQL login 'sa'.
+
+### EXAMPLE 6
+```
+Connect-SqlDscDatabaseEngine -ServerName '192.168.1.1' -InstanceName 'MyInstance' -Protocol 'tcp' -Port 50200
+```
+
+Connects to the named instance 'MyInstance' on server '192.168.1.1' using
+TCP/IP on port 50200.
+The connection string format is 'tcp:192.168.1.1\MyInstance,50200'.
+
+### EXAMPLE 7
+```
+Connect-SqlDscDatabaseEngine -ServerName '192.168.1.1' -Protocol 'tcp' -Port 1433
+```
+
+Connects to the default instance on server '192.168.1.1' using TCP/IP on
+port 1433.
+The connection string format is 'tcp:192.168.1.1,1433'.
 
 ## PARAMETERS
 
@@ -131,6 +150,51 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
+### -Port
+Specifies the TCP port number to use when connecting to the SQL Server
+instance.
+This parameter is only applicable when connecting via TCP/IP
+(Protocol = 'tcp').
+Valid values are 1-65535.
+
+If not specified for a named instance, the SQL Server Browser service
+will be used to determine the port.
+For default instances, port 1433
+is used by default.
+
+```yaml
+Type: UInt16
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: 0
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Protocol
+Specifies the network protocol to use when connecting to the SQL Server
+instance.
+Valid values are 'tcp' for TCP/IP, 'np' for Named Pipes,
+and 'lpc' for Shared Memory.
+
+If not specified, the connection will use the default protocol order
+configured on the client.
+
+```yaml
+Type: String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### -ServerName
 String containing the host name of the SQL Server to connect to.
 Default value is the current computer name.
@@ -174,6 +238,8 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ### `Microsoft.SqlServer.Management.Smo.Server`
 ### Returns the SQL Server server object.
 ## NOTES
+The protocol values ('tcp', 'np', 'lpc') are lowercase to match the SQL
+Server connection string prefix format, e.g., 'tcp:ServerName\Instance,Port'.
 
 ## RELATED LINKS
 
