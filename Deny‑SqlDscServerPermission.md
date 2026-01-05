@@ -27,9 +27,8 @@ object (from Get-SqlDscLogin) or a ServerRole object (from Get-SqlDscRole).
 ```
 $serverInstance = Connect-SqlDscDatabaseEngine
 $login = $serverInstance | Get-SqlDscLogin -Name 'MyLogin'
-```
-
 Deny-SqlDscServerPermission -Login $login -Permission ConnectSql, ViewServerState
+```
 
 Denies the specified permissions to the login 'MyLogin'.
 
@@ -37,9 +36,8 @@ Denies the specified permissions to the login 'MyLogin'.
 ```
 $serverInstance = Connect-SqlDscDatabaseEngine
 $role = $serverInstance | Get-SqlDscRole -Name 'MyRole'
-```
-
 $role | Deny-SqlDscServerPermission -Permission AlterAnyDatabase -Force
+```
 
 Denies the specified permissions to the role 'MyRole' without prompting for confirmation.
 

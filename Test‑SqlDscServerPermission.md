@@ -39,9 +39,8 @@ a Login object (from Get-SqlDscLogin) or a ServerRole object (from Get-SqlDscRol
 ```
 $serverInstance = Connect-SqlDscDatabaseEngine
 $login = $serverInstance | Get-SqlDscLogin -Name 'MyLogin'
-```
-
 $isInDesiredState = Test-SqlDscServerPermission -Login $login -Grant -Permission ConnectSql, ViewServerState
+```
 
 Tests if the specified permissions are granted to the login 'MyLogin'.
 
@@ -49,9 +48,8 @@ Tests if the specified permissions are granted to the login 'MyLogin'.
 ```
 $serverInstance = Connect-SqlDscDatabaseEngine
 $role = $serverInstance | Get-SqlDscRole -Name 'MyRole'
-```
-
 $isInDesiredState = $role | Test-SqlDscServerPermission -Grant -Permission AlterAnyDatabase -WithGrant
+```
 
 Tests if the specified permissions are granted with grant option to the role 'MyRole'.
 
@@ -59,9 +57,8 @@ Tests if the specified permissions are granted with grant option to the role 'My
 ```
 $serverInstance = Connect-SqlDscDatabaseEngine
 $login = $serverInstance | Get-SqlDscLogin -Name 'MyLogin'
-```
-
 $isInDesiredState = Test-SqlDscServerPermission -Login $login -Grant -Permission @()
+```
 
 Tests if the login 'MyLogin' has no permissions granted (empty permission set).
 

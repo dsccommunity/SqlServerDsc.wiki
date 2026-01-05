@@ -27,9 +27,8 @@ object (from Get-SqlDscLogin) or a ServerRole object (from Get-SqlDscRole).
 ```
 $serverInstance = Connect-SqlDscDatabaseEngine
 $login = $serverInstance | Get-SqlDscLogin -Name 'MyLogin'
-```
-
 Grant-SqlDscServerPermission -Login $login -Permission ConnectSql, ViewServerState
+```
 
 Grants the specified permissions to the login 'MyLogin'.
 
@@ -37,18 +36,16 @@ Grants the specified permissions to the login 'MyLogin'.
 ```
 $serverInstance = Connect-SqlDscDatabaseEngine
 $role = $serverInstance | Get-SqlDscRole -Name 'MyRole'
-```
-
 $role | Grant-SqlDscServerPermission -Permission AlterAnyDatabase -WithGrant -Force
+```
 
 Grants the specified permissions with grant option to the role 'MyRole' without prompting for confirmation.
 
 ### EXAMPLE 3
 ```
 $serverInstance = Connect-SqlDscDatabaseEngine
-```
-
 $serverInstance | Get-SqlDscLogin | Grant-SqlDscServerPermission -Permission ConnectSql
+```
 
 Grants ConnectSql permission to all logins from the pipeline.
 

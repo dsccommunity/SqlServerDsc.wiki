@@ -61,7 +61,8 @@ $fileGroup = New-SqlDscFileGroup -Name 'MyFileGroup'
 Add-SqlDscFileGroup -Database $database -FileGroup $fileGroup
 ```
 
-Creates a standalone FileGroup that can be added to a Database later.
+Creates a standalone FileGroup that can be added to a Database later
+using Add-SqlDscFileGroup.
 
 ### EXAMPLE 4
 ```

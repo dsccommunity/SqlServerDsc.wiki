@@ -36,9 +36,8 @@ principal has exactly the permissions specified.
 ```
 $serverInstance = Connect-SqlDscDatabaseEngine
 $login = $serverInstance | Get-SqlDscLogin -Name 'MyLogin'
-```
-
 Set-SqlDscServerPermission -Login $login -Grant ConnectSql, ViewServerState
+```
 
 Sets the exact granted permissions for the login 'MyLogin'.
 Any other
@@ -48,9 +47,8 @@ granted permissions will be revoked.
 ```
 $serverInstance = Connect-SqlDscDatabaseEngine
 $login = $serverInstance | Get-SqlDscLogin -Name 'MyLogin'
-```
-
 Set-SqlDscServerPermission -Login $login -Grant ConnectSql -GrantWithGrant AlterAnyDatabase -Deny ViewAnyDatabase
+```
 
 Sets exact permissions for the login 'MyLogin': grants ConnectSql,
 grants AlterAnyDatabase with grant option, and denies ViewAnyDatabase.
@@ -60,9 +58,8 @@ Any other permissions will be revoked.
 ```
 $serverInstance = Connect-SqlDscDatabaseEngine
 $role = $serverInstance | Get-SqlDscRole -Name 'MyRole'
-```
-
 $role | Set-SqlDscServerPermission -Grant @() -Force
+```
 
 Revokes all granted permissions from the role 'MyRole' without prompting
 for confirmation.

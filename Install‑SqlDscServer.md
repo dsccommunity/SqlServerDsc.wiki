@@ -72,73 +72,6 @@ Install-SqlDscServer [-Install] [-AcceptLicensingTerms] [-SuppressPrivacyStateme
  [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
-### PrepareImage
-```
-Install-SqlDscServer [-PrepareImage] [-AcceptLicensingTerms] [-IAcknowledgeEntCalLimits] -MediaPath <String>
- [-Enu] [-UpdateEnabled] [-UpdateSource <String>] -Features <String[]> [-InstallSharedDir <String>]
- [-InstallSharedWowDir <String>] [-InstanceDir <String>] [-InstanceId <String>] [-PBEngSvcAccount <String>]
- [-PBEngSvcPassword <SecureString>] [-PBEngSvcStartupType <String>] [-PBStartPortRange <UInt16>]
- [-PBEndPortRange <UInt16>] [-PBScaleOut] [-Timeout <UInt32>] [-Force] 
- [-WhatIf] [-Confirm] [<CommonParameters>]
-```
-
-### Upgrade
-```
-Install-SqlDscServer [-Upgrade] [-AcceptLicensingTerms] -MediaPath <String> -InstanceName <String> [-Enu]
- [-UpdateEnabled] [-UpdateSource <String>] [-InstanceDir <String>] [-InstanceId <String>]
- [-ProductKey <String>] [-BrowserSvcStartupType <String>] [-FTUpgradeOption <String>] [-ISSvcAccount <String>]
- [-ISSvcPassword <SecureString>] [-ISSvcStartupType <String>] [-AllowUpgradeForSSRSSharePointMode]
- [-AllowDqRemoval] [-FailoverClusterRollOwnership <UInt16>] [-ProductCoveredBySA] [-Timeout <UInt32>] [-Force]
- [-WhatIf] [-Confirm] [<CommonParameters>]
-```
-
-### EditionUpgrade
-```
-Install-SqlDscServer [-EditionUpgrade] [-AcceptLicensingTerms] -MediaPath <String> -InstanceName <String>
- -ProductKey <String> [-SkipRules <String[]>] [-ProductCoveredBySA] [-Timeout <UInt32>] [-Force]
- [-WhatIf] [-Confirm] [<CommonParameters>]
-```
-
-### InstallFailoverCluster
-```
-Install-SqlDscServer [-InstallFailoverCluster] [-AcceptLicensingTerms] [-IAcknowledgeEntCalLimits]
- -MediaPath <String> -InstanceName <String> [-Enu] [-UpdateEnabled] [-UpdateSource <String>]
- -Features <String[]> [-InstallSharedDir <String>] [-InstallSharedWowDir <String>] [-InstanceDir <String>]
- [-InstanceId <String>] [-PBEngSvcAccount <String>] [-PBEngSvcPassword <SecureString>]
- [-PBEngSvcStartupType <String>] [-PBStartPortRange <UInt16>] [-PBEndPortRange <UInt16>] [-PBScaleOut]
- [-ProductKey <String>] [-AgtSvcAccount <String>] [-AgtSvcPassword <SecureString>] [-ASBackupDir <String>]
- [-ASCollation <String>] [-ASConfigDir <String>] [-ASDataDir <String>] [-ASLogDir <String>]
- [-ASTempDir <String>] [-ASServerMode <String>] [-ASSvcAccount <String>] [-ASSvcPassword <SecureString>]
- [-ASSvcStartupType <String>] [-ASSysAdminAccounts <String[]>] [-ASProviderMSOLAP] -InstallSqlDataDir <String>
- [-SqlBackupDir <String>] [-SecurityMode <String>] [-SAPwd <SecureString>] [-SqlCollation <String>]
- [-SqlSvcAccount <String>] [-SqlSvcPassword <SecureString>] [-SqlSvcStartupType <String>]
- -SqlSysAdminAccounts <String[]> [-SqlTempDbDir <String>] [-SqlTempDbLogDir <String>]
- [-SqlTempDbFileCount <UInt16>] [-SqlTempDbFileSize <UInt16>] [-SqlTempDbFileGrowth <UInt16>]
- [-SqlTempDbLogFileSize <UInt16>] [-SqlTempDbLogFileGrowth <UInt16>] [-SqlUserDbDir <String>]
- [-SqlUserDbLogDir <String>] [-FileStreamLevel <UInt16>] [-FileStreamShareName <String>]
- [-ISSvcAccount <String>] [-ISSvcPassword <SecureString>] [-ISSvcStartupType <String>]
- [-RsInstallMode <String>] [-RSSvcAccount <String>] [-RSSvcPassword <SecureString>]
- [-RSSvcStartupType <String>] [-FailoverClusterGroup <String>] [-FailoverClusterDisks <String[]>]
- -FailoverClusterNetworkName <String> -FailoverClusterIPAddresses <String[]> [-SkipRules <String[]>]
- [-ProductCoveredBySA] [-Timeout <UInt32>] [-Force] [-WhatIf] [-Confirm]
- [<CommonParameters>]
-```
-
-### PrepareFailoverCluster
-```
-Install-SqlDscServer [-PrepareFailoverCluster] [-AcceptLicensingTerms] [-IAcknowledgeEntCalLimits]
- -MediaPath <String> -InstanceName <String> [-Enu] [-UpdateEnabled] [-UpdateSource <String>]
- -Features <String[]> [-InstallSharedDir <String>] [-InstallSharedWowDir <String>] [-InstanceDir <String>]
- [-InstanceId <String>] [-PBEngSvcAccount <String>] [-PBEngSvcPassword <SecureString>]
- [-PBEngSvcStartupType <String>] [-PBStartPortRange <UInt16>] [-PBEndPortRange <UInt16>] [-PBScaleOut]
- [-ProductKey <String>] [-AgtSvcAccount <String>] [-AgtSvcPassword <SecureString>] [-ASSvcAccount <String>]
- [-ASSvcPassword <SecureString>] [-SqlSvcAccount <String>] [-SqlSvcPassword <SecureString>]
- [-FileStreamLevel <UInt16>] [-FileStreamShareName <String>] [-ISSvcAccount <String>]
- [-ISSvcPassword <SecureString>] [-ISSvcStartupType <String>] [-RsInstallMode <String>]
- [-RSSvcAccount <String>] [-RSSvcPassword <SecureString>] [-RSSvcStartupType <String>] [-ProductCoveredBySA]
- [-Timeout <UInt32>] [-Force] [-WhatIf] [-Confirm] [<CommonParameters>]
-```
-
 ### UsingConfigurationFile
 ```
 Install-SqlDscServer -ConfigurationFile <String> -MediaPath <String> [-AgtSvcPassword <SecureString>]
@@ -184,41 +117,6 @@ Install-SqlDscServer -ConfigurationFile 'MySqlConfig.ini' -MediaPath 'E:\'
 
 Installs SQL Server using the configuration file 'MySqlConfig.ini'.
 
-### EXAMPLE 5
-```
-Install-SqlDscServer -PrepareImage -AcceptLicensingTerms -Features 'SQLENGINE' -InstanceId 'MyInstance' -MediaPath 'E:\'
-```
-
-Prepares the server for using the database engine for an instance named 'MyInstance'.
-
-### EXAMPLE 6
-```
-Install-SqlDscServer -Upgrade -AcceptLicensingTerms -InstanceName 'MyInstance' -MediaPath 'E:\'
-```
-
-Upgrades the instance 'MyInstance' with the SQL Server version that is provided by the media path.
-
-### EXAMPLE 7
-```
-Install-SqlDscServer -EditionUpgrade -AcceptLicensingTerms -ProductKey 'NewEditionProductKey' -InstanceName 'MyInstance' -MediaPath 'E:\'
-```
-
-Upgrades the instance 'MyInstance' with the SQL Server edition that is provided by the media path.
-
-### EXAMPLE 8
-```
-Install-SqlDscServer -InstallFailoverCluster -AcceptLicensingTerms -InstanceName 'MyInstance' -Features 'SQLENGINE' -InstallSqlDataDir 'D:\MSSQL\Data' -SqlSysAdminAccounts @('MyAdminAccount') -FailoverClusterNetworkName 'TestCluster01A' -FailoverClusterIPAddresses 'IPv4;192.168.0.46;ClusterNetwork1;255.255.255.0' -MediaPath 'E:\'
-```
-
-Installs the database engine in a failover cluster with the instance name 'MyInstance'.
-
-### EXAMPLE 9
-```
-Install-SqlDscServer -PrepareFailoverCluster -AcceptLicensingTerms -InstanceName 'MyInstance' -Features 'SQLENGINE' -MediaPath 'E:\'
-```
-
-Prepares to installs the database engine in a failover cluster with the instance name 'MyInstance'.
-
 ## PARAMETERS
 
 ### -AcceptLicensingTerms
@@ -230,7 +128,7 @@ setup executable normally ask for.
 
 ```yaml
 Type: SwitchParameter
-Parameter Sets: InstallAzureArcAgent, InstallRole, Install, PrepareImage, Upgrade, EditionUpgrade, InstallFailoverCluster, PrepareFailoverCluster
+Parameter Sets: InstallAzureArcAgent, InstallRole, Install
 Aliases:
 
 Required: True
@@ -260,7 +158,7 @@ See the notes section for more information.
 
 ```yaml
 Type: String
-Parameter Sets: InstallRole, Install, InstallFailoverCluster, PrepareFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -275,7 +173,7 @@ See the notes section for more information.
 
 ```yaml
 Type: SecureString
-Parameter Sets: InstallRole, Install, InstallFailoverCluster, PrepareFailoverCluster, UsingConfigurationFile
+Parameter Sets: InstallRole, Install, UsingConfigurationFile
 Aliases:
 
 Required: False
@@ -300,43 +198,12 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -AllowDqRemoval
-Specifies whether to allow removal of Data Quality (DQ) Services during
-upgrade to SQL Server 2025 (17.x) and later versions.
-
-```yaml
-Type: SwitchParameter
-Parameter Sets: Upgrade
-Aliases:
-
-Required: False
-Position: Named
-Default value: False
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -AllowUpgradeForSSRSSharePointMode
-See the notes section for more information.
-
-```yaml
-Type: SwitchParameter
-Parameter Sets: Upgrade
-Aliases:
-
-Required: False
-Position: Named
-Default value: False
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
 ### -ASBackupDir
 See the notes section for more information.
 
 ```yaml
 Type: String
-Parameter Sets: InstallRole, Install, InstallFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -351,7 +218,7 @@ See the notes section for more information.
 
 ```yaml
 Type: String
-Parameter Sets: InstallRole, Install, InstallFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -366,7 +233,7 @@ See the notes section for more information.
 
 ```yaml
 Type: String
-Parameter Sets: InstallRole, Install, InstallFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -381,7 +248,7 @@ See the notes section for more information.
 
 ```yaml
 Type: String
-Parameter Sets: InstallRole, Install, InstallFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -396,7 +263,7 @@ See the notes section for more information.
 
 ```yaml
 Type: String
-Parameter Sets: InstallRole, Install, InstallFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -411,7 +278,7 @@ See the notes section for more information.
 
 ```yaml
 Type: SwitchParameter
-Parameter Sets: InstallRole, Install, InstallFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -426,7 +293,7 @@ See the notes section for more information.
 
 ```yaml
 Type: String
-Parameter Sets: InstallRole, Install, InstallFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -441,7 +308,7 @@ See the notes section for more information.
 
 ```yaml
 Type: String
-Parameter Sets: InstallRole, Install, InstallFailoverCluster, PrepareFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -456,7 +323,7 @@ See the notes section for more information.
 
 ```yaml
 Type: SecureString
-Parameter Sets: InstallRole, Install, InstallFailoverCluster, PrepareFailoverCluster, UsingConfigurationFile
+Parameter Sets: InstallRole, Install, UsingConfigurationFile
 Aliases:
 
 Required: False
@@ -471,7 +338,7 @@ See the notes section for more information.
 
 ```yaml
 Type: String
-Parameter Sets: InstallRole, Install, InstallFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -486,7 +353,7 @@ See the notes section for more information.
 
 ```yaml
 Type: String[]
-Parameter Sets: InstallRole, Install, InstallFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -501,7 +368,7 @@ See the notes section for more information.
 
 ```yaml
 Type: String
-Parameter Sets: InstallRole, Install, InstallFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -693,7 +560,7 @@ See the notes section for more information.
 
 ```yaml
 Type: String
-Parameter Sets: InstallRole, Install, Upgrade
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -722,21 +589,6 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -EditionUpgrade
-Specifies the setup action EditionUpgrade.
-
-```yaml
-Type: SwitchParameter
-Parameter Sets: EditionUpgrade
-Aliases:
-
-Required: True
-Position: Named
-Default value: False
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
 ### -EnableRanU
 See the notes section for more information.
 
@@ -757,87 +609,12 @@ See the notes section for more information.
 
 ```yaml
 Type: SwitchParameter
-Parameter Sets: InstallRole, Install, PrepareImage, Upgrade, InstallFailoverCluster, PrepareFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
 Position: Named
 Default value: False
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -FailoverClusterDisks
-See the notes section for more information.
-
-```yaml
-Type: String[]
-Parameter Sets: InstallFailoverCluster
-Aliases:
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -FailoverClusterGroup
-See the notes section for more information.
-
-```yaml
-Type: String
-Parameter Sets: InstallFailoverCluster
-Aliases:
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -FailoverClusterIPAddresses
-See the notes section for more information.
-
-```yaml
-Type: String[]
-Parameter Sets: InstallFailoverCluster
-Aliases:
-
-Required: True
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -FailoverClusterNetworkName
-See the notes section for more information.
-
-```yaml
-Type: String
-Parameter Sets: InstallFailoverCluster
-Aliases:
-
-Required: True
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -FailoverClusterRollOwnership
-See the notes section for more information.
-
-```yaml
-Type: UInt16
-Parameter Sets: Upgrade
-Aliases:
-
-Required: False
-Position: Named
-Default value: 0
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
@@ -904,7 +681,7 @@ Accept wildcard characters: False
 
 ```yaml
 Type: String[]
-Parameter Sets: Install, PrepareImage, InstallFailoverCluster, PrepareFailoverCluster
+Parameter Sets: Install
 Aliases:
 
 Required: True
@@ -919,7 +696,7 @@ See the notes section for more information.
 
 ```yaml
 Type: UInt16
-Parameter Sets: InstallRole, Install, InstallFailoverCluster, PrepareFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -934,7 +711,7 @@ See the notes section for more information.
 
 ```yaml
 Type: String
-Parameter Sets: InstallRole, Install, InstallFailoverCluster, PrepareFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -961,27 +738,12 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -FTUpgradeOption
-See the notes section for more information.
-
-```yaml
-Type: String
-Parameter Sets: Upgrade
-Aliases:
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
 ### -IAcknowledgeEntCalLimits
 See the notes section for more information.
 
 ```yaml
 Type: SwitchParameter
-Parameter Sets: InstallRole, Install, PrepareImage, InstallFailoverCluster, PrepareFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -1006,27 +768,12 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -InstallFailoverCluster
-Specifies the setup action InstallFailoverCluster.
-
-```yaml
-Type: SwitchParameter
-Parameter Sets: InstallFailoverCluster
-Aliases:
-
-Required: True
-Position: Named
-Default value: False
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
 ### -InstallSharedDir
 See the notes section for more information.
 
 ```yaml
 Type: String
-Parameter Sets: InstallRole, Install, PrepareImage, InstallFailoverCluster, PrepareFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -1041,7 +788,7 @@ See the notes section for more information.
 
 ```yaml
 Type: String
-Parameter Sets: InstallRole, Install, PrepareImage, InstallFailoverCluster, PrepareFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -1066,24 +813,12 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-```yaml
-Type: String
-Parameter Sets: InstallFailoverCluster
-Aliases:
-
-Required: True
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
 ### -InstanceDir
 See the notes section for more information.
 
 ```yaml
 Type: String
-Parameter Sets: InstallRole, Install, PrepareImage, Upgrade, InstallFailoverCluster, PrepareFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -1098,7 +833,7 @@ See the notes section for more information.
 
 ```yaml
 Type: String
-Parameter Sets: InstallRole, Install, PrepareImage, Upgrade, InstallFailoverCluster, PrepareFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -1125,7 +860,7 @@ Accept wildcard characters: False
 
 ```yaml
 Type: String
-Parameter Sets: Install, Upgrade, EditionUpgrade, InstallFailoverCluster, PrepareFailoverCluster
+Parameter Sets: Install
 Aliases:
 
 Required: True
@@ -1140,7 +875,7 @@ See the notes section for more information.
 
 ```yaml
 Type: String
-Parameter Sets: InstallRole, Install, Upgrade, InstallFailoverCluster, PrepareFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -1155,7 +890,7 @@ See the notes section for more information.
 
 ```yaml
 Type: SecureString
-Parameter Sets: InstallRole, Install, Upgrade, InstallFailoverCluster, PrepareFailoverCluster, UsingConfigurationFile
+Parameter Sets: InstallRole, Install, UsingConfigurationFile
 Aliases:
 
 Required: False
@@ -1170,7 +905,7 @@ See the notes section for more information.
 
 ```yaml
 Type: String
-Parameter Sets: InstallRole, Install, Upgrade, InstallFailoverCluster, PrepareFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -1307,7 +1042,7 @@ See the notes section for more information.
 
 ```yaml
 Type: UInt16
-Parameter Sets: InstallRole, Install, PrepareImage, InstallFailoverCluster, PrepareFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -1322,7 +1057,7 @@ See the notes section for more information.
 
 ```yaml
 Type: String
-Parameter Sets: InstallRole, Install, PrepareImage, InstallFailoverCluster, PrepareFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -1337,7 +1072,7 @@ See the notes section for more information.
 
 ```yaml
 Type: SecureString
-Parameter Sets: InstallRole, Install, PrepareImage, InstallFailoverCluster, PrepareFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -1352,7 +1087,7 @@ See the notes section for more information.
 
 ```yaml
 Type: String
-Parameter Sets: InstallRole, Install, PrepareImage, InstallFailoverCluster, PrepareFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -1367,7 +1102,7 @@ See the notes section for more information.
 
 ```yaml
 Type: SwitchParameter
-Parameter Sets: InstallRole, Install, PrepareImage, InstallFailoverCluster, PrepareFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -1382,7 +1117,7 @@ See the notes section for more information.
 
 ```yaml
 Type: UInt16
-Parameter Sets: InstallRole, Install, PrepareImage, InstallFailoverCluster, PrepareFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -1392,42 +1127,12 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -PrepareFailoverCluster
-Specifies the setup action PrepareFailoverCluster.
-
-```yaml
-Type: SwitchParameter
-Parameter Sets: PrepareFailoverCluster
-Aliases:
-
-Required: True
-Position: Named
-Default value: False
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -PrepareImage
-Specifies the setup action PrepareImage.
-
-```yaml
-Type: SwitchParameter
-Parameter Sets: PrepareImage
-Aliases:
-
-Required: True
-Position: Named
-Default value: False
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
 ### -ProductCoveredBySA
 See the notes section for more information.
 
 ```yaml
 Type: SwitchParameter
-Parameter Sets: InstallRole, Install, Upgrade, EditionUpgrade, InstallFailoverCluster, PrepareFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -1442,22 +1147,10 @@ See the notes section for more information.
 
 ```yaml
 Type: String
-Parameter Sets: InstallRole, Install, Upgrade, InstallFailoverCluster, PrepareFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-```yaml
-Type: String
-Parameter Sets: EditionUpgrade
-Aliases:
-
-Required: True
 Position: Named
 Default value: None
 Accept pipeline input: False
@@ -1484,7 +1177,7 @@ See the notes section for more information.
 
 ```yaml
 Type: String
-Parameter Sets: InstallRole, Install, InstallFailoverCluster, PrepareFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -1499,7 +1192,7 @@ See the notes section for more information.
 
 ```yaml
 Type: String
-Parameter Sets: InstallRole, Install, InstallFailoverCluster, PrepareFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -1514,7 +1207,7 @@ See the notes section for more information.
 
 ```yaml
 Type: SecureString
-Parameter Sets: InstallRole, Install, InstallFailoverCluster, PrepareFailoverCluster, UsingConfigurationFile
+Parameter Sets: InstallRole, Install, UsingConfigurationFile
 Aliases:
 
 Required: False
@@ -1529,7 +1222,7 @@ See the notes section for more information.
 
 ```yaml
 Type: String
-Parameter Sets: InstallRole, Install, InstallFailoverCluster, PrepareFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -1544,7 +1237,7 @@ See the notes section for more information.
 
 ```yaml
 Type: SecureString
-Parameter Sets: InstallRole, Install, InstallFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -1559,7 +1252,7 @@ See the notes section for more information.
 
 ```yaml
 Type: String
-Parameter Sets: InstallRole, Install, InstallFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -1574,7 +1267,7 @@ See the notes section for more information.
 
 ```yaml
 Type: String[]
-Parameter Sets: InstallRole, Install, EditionUpgrade, InstallFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -1589,7 +1282,7 @@ See the notes section for more information.
 
 ```yaml
 Type: String
-Parameter Sets: InstallRole, Install, InstallFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -1604,7 +1297,7 @@ See the notes section for more information.
 
 ```yaml
 Type: String
-Parameter Sets: InstallRole, Install, InstallFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -1694,7 +1387,7 @@ See the notes section for more information.
 
 ```yaml
 Type: String
-Parameter Sets: InstallRole, Install, InstallFailoverCluster, PrepareFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -1724,7 +1417,7 @@ See the notes section for more information.
 
 ```yaml
 Type: SecureString
-Parameter Sets: InstallRole, Install, InstallFailoverCluster, PrepareFailoverCluster, UsingConfigurationFile
+Parameter Sets: InstallRole, Install, UsingConfigurationFile
 Aliases:
 
 Required: False
@@ -1739,7 +1432,7 @@ See the notes section for more information.
 
 ```yaml
 Type: String
-Parameter Sets: InstallRole, Install, InstallFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -1764,24 +1457,12 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-```yaml
-Type: String[]
-Parameter Sets: InstallFailoverCluster
-Aliases:
-
-Required: True
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
 ### -SqlTempDbDir
 See the notes section for more information.
 
 ```yaml
 Type: String
-Parameter Sets: InstallRole, Install, InstallFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -1796,7 +1477,7 @@ See the notes section for more information.
 
 ```yaml
 Type: UInt16
-Parameter Sets: InstallRole, Install, InstallFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -1811,7 +1492,7 @@ See the notes section for more information.
 
 ```yaml
 Type: UInt16
-Parameter Sets: InstallRole, Install, InstallFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -1826,7 +1507,7 @@ See the notes section for more information.
 
 ```yaml
 Type: UInt16
-Parameter Sets: InstallRole, Install, InstallFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -1841,7 +1522,7 @@ See the notes section for more information.
 
 ```yaml
 Type: String
-Parameter Sets: InstallRole, Install, InstallFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -1856,7 +1537,7 @@ See the notes section for more information.
 
 ```yaml
 Type: UInt16
-Parameter Sets: InstallRole, Install, InstallFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -1871,7 +1552,7 @@ See the notes section for more information.
 
 ```yaml
 Type: UInt16
-Parameter Sets: InstallRole, Install, InstallFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -1886,7 +1567,7 @@ See the notes section for more information.
 
 ```yaml
 Type: String
-Parameter Sets: InstallRole, Install, InstallFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -1901,7 +1582,7 @@ See the notes section for more information.
 
 ```yaml
 Type: String
-Parameter Sets: InstallRole, Install, InstallFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -1965,7 +1646,7 @@ See the notes section for more information.
 
 ```yaml
 Type: SwitchParameter
-Parameter Sets: InstallRole, Install, PrepareImage, Upgrade, InstallFailoverCluster, PrepareFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
@@ -1980,27 +1661,12 @@ See the notes section for more information.
 
 ```yaml
 Type: String
-Parameter Sets: InstallRole, Install, PrepareImage, Upgrade, InstallFailoverCluster, PrepareFailoverCluster
+Parameter Sets: InstallRole, Install
 Aliases:
 
 Required: False
 Position: Named
 Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -Upgrade
-Specifies the setup action Upgrade.
-
-```yaml
-Type: SwitchParameter
-Parameter Sets: Upgrade
-Aliases:
-
-Required: True
-Position: Named
-Default value: False
 Accept pipeline input: False
 Accept wildcard characters: False
 ```

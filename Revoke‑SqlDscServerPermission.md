@@ -27,9 +27,8 @@ a Login object (from Get-SqlDscLogin) or a ServerRole object (from Get-SqlDscRol
 ```
 $serverInstance = Connect-SqlDscDatabaseEngine
 $login = $serverInstance | Get-SqlDscLogin -Name 'MyLogin'
-```
-
 Revoke-SqlDscServerPermission -Login $login -Permission ConnectSql, ViewServerState
+```
 
 Revokes the specified permissions from the login 'MyLogin'.
 
@@ -37,9 +36,8 @@ Revokes the specified permissions from the login 'MyLogin'.
 ```
 $serverInstance = Connect-SqlDscDatabaseEngine
 $role = $serverInstance | Get-SqlDscRole -Name 'MyRole'
-```
-
 $role | Revoke-SqlDscServerPermission -Permission AlterAnyDatabase -WithGrant -Force
+```
 
 Revokes the specified permissions and the right to grant them from the role 'MyRole' with cascading effect, without prompting for confirmation.
 

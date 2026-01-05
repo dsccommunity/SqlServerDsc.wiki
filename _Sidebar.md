@@ -62,7 +62,10 @@
 - [Get-SqlDscTraceFlag](Get‑SqlDscTraceFlag)
 - [Grant-SqlDscServerPermission](Grant‑SqlDscServerPermission)
 - [Import-SqlDscPreferredModule](Import‑SqlDscPreferredModule)
+- [Initialize-SqlDscFailoverCluster](Initialize‑SqlDscFailoverCluster)
+- [Initialize-SqlDscImage](Initialize‑SqlDscImage)
 - [Initialize-SqlDscRebuildDatabase](Initialize‑SqlDscRebuildDatabase)
+- [Install-SqlDscFailoverCluster](Install‑SqlDscFailoverCluster)
 - [Install-SqlDscPowerBIReportServer](Install‑SqlDscPowerBIReportServer)
 - [Install-SqlDscReportingService](Install‑SqlDscReportingService)
 - [Install-SqlDscServer](Install‑SqlDscServer)
@@ -89,6 +92,8 @@
 - [Repair-SqlDscPowerBIReportServer](Repair‑SqlDscPowerBIReportServer)
 - [Repair-SqlDscReportingService](Repair‑SqlDscReportingService)
 - [Repair-SqlDscServer](Repair‑SqlDscServer)
+- [Request-SqlDscRSDatabaseRightsScript](Request‑SqlDscRSDatabaseRightsScript)
+- [Request-SqlDscRSDatabaseScript](Request‑SqlDscRSDatabaseScript)
 - [Restore-SqlDscDatabase](Restore‑SqlDscDatabase)
 - [Resume-SqlDscDatabase](Resume‑SqlDscDatabase)
 - [Revoke-SqlDscServerPermission](Revoke‑SqlDscServerPermission)
@@ -101,6 +106,7 @@
 - [Set-SqlDscDatabaseOwner](Set‑SqlDscDatabaseOwner)
 - [Set-SqlDscDatabasePermission](Set‑SqlDscDatabasePermission)
 - [Set-SqlDscDatabaseProperty](Set‑SqlDscDatabaseProperty)
+- [Set-SqlDscRSDatabaseConnection](Set‑SqlDscRSDatabaseConnection)
 - [Set-SqlDscRSUrlReservation](Set‑SqlDscRSUrlReservation)
 - [Set-SqlDscRSVirtualDirectory](Set‑SqlDscRSVirtualDirectory)
 - [Set-SqlDscServerPermission](Set‑SqlDscServerPermission)
@@ -124,6 +130,8 @@
 - [Uninstall-SqlDscPowerBIReportServer](Uninstall‑SqlDscPowerBIReportServer)
 - [Uninstall-SqlDscReportingService](Uninstall‑SqlDscReportingService)
 - [Uninstall-SqlDscServer](Uninstall‑SqlDscServer)
+- [Update-SqlDscServer](Update‑SqlDscServer)
+- [Update-SqlDscServerEdition](Update‑SqlDscServerEdition)
 
 ### Resources
 
