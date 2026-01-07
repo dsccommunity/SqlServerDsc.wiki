@@ -128,6 +128,7 @@
 - [Test-SqlDscIsLoginEnabled](Test‑SqlDscIsLoginEnabled)
 - [Test-SqlDscIsRole](Test‑SqlDscIsRole)
 - [Test-SqlDscIsSupportedFeature](Test‑SqlDscIsSupportedFeature)
+- [Test-SqlDscRSAccessible](Test‑SqlDscRSAccessible)
 - [Test-SqlDscRSInitialized](Test‑SqlDscRSInitialized)
 - [Test-SqlDscRSInstalled](Test‑SqlDscRSInstalled)
 - [Test-SqlDscServerPermission](Test‑SqlDscServerPermission)
@@ -136,6 +137,10 @@
 - [Uninstall-SqlDscServer](Uninstall‑SqlDscServer)
 - [Update-SqlDscServer](Update‑SqlDscServer)
 - [Update-SqlDscServerEdition](Update‑SqlDscServerEdition)
+
+### How-to
+
+- [Deploy PowerBI Report Server](Deploy-PowerBI-Report-Server)
 
 ### Resources
 
