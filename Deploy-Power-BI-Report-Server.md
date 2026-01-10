@@ -1,5 +1,3 @@
-# Deploy Power BI Report Server
-
 This guide walks you through deploying Power BI Report Server using _SqlServerDsc_
 PowerShell commands. You will learn how to download the installation media,
 install a dedicated SQL Server instance to host the report server database,
@@ -33,10 +31,8 @@ Install the required modules before proceeding:
 
 <!-- markdownlint-disable MD013 -->
 ```powershell
-# Install SqlServerDsc module
 Install-PSResource -Name 'SqlServerDsc' -Scope 'AllUsers' -TrustRepository
 
-# Install SqlServer module (required for SMO assemblies)
 Install-PSResource -Name 'SqlServer' -Version '22.2.0' -Scope 'AllUsers' -TrustRepository
 ```
 <!-- markdownlint-enable MD013 -->
@@ -48,27 +44,21 @@ user accounts for the SQL Server service and SQL Server Agent service:
 
 <!-- markdownlint-disable MD013 -->
 ```powershell
-# Define passwords for service accounts
-# NOTE: Replace these placeholders with strong, unique passwords for production use.
-#       Never commit actual passwords to source control.
 $servicePassword = ConvertTo-SecureString -String '<YOUR_SERVICE_ACCOUNT_PASSWORD>' -AsPlainText -Force
 $adminPassword = ConvertTo-SecureString -String '<YOUR_ADMIN_PASSWORD>' -AsPlainText -Force
 
-# Create SQL Server service account
 New-LocalUser -Name 'svc-SqlPrimary' `
     -Password $servicePassword `
     -FullName 'SQL Server Service Account' `
     -Description 'Runs the SQL Server Database Engine service.' `
     -PasswordNeverExpires
 
-# Create SQL Server Agent service account
 New-LocalUser -Name 'svc-SqlAgentPri' `
     -Password $servicePassword `
     -FullName 'SQL Server Agent Service Account' `
     -Description 'Runs the SQL Server Agent service.' `
     -PasswordNeverExpires
 
-# Create SQL Administrator account
 New-LocalUser -Name 'SqlAdmin' `
     -Password $adminPassword `
     -FullName 'SQL Administrator' `
@@ -92,16 +82,13 @@ Use `Save-SqlDscSqlServerMediaFile` to download the SQL Server installation medi
 
 <!-- markdownlint-disable MD013 -->
 ```powershell
-# Define the download location
 $downloadPath = 'C:\SqlServerMedia'
 
-# Create the directory if it doesn't exist
 if (-not (Test-Path -Path $downloadPath))
 {
     New-Item -Path $downloadPath -ItemType Directory -Force | Out-Null
 }
 
-# Download SQL Server 2022 Developer Edition
 $sqlServerMedia = Save-SqlDscSqlServerMediaFile `
     -Url 'https://download.microsoft.com/download/c/c/9/cc9c6797-383c-4b24-8920-dc057c1de9d3/SQL2022-SSEI-Dev.exe' `
     -DestinationPath $downloadPath `
@@ -119,7 +106,6 @@ After downloading, mount the ISO to access the installation files:
 
 <!-- markdownlint-disable MD013 -->
 ```powershell
-# Mount the ISO file
 $mountedImage = Mount-DiskImage -ImagePath $sqlServerMedia.FullName -PassThru
 $mountedVolume = Get-Volume -DiskImage $mountedImage
 $sqlMediaPath = "$($mountedVolume.DriveLetter):\"
@@ -134,7 +120,6 @@ Download the Power BI Report Server executable:
 
 <!-- markdownlint-disable MD013 -->
 ```powershell
-# Download Power BI Report Server (version 15.0.1117.98 - January 2025)
 $pbirsMedia = Save-SqlDscSqlServerMediaFile `
     -Url 'https://download.microsoft.com/download/2/7/3/2739a88a-4769-4700-8748-1a01ddf60974/PowerBIReportServer.exe' `
     -FileName 'PowerBIReportServer.exe' `
@@ -158,7 +143,6 @@ You can verify the Power BI Report Server package information:
 
 <!-- markdownlint-disable MD013 -->
 ```powershell
-# Get package information
 $packageInfo = Get-SqlDscRSPackage -FilePath $pbirsMedia.FullName
 $packageInfo | Format-List
 ```
@@ -174,7 +158,6 @@ purpose.
 
 <!-- markdownlint-disable MD013 -->
 ```powershell
-# Define installation parameters
 $installSqlServerParams = @{
     Install               = $true
     AcceptLicensingTerms  = $true
@@ -198,7 +181,6 @@ $installSqlServerParams = @{
     Force                 = $true
 }
 
-# Install SQL Server
 Install-SqlDscServer @installSqlServerParams -ErrorAction 'Stop'
 ```
 <!-- markdownlint-enable MD013 -->
@@ -215,11 +197,9 @@ This installation:
 
 <!-- markdownlint-disable MD013 -->
 ```powershell
-# Check that SQL Server service is running
 $sqlService = Get-Service -Name 'MSSQL$RSDB'
 Write-Information -MessageData "SQL Server service status: $($sqlService.Status)" -InformationAction 'Continue'
 
-# Check that SQL Server Agent is running
 $agentService = Get-Service -Name 'SQLAgent$RSDB'
 Write-Information -MessageData "SQL Server Agent service status: $($agentService.Status)" -InformationAction 'Continue'
 ```
@@ -233,7 +213,6 @@ Now install Power BI Report Server using the downloaded executable.
 
 <!-- markdownlint-disable MD013 -->
 ```powershell
-# Define installation parameters
 $installPbirsParams = @{
     AcceptLicensingTerms = $true
     MediaPath            = $pbirsMedia.FullName
@@ -244,7 +223,6 @@ $installPbirsParams = @{
     Force                = $true
 }
 
-# Install Power BI Report Server
 Install-SqlDscPowerBIReportServer @installPbirsParams -ErrorAction 'Stop'
 ```
 <!-- markdownlint-enable MD013 -->
@@ -263,11 +241,9 @@ For production use, omit the `-Edition` parameter and use `-ProductKey` instead.
 
 <!-- markdownlint-disable MD013 -->
 ```powershell
-# Test if Power BI Report Server is installed
 $isInstalled = Test-SqlDscRSInstalled -InstanceName 'PBIRS'
 Write-Information -MessageData "Power BI Report Server installed: $isInstalled" -InformationAction 'Continue'
 
-# Check the service status
 $pbirsService = Get-Service -Name 'PowerBIReportServer'
 Write-Information -MessageData "Power BI Report Server service status: $($pbirsService.Status)" -InformationAction 'Continue'
 ```
@@ -280,10 +256,8 @@ from the registry:
 
 <!-- markdownlint-disable MD013 -->
 ```powershell
-# Get setup configuration from registry
 $setupConfig = Get-SqlDscRSSetupConfiguration -InstanceName 'PBIRS' -ErrorAction 'Stop'
 
-# Display installation details
 Write-Information -MessageData "Instance ID: $($setupConfig.InstanceId)" -InformationAction 'Continue'
 Write-Information -MessageData "Install Folder: $($setupConfig.InstallFolder)" -InformationAction 'Continue'
 Write-Information -MessageData "Service Name: $($setupConfig.ServiceName)" -InformationAction 'Continue'
@@ -300,10 +274,8 @@ instance for its database.
 
 <!-- markdownlint-disable MD013 -->
 ```powershell
-# Get the Reporting Services configuration CIM instance
 $rsConfig = Get-SqlDscRSConfiguration -InstanceName 'PBIRS' -ErrorAction 'Stop'
 
-# Display current configuration
 Write-Information -MessageData "Instance Name: $($rsConfig.InstanceName)" -InformationAction 'Continue'
 Write-Information -MessageData "Service Account: $($rsConfig.WindowsServiceIdentityActual)" -InformationAction 'Continue'
 Write-Information -MessageData "Is Initialized: $($rsConfig.IsInitialized)" -InformationAction 'Continue'
@@ -317,7 +289,6 @@ For this guide, we disable secure connection to use HTTP for simplicity:
 
 <!-- markdownlint-disable MD013 -->
 ```powershell
-# Disable secure connection (use HTTP)
 $rsConfig | Disable-SqlDscRsSecureConnection -Force -ErrorAction 'Stop'
 
 Write-Information -MessageData 'Secure connection disabled (using HTTP).' -InformationAction 'Continue'
@@ -341,7 +312,6 @@ web portal. These define the URL paths used to access each application:
 
 <!-- markdownlint-disable MD013 -->
 ```powershell
-# Set virtual directory for the Report Server web service
 $rsConfig | Set-SqlDscRSVirtualDirectory `
     -Application 'ReportServerWebService' `
     -VirtualDirectory 'ReportServer' `
@@ -350,7 +320,6 @@ $rsConfig | Set-SqlDscRSVirtualDirectory `
 
 Write-Information -MessageData 'Virtual directory set for ReportServerWebService.' -InformationAction 'Continue'
 
-# Set virtual directory for the web portal
 $rsConfig | Set-SqlDscRSVirtualDirectory `
     -Application 'ReportServerWebApp' `
     -VirtualDirectory 'Reports' `
@@ -373,7 +342,6 @@ URLs. This allows the report server to listen on these URLs:
 
 <!-- markdownlint-disable MD013 -->
 ```powershell
-# Add URL reservation for the Report Server web service
 $rsConfig | Add-SqlDscRSUrlReservation `
     -Application 'ReportServerWebService' `
     -UrlString 'http://+:80' `
@@ -382,7 +350,6 @@ $rsConfig | Add-SqlDscRSUrlReservation `
 
 Write-Information -MessageData 'URL reservation added for ReportServerWebService.' -InformationAction 'Continue'
 
-# Add URL reservation for the web portal
 $rsConfig | Add-SqlDscRSUrlReservation `
     -Application 'ReportServerWebApp' `
     -UrlString 'http://+:80' `
@@ -400,15 +367,12 @@ to create and configure its database:
 
 <!-- markdownlint-disable MD013 -->
 ```powershell
-# Get the service account (used for database permissions)
 $serviceAccount = $rsConfig.WindowsServiceIdentityActual
 
-# Generate the database creation script
 $databaseScript = $rsConfig | Request-SqlDscRSDatabaseScript `
     -DatabaseName 'ReportServer' `
     -ErrorAction 'Stop'
 
-# Generate the database rights script
 $rightsScript = $rsConfig | Request-SqlDscRSDatabaseRightsScript `
     -DatabaseName 'ReportServer' `
     -UserName $serviceAccount `
@@ -422,10 +386,8 @@ Run the generated scripts against your SQL Server instance:
 
 <!-- markdownlint-disable MD013 -->
 ```powershell
-# Import the SqlServer module for Invoke-SqlDscQuery
 Import-SqlDscPreferredModule -ErrorAction 'Stop'
 
-# Create the report server database
 Invoke-SqlDscQuery `
     -ServerName 'localhost' `
     -InstanceName 'RSDB' `
@@ -436,7 +398,6 @@ Invoke-SqlDscQuery `
 
 Write-Information -MessageData 'Report server database created successfully.' -InformationAction 'Continue'
 
-# Grant database permissions
 Invoke-SqlDscQuery `
     -ServerName 'localhost' `
     -InstanceName 'RSDB' `
@@ -455,7 +416,6 @@ Configure Power BI Report Server to connect to the newly created database:
 
 <!-- markdownlint-disable MD013 -->
 ```powershell
-# Set the database connection
 $rsConfig | Set-SqlDscRSDatabaseConnection `
     -ServerName 'localhost' `
     -InstanceName 'RSDB' `
@@ -475,7 +435,6 @@ Initialize the report server and verify that the web portal is accessible.
 
 <!-- markdownlint-disable MD013 -->
 ```powershell
-# Check if already initialized
 $isInitialized = $rsConfig | Test-SqlDscRSInitialized -ErrorAction 'Stop'
 Write-Information -MessageData "Is initialized before: $isInitialized" -InformationAction 'Continue'
 
@@ -486,7 +445,6 @@ if (-not $isInitialized)
     Write-Information -MessageData 'Report server initialized successfully.' -InformationAction 'Continue'
 }
 
-# Restart the service to complete initialization
 $rsConfig | Restart-SqlDscRSService -WaitTime 30 -Force -ErrorAction 'Stop'
 Write-Information -MessageData 'Report server service restarted.' -InformationAction 'Continue'
 ```
@@ -500,10 +458,8 @@ Write-Information -MessageData 'Report server service restarted.' -InformationAc
 
 <!-- markdownlint-disable MD013 -->
 ```powershell
-# Refresh the configuration
 $rsConfig = Get-SqlDscRSConfiguration -InstanceName 'PBIRS' -ErrorAction 'Stop'
 
-# Check initialization status
 $isInitialized = $rsConfig | Test-SqlDscRSInitialized -ErrorAction 'Stop'
 Write-Information -MessageData "Is initialized after: $isInitialized" -InformationAction 'Continue'
 ```
@@ -515,7 +471,6 @@ View the configured URL reservations for the report server:
 
 <!-- markdownlint-disable MD013 -->
 ```powershell
-# Get URL reservations
 $urlReservations = $rsConfig | Get-SqlDscRSUrlReservation -ErrorAction 'Stop'
 
 foreach ($reservation in $urlReservations)
@@ -533,7 +488,6 @@ Verify that the report server web sites are accessible:
 
 <!-- markdownlint-disable MD013 -->
 ```powershell
-# Test accessibility with detailed results
 $accessResults = $rsConfig | Test-SqlDscRSAccessible -Detailed -ErrorAction 'Stop'
 
 foreach ($result in $accessResults)
@@ -556,7 +510,6 @@ Open the web portal in your browser:
 
 <!-- markdownlint-disable MD013 -->
 ```powershell
-# Open the web portal in the default browser
 Start-Process 'http://localhost/Reports'
 ```
 <!-- markdownlint-enable MD013 -->
@@ -574,7 +527,6 @@ After successful installation, clean up the temporary files and dismount the ISO
 
 <!-- markdownlint-disable MD013 -->
 ```powershell
-# Dismount the SQL Server ISO
 Dismount-DiskImage -ImagePath $sqlServerMedia.FullName
 Write-Information -MessageData 'SQL Server ISO dismounted.' -InformationAction 'Continue'
 ```
@@ -586,7 +538,6 @@ If you no longer need the installation media, you can remove them:
 
 <!-- markdownlint-disable MD013 -->
 ```powershell
-# Remove downloaded files to free disk space
 Remove-Item -Path $downloadPath -Recurse -Force
 Write-Information -MessageData 'Downloaded media files removed.' -InformationAction 'Continue'
 ```
@@ -686,4 +637,5 @@ After deploying Power BI Report Server, you may want to:
 - Set up backup and recovery procedures
 
 For more information, see the [Power BI Report Server documentation](https://learn.microsoft.com/power-bi/report-server/).
+
 

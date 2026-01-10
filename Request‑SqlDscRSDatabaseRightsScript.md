@@ -93,6 +93,12 @@ Accept wildcard characters: False
 If specified, indicates that the database is on a remote server.
 By default, assumes the database is local.
 
+When specified with Windows authentication (default), the UserName must
+be in the format `<domain>\<username>`.
+See the Microsoft documentation
+for more information about username requirements:
+https://learn.microsoft.com/en-us/sql/reporting-services/wmi-provider-library-reference/configurationsetting-method-generatedatabaserightsscript
+
 ```yaml
 Type: SwitchParameter
 Parameter Sets: (All)

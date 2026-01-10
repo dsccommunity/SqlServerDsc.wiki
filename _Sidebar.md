@@ -48,7 +48,9 @@
 - [Get-SqlDscPreferredModule](Get‑SqlDscPreferredModule)
 - [Get-SqlDscRole](Get‑SqlDscRole)
 - [Get-SqlDscRSConfiguration](Get‑SqlDscRSConfiguration)
+- [Get-SqlDscRSLogPath](Get‑SqlDscRSLogPath)
 - [Get-SqlDscRSPackage](Get‑SqlDscRSPackage)
+- [Get-SqlDscRSServiceAccount](Get‑SqlDscRSServiceAccount)
 - [Get-SqlDscRSSetupConfiguration](Get‑SqlDscRSSetupConfiguration)
 - [Get-SqlDscRSUrlReservation](Get‑SqlDscRSUrlReservation)
 - [Get-SqlDscRSVersion](Get‑SqlDscRSVersion)
@@ -81,6 +83,7 @@
 - [New-SqlDscFileGroup](New‑SqlDscFileGroup)
 - [New-SqlDscLogin](New‑SqlDscLogin)
 - [New-SqlDscRole](New‑SqlDscRole)
+- [New-SqlDscRSEncryptionKey](New‑SqlDscRSEncryptionKey)
 - [Remove-SqlDscAgentAlert](Remove‑SqlDscAgentAlert)
 - [Remove-SqlDscAgentOperator](Remove‑SqlDscAgentOperator)
 - [Remove-SqlDscAudit](Remove‑SqlDscAudit)
@@ -88,6 +91,8 @@
 - [Remove-SqlDscLogin](Remove‑SqlDscLogin)
 - [Remove-SqlDscNode](Remove‑SqlDscNode)
 - [Remove-SqlDscRole](Remove‑SqlDscRole)
+- [Remove-SqlDscRSEncryptedInformation](Remove‑SqlDscRSEncryptedInformation)
+- [Remove-SqlDscRSEncryptionKey](Remove‑SqlDscRSEncryptionKey)
 - [Remove-SqlDscRSUrlReservation](Remove‑SqlDscRSUrlReservation)
 - [Remove-SqlDscTraceFlag](Remove‑SqlDscTraceFlag)
 - [Repair-SqlDscPowerBIReportServer](Repair‑SqlDscPowerBIReportServer)
@@ -110,6 +115,7 @@
 - [Set-SqlDscDatabasePermission](Set‑SqlDscDatabasePermission)
 - [Set-SqlDscDatabaseProperty](Set‑SqlDscDatabaseProperty)
 - [Set-SqlDscRSDatabaseConnection](Set‑SqlDscRSDatabaseConnection)
+- [Set-SqlDscRSServiceAccount](Set‑SqlDscRSServiceAccount)
 - [Set-SqlDscRSUrlReservation](Set‑SqlDscRSUrlReservation)
 - [Set-SqlDscRSVirtualDirectory](Set‑SqlDscRSVirtualDirectory)
 - [Set-SqlDscServerPermission](Set‑SqlDscServerPermission)
@@ -140,7 +146,11 @@
 
 ### How-to
 
-- [Deploy PowerBI Report Server](Deploy-PowerBI-Report-Server)
+- [Change Report Server Service Account](Change-Report-Server-Service-Account)
+- [Deploy Power BI Report Server](Deploy-Power-BI-Report-Server)
+- [Setting up a SQL Server AlwaysOn Availability Groups](Setting-up-a-SQL-Server-AlwaysOn-Availability-Groups)
+- [Setting up a SQL Server Failover Cluster](Setting-up-a-SQL-Server-Failover-Cluster)
+- [Troubleshooting Report Server](Troubleshooting-Report-Server)
 
 ### Resources
 
@@ -186,5 +196,3 @@
 ### Usage
 
 - [Credential overview](Credential-overview)
-- [Setting up a SQL Server AlwaysOn Availability Groups](Setting-up-a-SQL-Server-AlwaysOn-Availability-Groups)
-- [Setting up a SQL Server Failover Cluster](Setting-up-a-SQL-Server-Failover-Cluster)
