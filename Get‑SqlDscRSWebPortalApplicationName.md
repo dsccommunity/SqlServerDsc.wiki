@@ -4,7 +4,7 @@ Gets the Reporting Services web portal application name based on version.
 ## SYNTAX
 
 ```
-Get-SqlDscRSWebPortalApplicationName [-Configuration] <Object> 
+Get-SqlDscRSWebPortalApplicationName [-SetupConfiguration] <Object> 
  [<CommonParameters>]
 ```
 
@@ -32,7 +32,7 @@ version, using pipeline input from the setup configuration object.
 
 ## PARAMETERS
 
-### -Configuration
+### -SetupConfiguration
 Specifies the setup configuration object for the Reporting Services instance.
 This can be obtained using the `Get-SqlDscRSSetupConfiguration` command.
 This parameter accepts pipeline input.
