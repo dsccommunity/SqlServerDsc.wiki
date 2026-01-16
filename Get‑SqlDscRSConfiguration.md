@@ -4,8 +4,8 @@ Gets the SQL Server Reporting Services configuration CIM instance.
 ## SYNTAX
 
 ```
-Get-SqlDscRSConfiguration [-InstanceName] <String> [[-Version] <Int32>] 
- [<CommonParameters>]
+Get-SqlDscRSConfiguration [-InstanceName] <String> [[-Version] <Int32>] [[-RetryCount] <Int32>]
+ [[-RetryDelaySeconds] <Int32>] [-SkipRetry] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -22,6 +22,12 @@ such as `SecureConnectionLevel`, `DatabaseServerName`,
 'WindowsServiceIdentityConfigured' and methods for managing Reporting
 Services configuration.
 
+By default, if the CIM instance is not found on the first attempt, the
+command will retry after a delay.
+This handles intermittent failures
+when the Report Server service or WMI provider is not immediately ready.
+Use `-SkipRetry` to disable retry behavior.
+
 ## EXAMPLES
 
 ### EXAMPLE 1
@@ -32,6 +38,7 @@ Get-SqlDscRSConfiguration -InstanceName 'SSRS'
 Returns the configuration CIM instance for the SSRS instance.
 The version
 is automatically detected.
+Retries once after 30 seconds if not found.
 
 ### EXAMPLE 2
 ```
@@ -49,6 +56,23 @@ Get-SqlDscRSConfiguration -InstanceName 'SSRS' | Enable-SqlDscRsSecureConnection
 Gets the configuration CIM instance for the SSRS instance and enables
 secure connection using the pipeline.
 
+### EXAMPLE 4
+```
+Get-SqlDscRSConfiguration -InstanceName 'SSRS' -RetryCount 3 -RetryDelaySeconds 10
+```
+
+Returns the configuration CIM instance for the SSRS instance, retrying
+up to 3 times with a 10-second delay between attempts if not found.
+
+### EXAMPLE 5
+```
+Get-SqlDscRSConfiguration -InstanceName 'SSRS' -SkipRetry
+```
+
+Returns the configuration CIM instance for the SSRS instance without
+any retry attempts.
+Throws an error immediately if not found.
+
 ## PARAMETERS
 
 ### -InstanceName
@@ -64,6 +88,55 @@ Aliases:
 Required: True
 Position: 1
 Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -RetryCount
+Specifies the number of retry attempts if the CIM instance is not found.
+Default is 1 retry attempt.
+
+```yaml
+Type: Int32
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 3
+Default value: 1
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -RetryDelaySeconds
+Specifies the delay in seconds between retry attempts.
+Default is 30
+seconds.
+
+```yaml
+Type: Int32
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 4
+Default value: 30
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -SkipRetry
+If specified, skips retry attempts and throws an error immediately if
+the CIM instance is not found.
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
