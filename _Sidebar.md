@@ -127,6 +127,7 @@
 - [Set-SqlDscDatabasePermission](Set‑SqlDscDatabasePermission)
 - [Set-SqlDscDatabaseProperty](Set‑SqlDscDatabaseProperty)
 - [Set-SqlDscRSDatabaseConnection](Set‑SqlDscRSDatabaseConnection)
+- [Set-SqlDscRSDatabaseTimeout](Set‑SqlDscRSDatabaseTimeout)
 - [Set-SqlDscRSServiceAccount](Set‑SqlDscRSServiceAccount)
 - [Set-SqlDscRSSmtpConfiguration](Set‑SqlDscRSSmtpConfiguration)
 - [Set-SqlDscRSSslCertificateBinding](Set‑SqlDscRSSslCertificateBinding)
