@@ -24,7 +24,7 @@
 | **ChangeTrackingRetentionPeriodUnits** | Write | System.String | Specifies the units for the retention period. | `None`, `Days`, `Hours`, `Minutes` |
 | **CloseCursorsOnCommitEnabled** | Write | System.Boolean | Specifies whether open cursors are closed when a transaction is committed. | |
 | **Collation** | Write | System.String | Specifies the default collation for the database. | |
-| **CompatibilityLevel** | Write | System.String | Specifies the database compatibility level. | `Version80`, `Version90`, `Version100`, `Version110`, `Version120`, `Version130`, `Version140`, `Version150`, `Version160` |
+| **CompatibilityLevel** | Write | System.String | Specifies the database compatibility level. | `Version80`, `Version90`, `Version100`, `Version110`, `Version120`, `Version130`, `Version140`, `Version150`, `Version160`, `Version170` |
 | **ConcatenateNullYieldsNull** | Write | System.Boolean | Specifies whether concatenation with NULL results in NULL. | |
 | **ContainmentType** | Write | System.String | Specifies the containment level of the database. | `None`, `Partial` |
 | **Credential** | Write | System.Management.Automation.PSCredential | Specifies the credential to use to connect to the _SQL Server_ instance. If parameter **Credential'* is not provided then the resource instance is run using the credential that runs the configuration. | |
