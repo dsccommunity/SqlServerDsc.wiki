@@ -7,6 +7,7 @@
 | **DefaultDatabase** | Write | String | Specifies the default database name. | |
 | **Disabled** | Write | Boolean | Specifies if the login is disabled. Default value is `$false`. | |
 | **Ensure** | Write | String | The specified login should be `'Present'` or `'Absent'`. Default is `'Present'`. | `Present`, `Absent` |
+| **Language** | Write | String | Specifies the default language. | |
 | **LoginCredential** | Write | PSCredential | Specifies the password as a `[PSCredential]` object. Only applies to _SQL Logins_. | |
 | **LoginMustChangePassword** | Write | Boolean | Specifies if the login is required to have its password change on the next login. Only applies to _SQL Logins_. This cannot be updated on a pre-existing _SQL Login_ and any attempt to do this will throw an exception. | |
 | **LoginPasswordExpirationEnabled** | Write | Boolean | Specifies if the login password is required to expire in accordance to the operating system security policy. Only applies to _SQL Logins_. | |
