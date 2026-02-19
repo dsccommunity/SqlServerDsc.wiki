@@ -14,6 +14,7 @@
 | **LoginPasswordPolicyEnforced** | Write | Boolean | Specifies if the login password is required to conform to the password policy specified in the system security policy. Only applies to _SQL Logins_. | |
 | **LoginType** | Write | String | The type of login to be created. If LoginType is `'WindowsUser'` or `'WindowsGroup'` then provide the name in the format `DOMAIN\name`. Default is `'WindowsUser'`. The login types `'Certificate'`, `'AsymmetricKey'`, `'ExternalUser'`, and `'ExternalGroup'` are not yet implemented and will currently throw an exception if used. | `WindowsUser`, `WindowsGroup`, `SqlLogin`, `Certificate`, `AsymmetricKey`, `ExternalUser`, `ExternalGroup` |
 | **ServerName** | Write | String | The hostname of the _SQL Server_ to be configured. Default value is the current computer name. | |
+| **Sid** | Write | String | Specifies the security identifier (SID) for the login. Only applies to _SQL Logins_. The value should be a hexadecimal string (e.g. `'0x1234...'`). | |
 
 ## Description
 
@@ -51,8 +52,8 @@ All issues are not listed here, see [here for all open issues](https://github.co
 
 ### Example 1
 
-This example shows how to ensure that the Windows user 'CONTOSO\WindowsUser',
-Windows group 'CONTOSO\WindowsGroup', and the SQL Login 'SqlLogin' exists.
+This example shows how to ensure that the SQL logins 'SqlLogin' and
+'SqlLogin2' exist, where 'SqlLogin2' is created with an explicit SID.
 
 ```powershell
 Configuration Example
@@ -66,6 +67,58 @@ Configuration Example
         [Parameter(Mandatory = $true)]
         [System.Management.Automation.PSCredential]
         $LoginCredential
+    )
+
+    Import-DscResource -ModuleName 'SqlServerDsc'
+
+    node localhost
+    {
+        SqlLogin 'Add_SqlLogin'
+        {
+            Ensure                         = 'Present'
+            Name                           = 'SqlLogin'
+            LoginType                      = 'SqlLogin'
+            ServerName                     = 'TestServer.company.local'
+            InstanceName                   = 'DSC'
+            LoginCredential                = $LoginCredential
+            LoginMustChangePassword        = $false
+            LoginPasswordExpirationEnabled = $true
+            LoginPasswordPolicyEnforced    = $true
+            PsDscRunAsCredential           = $SqlAdministratorCredential
+        }
+
+        SqlLogin 'Add_SqlLogin_Set_Login_Sid'
+        {
+            Ensure                         = 'Present'
+            Name                           = 'SqlLogin2'
+            LoginType                      = 'SqlLogin'
+            ServerName                     = 'TestServer.company.local'
+            InstanceName                   = 'DSC'
+            LoginCredential                = $LoginCredential
+            LoginMustChangePassword        = $false
+            LoginPasswordExpirationEnabled = $true
+            LoginPasswordPolicyEnforced    = $true
+            PsDscRunAsCredential           = $SqlAdministratorCredential
+            Sid                            = '0x5283175DBF354E508FB7582940E87500'
+        }
+    }
+}
+```
+
+### Example 2
+
+This example shows how to ensure that the Windows user 'CONTOSO\WindowsUser',
+'CONTOSO\WindowsUser2', 'CONTOSO\WindowsUser3',
+and Windows group 'CONTOSO\WindowsGroup' exists.
+
+```powershell
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [System.Management.Automation.PSCredential]
+        $SqlAdministratorCredential
     )
 
     Import-DscResource -ModuleName 'SqlServerDsc'
@@ -113,25 +166,11 @@ Configuration Example
             InstanceName         = 'DSC'
             PsDscRunAsCredential = $SqlAdministratorCredential
         }
-
-        SqlLogin 'Add_SqlLogin'
-        {
-            Ensure                         = 'Present'
-            Name                           = 'SqlLogin'
-            LoginType                      = 'SqlLogin'
-            ServerName                     = 'TestServer.company.local'
-            InstanceName                   = 'DSC'
-            LoginCredential                = $LoginCredential
-            LoginMustChangePassword        = $false
-            LoginPasswordExpirationEnabled = $true
-            LoginPasswordPolicyEnforced    = $true
-            PsDscRunAsCredential           = $SqlAdministratorCredential
-        }
     }
 }
 ```
 
-### Example 2
+### Example 3
 
 This example shows how to remove the Windows user 'CONTOSO\WindowsUser',
 Windows group 'CONTOSO\WindowsGroup', and the SQL Login 'SqlLogin'.
