@@ -123,6 +123,7 @@
 - [Set-SqlDscAudit](Set‑SqlDscAudit)
 - [Set-SqlDscConfigurationOption](Set‑SqlDscConfigurationOption)
 - [Set-SqlDscDatabaseDefault](Set‑SqlDscDatabaseDefault)
+- [Set-SqlDscDatabaseDefaultFileGroup](Set‑SqlDscDatabaseDefaultFileGroup)
 - [Set-SqlDscDatabaseOwner](Set‑SqlDscDatabaseOwner)
 - [Set-SqlDscDatabasePermission](Set‑SqlDscDatabasePermission)
 - [Set-SqlDscDatabaseProperty](Set‑SqlDscDatabaseProperty)
