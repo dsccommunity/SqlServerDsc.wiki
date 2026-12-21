@@ -124,6 +124,7 @@
 - [Set-SqlDscConfigurationOption](Set‑SqlDscConfigurationOption)
 - [Set-SqlDscDatabaseDefault](Set‑SqlDscDatabaseDefault)
 - [Set-SqlDscDatabaseDefaultFileGroup](Set‑SqlDscDatabaseDefaultFileGroup)
+- [Set-SqlDscDatabaseDefaultFullTextCatalog](Set‑SqlDscDatabaseDefaultFullTextCatalog)
 - [Set-SqlDscDatabaseOwner](Set‑SqlDscDatabaseOwner)
 - [Set-SqlDscDatabasePermission](Set‑SqlDscDatabasePermission)
 - [Set-SqlDscDatabaseProperty](Set‑SqlDscDatabaseProperty)

@@ -39,6 +39,15 @@ $database.FileGroups['UserData'].IsDefault
 Check if **UserData** is the default filegroup after a change through
 another connection.
 
+### EXAMPLE 4
+```
+$database = $serverObject | Get-SqlDscDatabase -Name 'MyDatabase' -Refresh
+$database.FullTextCatalogs['MyCatalog'].IsDefault
+```
+
+Check if `MyCatalog` is the default full-text catalog after a change
+through another connection.
+
 ## PARAMETERS
 
 ### -Name
@@ -62,11 +71,15 @@ Accept wildcard characters: False
 Refreshes the database collection and each database that the command
 returns.
 For accessible databases, the command also refreshes the
-filegroups and their properties.
-Use this parameter after a change
-through another connection.
-Specify **Name** to limit the additional
-queries to one database.
+filegroups, full-text catalogs, and their properties.
+Use this
+parameter after a change through another connection.
+Specify **Name**
+to limit the additional queries to one database.
+
+If the full-text catalog refresh fails, the command returns the
+database with a warning.
+The catalog properties can be out of date.
 
 ```yaml
 Type: SwitchParameter

@@ -37,10 +37,15 @@ The command uses the SetDefaultFileGroup()
 or SetDefaultFileStreamFileGroup() methods on the SMO Database object to change
 the default filegroup.
 
-The command checks IsDefault on the requested filegroup.
-SMO can return
-a null database-level default when it cannot read the database properties
-through a separate connection.
+The command checks that the filegroup exists and has the correct
+type before confirmation, including when you specify **WhatIf**.
+After confirmation, it refreshes the filegroups and repeats these
+checks before it reads IsDefault.
+After a successful change, it
+refreshes the filegroups again to clear the previous default flag.
+
+SMO can return a null database-level default when it cannot read
+the database properties through a separate connection.
 
 ## EXAMPLES
 
