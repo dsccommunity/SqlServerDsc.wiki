@@ -12,6 +12,12 @@ Get-SqlDscDatabase [-ServerObject] <Server> [[-Name] <String>] [-Refresh]
 This command gets one or more databases from a SQL Server Database Engine instance.
 If no name is specified, all databases are returned.
 
+If the named database is missing, the command reports a non-terminating
+error and returns no object.
+Use -ErrorAction SilentlyContinue when absence is
+expected.
+A failed lookup still terminates the command.
+
 ## EXAMPLES
 
 ### EXAMPLE 1

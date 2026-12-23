@@ -3,7 +3,7 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **InstanceName** | Key | System.String | The name of the _SQL Server_ instance to be configured. Default value is `'MSSQLSERVER'`. | |
-| **Name** | Key | System.String | The name of the _SQL Server Agent_ alert. | |
+| **Name** | Key | System.String | Specify the name of the _SQL Server Agent_ alert. If the `msdb` database uses a case-sensitive collation, use the same uppercase and lowercase letters as the alert name in _SQL Server Agent_. | |
 | **Credential** | Write | System.Management.Automation.PSCredential | Specifies the credential to use to connect to the _SQL Server_ instance. If parameter **Credential'* is not provided then the resource instance is run using the credential that runs the configuration. | |
 | **Ensure** | Write | System.String | Specifies if the _SQL Server Agent_ alert should be present or absent. Default value is `'Present'`. | `Present`, `Absent` |
 | **MessageId** | Write | System.Int32 | The message id of the _SQL Server Agent_ alert. Valid range is 1 to 2147483647. Cannot be used together with **Severity**. | |

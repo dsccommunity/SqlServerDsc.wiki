@@ -196,12 +196,10 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ### `Microsoft.SqlServer.Management.Smo.ServerPermissionInfo[]`
 ### Returns server permissions for the specified principal.
 ## NOTES
-If specifying `-ErrorAction 'SilentlyContinue'` then the command will silently
-ignore if the principal (parameter **Name**) is not present.
-In such case the
-command will return `$null`.
-If specifying `-ErrorAction 'Stop'` the command
-will throw an error if the principal is missing.
+A missing principal produces a non-terminating error and no output.
+Use -ErrorAction Stop to catch this error.
+Failures while reading
+permissions terminate the command.
 
 The Login or ServerRole object must come from the same SQL Server instance
 where the permissions will be retrieved.

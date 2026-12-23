@@ -11,12 +11,18 @@ Get-SqlDscAudit [-ServerObject] <Server> [[-Name] <String>] [-Refresh]
 ## DESCRIPTION
 This command gets a server audit from a SQL Server Database Engine instance.
 
+If the named audit is missing, the command reports a non-terminating
+error and returns no object.
+Use -ErrorAction SilentlyContinue when absence is
+expected.
+A failed lookup still terminates the command.
+
 ## EXAMPLES
 
 ### EXAMPLE 1
 ```
 $serverObject = Connect-SqlDscDatabaseEngine -InstanceName 'MyInstance'
-$sqlServerObject | Get-SqlDscAudit -Name 'MyFileAudit'
+$serverObject | Get-SqlDscAudit -Name 'MyFileAudit'
 ```
 
 Get the audit named **MyFileAudit**.
@@ -39,13 +45,9 @@ Accept wildcard characters: False
 ```
 
 ### -Refresh
-Specifies that the **ServerObject**'s audits should be refreshed before
-trying get the audit object.
-This is helpful when audits could have been
-modified outside of the **ServerObject**, for example through T-SQL.
-But
-on instances with a large amount of audits it might be better to make
-sure the **ServerObject** is recent enough, or pass in **AuditObject**.
+Refreshes the audit collection before the lookup.
+Use this after a
+change through another connection.
 
 ```yaml
 Type: SwitchParameter

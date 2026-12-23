@@ -44,7 +44,6 @@ install as SYSTEM.
 > reboot is required (0x8007015E)*". The log is default located in the
 > SSRS folder in `%TEMP%`, e.g. `C:\Users\<user>\AppData\Local\Temp\SSRS`.
 
-
 ## Requirements
 
 * Target machine must be running Windows Server 2012 or later.

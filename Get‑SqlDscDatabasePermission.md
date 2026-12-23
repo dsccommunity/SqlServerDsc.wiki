@@ -112,15 +112,12 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ### `Microsoft.SqlServer.Management.Smo.DatabasePermissionInfo[]`
 ### Returns an array of database permission information objects.
 ## NOTES
-This command excludes fixed roles like _db_datareader_ by default, and will
-always return `$null` if a fixed role is specified as **Name**.
-
-If specifying `-ErrorAction 'SilentlyContinue'` then the command will silently
-ignore if the database (parameter **DatabaseName**) is not present or the
-database principal is not present.
-In such case the command will return `$null`.
-If specifying `-ErrorAction 'Stop'` the command will throw an error if the
-database or database principal is missing.
+A missing database or principal produces a non-terminating error and no
+output.
+Fixed database roles such as _db_datareader_ are excluded and
+treated as missing principals.
+Use -ErrorAction Stop to catch these errors.
+Failures while reading permissions terminate the command.
 
 ## RELATED LINKS
 

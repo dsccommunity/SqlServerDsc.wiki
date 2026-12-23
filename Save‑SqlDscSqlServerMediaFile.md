@@ -18,8 +18,6 @@ If the URL ends with ".exe", it is treated as an executable that downloads
 an ISO.
 If it doesn't, it is treated as a direct link to an ISO.
 
-The function also prints the SHA1 hash of the downloaded file.
-
 ## EXAMPLES
 
 ### EXAMPLE 1

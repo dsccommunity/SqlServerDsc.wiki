@@ -64,7 +64,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## OUTPUTS
 
 ### `System.Boolean`
-### Returns the output object.
+### Returns whether each input feature is supported.
 ## NOTES
 
 ## RELATED LINKS

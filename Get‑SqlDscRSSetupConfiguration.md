@@ -5,7 +5,7 @@ configuration from the Registry.
 ## SYNTAX
 
 ```
-Get-SqlDscRSSetupConfiguration [[-InstanceName] <String>] 
+Get-SqlDscRSSetupConfiguration [[-InstanceName] <String>] [-RegistryOnly] 
  [<CommonParameters>]
 ```
 
@@ -17,6 +17,8 @@ instance name, installation folder, service name, error dump directory,
 customer feedback settings, error reporting settings, virtual root, configuration
 file path, and various version information of the installed Reporting Services
 instance.
+By default, the command also queries the report server WMI
+provider through CIM for edition and SharePoint integration information.
 
 When no InstanceName is specified, it returns configuration information for all
 installed Reporting Services instances.
@@ -47,6 +49,20 @@ Get-SqlDscRSSetupConfiguration -InstanceName 'PBIRS'
 Returns configuration information about the Power BI Report Server
 instance 'PBIRS'.
 
+### EXAMPLE 4
+```
+Get-SqlDscRSSetupConfiguration -InstanceName 'SSRS' -RegistryOnly
+```
+
+Get the registry settings for SSRS without querying the WMI provider.
+
+### EXAMPLE 5
+```
+Get-SqlDscRSSetupConfiguration -RegistryOnly
+```
+
+Get the registry settings for all installed report server instances.
+
 ## PARAMETERS
 
 ### -InstanceName
@@ -62,6 +78,24 @@ Aliases:
 Required: False
 Position: 1
 Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -RegistryOnly
+Read only the registry to check an installation when the report server
+WMI provider is unavailable.
+The command skips the CIM query and returns
+`$null` for `EditionID`, `EditionName`, and `IsSharePointIntegrated`.
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
 Accept pipeline input: False
 Accept wildcard characters: False
 ```

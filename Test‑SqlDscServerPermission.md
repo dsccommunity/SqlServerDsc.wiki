@@ -201,10 +201,9 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 The Login or ServerRole object must come from the same SQL Server instance
 where the permissions will be tested.
-If specifying `-ErrorAction 'SilentlyContinue'`
-then the command will silently continue if any errors occur.
-If specifying
-`-ErrorAction 'Stop'` the command will throw an error on any failure.
+The command returns false if the principal is missing or permissions
+cannot be verified.
+Use -ErrorAction Stop to catch lookup failures.
 
 ## RELATED LINKS
 

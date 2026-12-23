@@ -171,10 +171,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 The Login or ServerRole object must come from the same SQL Server instance
 where the permissions will be revoked.
-If specifying `-ErrorAction 'SilentlyContinue'`
-then the command will silently continue if any errors occur.
-If specifying
-`-ErrorAction 'Stop'` the command will throw an error on any failure.
+The command stops if the permission change fails.
 
 When revoking permission with -WithGrant, both the
 grantee and all the other users the grantee has granted the same permission

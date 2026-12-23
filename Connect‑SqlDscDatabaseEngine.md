@@ -206,7 +206,7 @@ Aliases:
 
 Required: False
 Position: Named
-Default value: (Get-ComputerName)
+Default value: (Get-ComputerName -ErrorAction 'Stop')
 Accept pipeline input: False
 Accept wildcard characters: False
 ```

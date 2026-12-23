@@ -143,8 +143,8 @@ Accept wildcard characters: False
 
 ### -Version
 Specifies the major version number of the Reporting Services instance.
-If not specified, the version is automatically detected using
-`Get-SqlDscRSSetupConfiguration`.
+If you omit this parameter, the command reads the version from the
+registry before it queries `MSReportServer_ConfigurationSetting`.
 
 ```yaml
 Type: Int32

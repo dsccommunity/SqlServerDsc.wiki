@@ -160,7 +160,7 @@ Accept wildcard characters: False
 ### -ServerName
 Specifies the server name to use when constructing URLs from the
 configuration.
-Defaults to `$env:COMPUTERNAME`.
+Defaults to the local computer name.
 
 ```yaml
 Type: String

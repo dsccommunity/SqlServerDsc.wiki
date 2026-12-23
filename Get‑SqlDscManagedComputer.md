@@ -39,7 +39,7 @@ Aliases:
 
 Required: False
 Position: 1
-Default value: (Get-ComputerName)
+Default value: (Get-ComputerName -ErrorAction 'Stop')
 Accept pipeline input: False
 Accept wildcard characters: False
 ```

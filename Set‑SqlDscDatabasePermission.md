@@ -182,14 +182,11 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ### None.
 ## NOTES
-This command excludes fixed roles like _db_datareader_ by default, and will
-always throw a non-terminating error if a fixed role is specified as **Name**.
-
-If specifying `-ErrorAction 'SilentlyContinue'` then the command will silently
-ignore if the database (parameter **DatabaseName**) is not present or the
-database principal is not present.
-If specifying `-ErrorAction 'Stop'` the
-command will throw an error if the database or database principal is missing.
+The database and principal must exist.
+Fixed database roles such as
+_db_datareader_ are excluded.
+The command stops if the database or
+principal is missing or the permission change fails.
 
 ## RELATED LINKS
 
