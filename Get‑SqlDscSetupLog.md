@@ -68,7 +68,8 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## OUTPUTS
 
 ### `System.String[]`
-### Returns the content of the setup log file, or null if no log file is found.
+### Returns the content of the setup log file. Emits no output if the search
+### completes without finding a setup log file.
 ## NOTES
 
 ## RELATED LINKS

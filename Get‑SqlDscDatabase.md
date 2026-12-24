@@ -16,7 +16,9 @@ If the named database is missing, the command reports a non-terminating
 error and returns no object.
 Use -ErrorAction SilentlyContinue when absence is
 expected.
-A failed lookup still terminates the command.
+A failed lookup terminates a direct call without **Refresh**.
+By default, with pipeline input or **Refresh**, the command reports the
+failure and skips the affected server.
 
 ## EXAMPLES
 

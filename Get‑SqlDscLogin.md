@@ -15,6 +15,10 @@ to return a specific login, or omit -Name to return all logins.
 Use -Refresh to
 refresh the login collection before retrieval.
 
+If the named login is missing, the command emits zero objects and reports
+a non-terminating error.
+Use -ErrorAction SilentlyContinue when absence is expected.
+
 ## EXAMPLES
 
 ### EXAMPLE 1

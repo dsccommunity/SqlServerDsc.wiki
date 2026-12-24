@@ -12,7 +12,7 @@ Get-SqlDscAudit [-ServerObject] <Server> [[-Name] <String>] [-Refresh]
 This command gets a server audit from a SQL Server Database Engine instance.
 
 If the named audit is missing, the command reports a non-terminating
-error and returns no object.
+error and emits zero objects.
 Use -ErrorAction SilentlyContinue when absence is
 expected.
 A failed lookup still terminates the command.

@@ -17,6 +17,9 @@ Get-SqlDscAgentOperator -ServerObject <Server> -Name <String>
 ## DESCRIPTION
 Returns SQL Agent Operator information from a SQL Server Database Engine instance.
 
+If the named operator is missing, the command emits zero objects and
+suppresses the expected lookup error.
+
 ## EXAMPLES
 
 ### EXAMPLE 1

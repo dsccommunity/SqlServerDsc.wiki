@@ -22,21 +22,23 @@ and passed via the pipeline.
 
 ### EXAMPLE 1
 ```
-Get-SqlDscRSSetupConfiguration -InstanceName 'SSRS' | Get-SqlDscRSUrl
+Get-SqlDscRSSetupConfiguration -InstanceName 'SSRS' -Property 'InstanceName', 'InstanceId', 'CurrentVersion' |
+    Get-SqlDscRSUrl
 ```
 
 Gets the Report Server URLs for the Reporting Services instance 'SSRS'.
 
 ### EXAMPLE 2
 ```
-Get-SqlDscRSSetupConfiguration | Get-SqlDscRSUrl
+Get-SqlDscRSSetupConfiguration -Property 'InstanceName', 'InstanceId', 'CurrentVersion' | Get-SqlDscRSUrl
 ```
 
 Gets the Report Server URLs for all Reporting Services instances.
 
 ### EXAMPLE 3
 ```
-$urls = Get-SqlDscRSSetupConfiguration -InstanceName 'SSRS' | Get-SqlDscRSUrl
+$urls = Get-SqlDscRSSetupConfiguration -InstanceName 'SSRS' -Property 'InstanceName', 'InstanceId', 'CurrentVersion' |
+    Get-SqlDscRSUrl
 $urls | Where-Object -FilterScript { $_.ApplicationName -eq 'ReportServerWebService' }
 ```
 
@@ -48,7 +50,9 @@ Gets only the ReportServerWebService URLs for the instance 'SSRS'.
 Specifies the setup configuration object for the Reporting Services
 instance.
 This can be obtained using `Get-SqlDscRSSetupConfiguration`.
-This parameter accepts pipeline input.
+Include InstanceName, InstanceId, and CurrentVersion.
+This parameter
+accepts pipeline input.
 
 ```yaml
 Type: Object

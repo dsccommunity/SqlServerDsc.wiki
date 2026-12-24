@@ -3,7 +3,7 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **InstanceName** | Key | System.String | The name of the _SQL Server_ instance to be configured. Default value is `'MSSQLSERVER'`. | |
-| **Name** | Key | System.String | The name of the database. | |
+| **Name** | Key | System.String | Specify the name of the database. If the _SQL Server_ instance uses a case-sensitive collation, use the same uppercase and lowercase letters as the existing database name. For example, `Sales` and `sales` identify different databases on a case-sensitive instance. | |
 | **AcceleratedRecoveryEnabled** | Write | System.Boolean | Specifies whether Accelerated Database Recovery (ADR) is enabled. Requires SQL Server 2019 or later. | |
 | **AnsiNullDefault** | Write | System.Boolean | Specifies whether new columns allow NULL by default unless explicitly specified. | |
 | **AnsiNullsEnabled** | Write | System.Boolean | Specifies whether comparisons to NULL follow ANSI SQL behavior. | |
@@ -73,6 +73,7 @@
 | **ReadOnly** | Write | System.Boolean | Specifies whether the database is in read-only mode. | |
 | **RecoveryModel** | Write | System.String | Specifies the database recovery model. | `Simple`, `Full`, `BulkLogged` |
 | **RecursiveTriggersEnabled** | Write | System.Boolean | Specifies whether a trigger is allowed to fire itself recursively. | |
+| **Refresh** | Write | System.Boolean | Set to `$true` to refresh the database collection and database before checking the current state. By default, the resource uses cached values. | |
 | **RemoteDataArchiveCredential** | Write | System.String | Specifies the credential name for Stretch Database/remote data archive. | |
 | **RemoteDataArchiveEnabled** | Write | System.Boolean | Specifies whether Stretch Database (remote data archive) is enabled. | |
 | **RemoteDataArchiveEndpoint** | Write | System.String | Specifies the endpoint URL for remote data archive. | |

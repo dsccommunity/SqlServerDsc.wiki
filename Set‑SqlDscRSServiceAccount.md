@@ -108,7 +108,7 @@ Accept wildcard characters: False
 
 ### -PassThru
 If specified, returns the configuration CIM instance after setting
-the service account.
+the service account and completing the restart, if requested.
 
 ```yaml
 Type: SwitchParameter

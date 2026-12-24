@@ -3,6 +3,13 @@ Gets the Reporting Services web portal application name based on version.
 
 ## SYNTAX
 
+### ByVersion (Default)
+```
+Get-SqlDscRSWebPortalApplicationName -Version <Version> 
+ [<CommonParameters>]
+```
+
+### BySetupConfiguration
 ```
 Get-SqlDscRSWebPortalApplicationName [-SetupConfiguration] <Object> 
  [<CommonParameters>]
@@ -14,8 +21,8 @@ Server major version.
 SQL Server 2016 (version 13) and later use
 'ReportServerWebApp', while earlier versions use 'ReportManager'.
 
-The setup configuration object can be obtained using the
-`Get-SqlDscRSSetupConfiguration` command and passed via the pipeline.
+Supply a version from `Get-SqlDscRSVersion` or a setup object
+that includes CurrentVersion.
 
 See more information at:
 https://docs.microsoft.com/en-us/sql/reporting-services/breaking-changes-in-sql-server-reporting-services-in-sql-server-2016
@@ -24,7 +31,23 @@ https://docs.microsoft.com/en-us/sql/reporting-services/breaking-changes-in-sql-
 
 ### EXAMPLE 1
 ```
-Get-SqlDscRSSetupConfiguration -InstanceName 'SSRS' | Get-SqlDscRSWebPortalApplicationName
+$version = Get-SqlDscRSVersion -InstanceName 'SSRS'
+Get-SqlDscRSWebPortalApplicationName -Version $version
+```
+
+Get the web portal application name using a known version.
+
+### EXAMPLE 2
+```
+Get-SqlDscRSVersion -InstanceName 'SSRS' | Get-SqlDscRSWebPortalApplicationName
+```
+
+Get the web portal application name for the installed report server.
+
+### EXAMPLE 3
+```
+Get-SqlDscRSSetupConfiguration -InstanceName 'SSRS' -Property 'CurrentVersion' |
+    Get-SqlDscRSWebPortalApplicationName
 ```
 
 Returns 'ReportServerWebApp' or 'ReportManager' based on the SQL Server
@@ -33,17 +56,31 @@ version, using pipeline input from the setup configuration object.
 ## PARAMETERS
 
 ### -SetupConfiguration
-Specifies the setup configuration object for the Reporting Services instance.
-This can be obtained using the `Get-SqlDscRSSetupConfiguration` command.
-This parameter accepts pipeline input.
+Supply a setup object from `Get-SqlDscRSSetupConfiguration` that
+includes CurrentVersion.
 
 ```yaml
 Type: Object
-Parameter Sets: (All)
+Parameter Sets: BySetupConfiguration
 Aliases:
 
 Required: True
 Position: 1
+Default value: None
+Accept pipeline input: True (ByValue)
+Accept wildcard characters: False
+```
+
+### -Version
+Supply the report server version from `Get-SqlDscRSVersion`.
+
+```yaml
+Type: Version
+Parameter Sets: ByVersion
+Aliases:
+
+Required: True
+Position: Named
 Default value: None
 Accept pipeline input: True (ByValue)
 Accept wildcard characters: False
@@ -54,6 +91,8 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### `System.Version`
+### Accepts the report server version via the pipeline.
 ### `System.Management.Automation.PSCustomObject`
 ### Accepts setup configuration object via pipeline.
 ## OUTPUTS

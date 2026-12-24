@@ -74,8 +74,8 @@ Accept wildcard characters: False
 
 ### -FileName
 The file name of the downloaded media file.
-Defaults to media.iso if not
-provided.
+The default is media.iso.
+For an executable URL with SkipExecution, the default is media.exe.
 
 ```yaml
 Type: String
@@ -140,10 +140,9 @@ Accept wildcard characters: False
 ```
 
 ### -SkipExecution
-When specified, and the URL points to an executable (.exe), the function will
-download the executable file without executing it.
-The file will be saved using
-the provided FileName parameter.
+Downloads the executable file without starting it when the URL ends
+in .exe.
+The command sets the extension of FileName to .exe.
 
 ```yaml
 Type: SwitchParameter

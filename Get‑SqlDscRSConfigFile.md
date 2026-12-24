@@ -25,11 +25,12 @@ XML document object.
 This allows programmatic access to configuration
 settings using standard XML navigation or XPath queries.
 
-The configuration file path is automatically determined from the
-instance's setup configuration in the registry when using the
-`InstanceName` or `SetupConfiguration` parameter.
-Alternatively, a direct
-file path can be specified using the `Path` parameter.
+Use InstanceName to look up the file path in the registry.
+If you
+already have the setup configuration, use SetupConfiguration to read
+the file without another registry lookup.
+Use Path to specify the
+file directly.
 
 ## EXAMPLES
 
@@ -51,20 +52,28 @@ the Power BI Report Server instance.
 
 ### EXAMPLE 3
 ```
-Get-SqlDscRSSetupConfiguration -InstanceName 'SSRS' | Get-SqlDscRSConfigFile
+$setup = Get-SqlDscRSSetupConfiguration -InstanceName 'SSRS' -Property 'InstanceName', 'ConfigFilePath'
+Get-SqlDscRSConfigFile -SetupConfiguration $setup
 ```
 
-Gets the setup configuration for SSRS and pipes it to Get-SqlDscRSConfigFile
-to retrieve the configuration file as XML.
+Read the SSRS configuration file as XML using the path in the setup object.
 
 ### EXAMPLE 4
+```
+Get-SqlDscRSSetupConfiguration -Property 'InstanceName', 'ConfigFilePath' |
+    Get-SqlDscRSConfigFile
+```
+
+Read the configuration file for each installed report server instance.
+
+### EXAMPLE 5
 ```
 Get-SqlDscRSConfigFile -Path 'C:\Backup\rsreportserver.config'
 ```
 
 Reads the configuration file from the specified path.
 
-### EXAMPLE 5
+### EXAMPLE 6
 ```
 $config = Get-SqlDscRSConfigFile -InstanceName 'SSRS'
 $config.Configuration.Service.IsSchedulingService
@@ -73,7 +82,7 @@ $config.Configuration.Service.IsSchedulingService
 Gets the config file and accesses the scheduling service setting directly
 using dot notation.
 
-### EXAMPLE 6
+### EXAMPLE 7
 ```
 $config = Get-SqlDscRSConfigFile -InstanceName 'SSRS'
 $config.SelectSingleNode('//Authentication/AuthenticationTypes')
@@ -81,7 +90,7 @@ $config.SelectSingleNode('//Authentication/AuthenticationTypes')
 
 Uses XPath to query the authentication types configuration section.
 
-### EXAMPLE 7
+### EXAMPLE 8
 ```
 $config = Get-SqlDscRSConfigFile -InstanceName 'SSRS'
 $config.SelectNodes('//Extension[@Name]') | ForEach-Object { $_.Name }
@@ -89,7 +98,7 @@ $config.SelectNodes('//Extension[@Name]') | ForEach-Object { $_.Name }
 
 Uses XPath to list all extension names defined in the configuration.
 
-### EXAMPLE 8
+### EXAMPLE 9
 ```
 $config = Get-SqlDscRSConfigFile -InstanceName 'SSRS'
 $config.Configuration.URLReservations.Application |
@@ -99,7 +108,7 @@ $config.Configuration.URLReservations.Application |
 
 Gets the URL reservations for the Report Server Web Service application.
 
-### EXAMPLE 9
+### EXAMPLE 10
 ```
 $config = Get-SqlDscRSConfigFile -InstanceName 'SSRS'
 $smtpServer = $config.SelectSingleNode('//RSEmailDPConfiguration/SMTPServer')
@@ -149,11 +158,9 @@ Accept wildcard characters: False
 ```
 
 ### -SetupConfiguration
-Specifies the configuration object from `Get-SqlDscRSSetupConfiguration`.
-This can be piped from `Get-SqlDscRSSetupConfiguration`.
-The object must
-have a `ConfigFilePath` property containing the path to the configuration
-file.
+Supply a setup configuration from `Get-SqlDscRSSetupConfiguration`.
+The command reads the file at ConfigFilePath and uses InstanceName
+in diagnostic messages.
 This parameter accepts pipeline input.
 
 ```yaml

@@ -5,7 +5,7 @@ configuration from the Registry.
 ## SYNTAX
 
 ```
-Get-SqlDscRSSetupConfiguration [[-InstanceName] <String>] [-RegistryOnly] 
+Get-SqlDscRSSetupConfiguration [[-InstanceName] <String>] [-RegistryOnly] [[-Property] <String[]>]
  [<CommonParameters>]
 ```
 
@@ -22,6 +22,8 @@ provider through CIM for edition and SharePoint integration information.
 
 When no InstanceName is specified, it returns configuration information for all
 installed Reporting Services instances.
+Missing registry metadata is returned
+as null.
 
 ## EXAMPLES
 
@@ -63,6 +65,36 @@ Get-SqlDscRSSetupConfiguration -RegistryOnly
 
 Get the registry settings for all installed report server instances.
 
+### EXAMPLE 6
+```
+Get-SqlDscRSSetupConfiguration -InstanceName 'SSRS' -Property 'ErrorDumpDirectory'
+```
+
+Get the log folder without reading other setup settings.
+
+### EXAMPLE 7
+```
+Get-SqlDscRSSetupConfiguration -Property 'InstanceName', 'InstallFolder', 'EditionName'
+```
+
+Get the name, installation folder, and edition of each instance.
+
+### EXAMPLE 8
+```
+Get-SqlDscRSSetupConfiguration -Property 'InstanceName', 'CurrentVersion' -RegistryOnly
+```
+
+Get the name and version of each instance from the registry.
+
+### EXAMPLE 9
+```
+Get-SqlDscRSSetupConfiguration -InstanceName 'SSRS' -Property 'InstallFolder', 'EditionID' -RegistryOnly
+```
+
+Get the installation folder.
+EditionID is null because RegistryOnly
+skips the CIM query.
+
 ## PARAMETERS
 
 ### -InstanceName
@@ -77,6 +109,32 @@ Aliases:
 
 Required: False
 Position: 1
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Property
+Specify one or more property names.
+The command returns only the selected
+properties in the order you specify.
+Include InstanceName to identify
+each instance.
+If you omit this parameter, you get all properties.
+
+The command reads only the settings it needs.
+It reads CurrentVersion
+to find the CIM provider for EditionID, EditionName, and
+IsSharePointIntegrated.
+Use RegistryOnly to skip that query.
+
+```yaml
+Type: String[]
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 2
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
@@ -109,9 +167,8 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## OUTPUTS
 
 ### `PSCustomObject[]`
-### Returns an array of custom objects containing Reporting Services configuration
-### information including instance name, installation folder, service details, version
-### information, and additional properties.
+### Returns one setup object per matching instance. Each object contains
+### all setup properties or only the properties that you select.
 ## NOTES
 
 ## RELATED LINKS

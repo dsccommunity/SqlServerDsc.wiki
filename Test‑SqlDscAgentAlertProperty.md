@@ -17,9 +17,9 @@ Test-SqlDscAgentAlertProperty -AlertObject <Alert> [-Severity <Int32>] [-Message
 
 ## DESCRIPTION
 This command tests if a SQL Agent Alert on a SQL Server Database Engine
-instance has the specified properties.
-At least one property parameter
-must be specified.
+instance has the specified severity or message ID.
+Specify exactly one
+comparison parameter.
 
 ## EXAMPLES
 
